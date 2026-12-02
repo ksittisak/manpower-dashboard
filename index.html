@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Manpower & Recruitment Command Center (Cloud Multi-User)</title>
+  <title>Smart Manpower & Recruitment Command Center (Secure Cloud)</title>
 
   <!-- Google Fonts: Noto Sans Thai alongside Apple SF Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,10 +36,17 @@
   <!-- SheetJS (xlsx) CDN -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
-  <!-- Cloud Database & Auth SDK (ESM Bridge for Real-Time Multi-User Sync) -->
+  <!-- Cloud Database & Auth SDK (ESM Bridge for Real-Time Multi-User Sync + Email/Password Login) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
       onSnapshot, collection, getDocs, writeBatch
@@ -50,6 +57,8 @@
       getAuth,
       signInAnonymously,
       signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
       onAuthStateChanged,
       getFirestore,
       doc,
@@ -158,22 +167,16 @@
     const { useState, useMemo, useRef, useEffect } = React;
 
     // =========================================================================
-    // 1. CONSTANTS, VERSION & SELF-HOSTING CONFIG
+    // 1. CONSTANTS, VERSION & SELF-HOSTING SECURITY CONFIG
     // =========================================================================
-    const APP_VERSION = 'v2.0 Cloud';
+    const APP_VERSION = 'v2.1 Secure';
 
-    // สำหรับการนำไป Deploy เองบน Firebase Hosting / GitHub Pages เพื่อ Embed ใน Google Sites:
-    // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางในตัวแปรด้านล่างนี้
-    const EXTERNAL_FIREBASE_CONFIG = {
-  	apiKey: "AIzaSyAMtdZ2VpAp9hGM8RhCXOkUtcHn5VxCuHI",
-  	authDomain: "mapower-recruitment-tracking.firebaseapp.com",
-  	projectId: "mapower-recruitment-tracking",
-  	storageBucket: "mapower-recruitment-tracking.firebasestorage.app",
-  	messagingSenderId: "136926719778",
-  	appId: "1:136926719778:web:2b9f1938da9a3b3a80bf7b",
-  	measurementId: "G-NLZYFKY7YV"
-};
+    // สำหรับ Deploy บน GitHub Pages / Netlify เพื่อ Embed ใน Google Sites:
+    // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางแทนคำว่า null ด้านล่างนี้
+    const EXTERNAL_FIREBASE_CONFIG = { ... };
 
+    // เปิดบังคับ Login ด้วย Email/Password เมื่อใช้งานกับ Firebase ของคุณเอง (true = บังคับล็อกอินก่อนดูข้อมูล)
+    const REQUIRE_LOGIN = true;
 
     const LOCAL_STORAGE_KEYS = {
       REQS: 'mp_rec_cloud_fallback_reqs_v2',
@@ -248,6 +251,25 @@
       } catch {}
     }
 
+    function mapAuthErrorThai(code) {
+      switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
+        case 'auth/invalid-email':
+          return 'รูปแบบอีเมลไม่ถูกต้อง';
+        case 'auth/user-disabled':
+          return 'บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ';
+        case 'auth/too-many-requests':
+          return 'ลองเข้าสู่ระบบผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
+        case 'auth/network-request-failed':
+          return 'ไม่สามารถเชื่อมต่อเครือข่ายได้ กรุณาตรวจสอบอินเทอร์เน็ต';
+        default:
+          return `ไม่สามารถเข้าสู่ระบบได้ (${code || 'unknown error'})`;
+      }
+    }
+
     // =========================================================================
     // 3. DATE, AGING, SLA, AUDIT & EXCEL PARSING UTILITIES
     // =========================================================================
@@ -266,7 +288,6 @@
       if (!val) return null;
       if (val instanceof Date && !isNaN(val.getTime())) return val;
       if (typeof val === 'number' && val > 20000) {
-        // Excel serial date
         const utcDays = Math.floor(val - 25569);
         const d = new Date(utcDays * 86400 * 1000);
         return isNaN(d.getTime()) ? null : d;
@@ -274,7 +295,6 @@
       const str = String(val).trim();
       if (!str || str === '–' || str === '-') return null;
 
-      // Match DD/MM/YYYY or DD/MM/YYYY HH:mm:ss
       const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
       if (dmy) {
         const day = parseInt(dmy[1], 10);
@@ -425,21 +445,25 @@
     }
 
     // =========================================================================
-    // 4. MAIN APPLICATION (MULTI-USER REAL-TIME CLOUD SYNC + LOCAL FALLBACK)
+    // 4. MAIN APPLICATION (SECURE LOGIN + MULTI-USER CLOUD SYNC + LOCAL FALLBACK)
     // =========================================================================
     function App() {
       const [darkMode, setDarkMode] = useState(false);
 
       // Cloud Auth & Database State
       const [db, setDb] = useState(null);
+      const [authInstance, setAuthInstance] = useState(null);
       const [appId, setAppId] = useState('default-app-id');
       const [user, setUser] = useState(null);
       const [userId, setUserId] = useState('');
+      const [userEmail, setUserEmail] = useState('');
+      const [authRequired, setAuthRequired] = useState(false); // true when waiting for Email/Password login
+      const [authChecking, setAuthChecking] = useState(true);
       const [displayName, setDisplayName] = useState(() => localStorage.getItem(LOCAL_STORAGE_KEYS.NAME) || '');
       const [cloudStatus, setCloudStatus] = useState('connecting'); // 'connecting' | 'synced' | 'saving' | 'error' | 'local'
       const [cloudError, setCloudError] = useState('');
 
-      // Shared Data (starts empty — zero mock data; falls back to localStorage only if Cloud isn't configured)
+      // Shared Data
       const [requisitions, setRequisitions] = useState([]);
       const [manpower, setManpower] = useState([]);
       const [levelSlas, setLevelSlas] = useState(DEFAULT_LEVEL_SLAS);
@@ -452,7 +476,7 @@
       const [selectedFG, setSelectedFG] = useState('ALL');
       const [reqStatusFilter, setReqStatusFilter] = useState('ACTIVE');
       const [meetingMode, setMeetingMode] = useState(false);
-      const [lastUpdated, setLastUpdated] = useState('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
+      const [lastUpdated, setLastUpdated] = useState('กำลังตรวจสอบสิทธิ์การเข้าถึง...');
 
       // Audit & Tracker Controls
       const [auditStatusFilter, setAuditStatusFilter] = useState('ALL');
@@ -490,7 +514,7 @@
         }, 3800);
       };
 
-      // Step 1: Initialize Firebase & Authenticate (or gracefully enter Local Mode if config not set)
+      // Step 1: Initialize Firebase & Enforce Login when EXTERNAL_FIREBASE_CONFIG is set
       useEffect(() => {
         let unsubAuth = null;
         let cancelled = false;
@@ -507,15 +531,17 @@
           if (typeof savedSla?.warningThreshold === 'number') setWarningThreshold(savedSla.warningThreshold);
           setActivityLogs(savedLogs);
           setCloudStatus('local');
-          setLastUpdated('โหมดบันทึกในเครื่อง (ตั้งค่า Firebase Config เพื่อซิงค์ทีมเรียลไทม์)');
+          setAuthChecking(false);
+          setAuthRequired(false);
+          setLastUpdated('โหมดทดสอบในเครื่อง (ใส่ Firebase Config เพื่อเปิดระบบ Login & ซิงค์ทีม)');
         };
 
         const initCloud = async () => {
           const fb = window.__FB__;
-          const resolvedConfig =
-            typeof __firebase_config !== 'undefined' && __firebase_config
-              ? JSON.parse(__firebase_config)
-              : EXTERNAL_FIREBASE_CONFIG;
+          const hasEmbeddedConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+          const resolvedConfig = hasEmbeddedConfig
+            ? JSON.parse(__firebase_config)
+            : EXTERNAL_FIREBASE_CONFIG;
 
           if (!fb || !resolvedConfig || !resolvedConfig.apiKey) {
             activateLocalMode();
@@ -531,30 +557,47 @@
             if (!cancelled) {
               setAppId(resolvedAppId);
               setDb(firestore);
+              setAuthInstance(auth);
             }
 
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-              await fb.signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-              await fb.signInAnonymously(auth);
-            }
+            // Enforce Email/Password Login for external deployments when REQUIRE_LOGIN is true
+            const enforcePasswordLogin = !hasEmbeddedConfig && REQUIRE_LOGIN;
 
             unsubAuth = fb.onAuthStateChanged(auth, (currentUser) => {
               if (cancelled) return;
-              if (currentUser) {
+              if (currentUser && (!enforcePasswordLogin || !currentUser.isAnonymous)) {
                 setUser(currentUser);
                 setUserId(currentUser.uid);
+                setUserEmail(currentUser.email || '');
+                setAuthRequired(false);
+                setAuthChecking(false);
                 setCloudStatus('synced');
               } else {
                 setUser(null);
                 setUserId('');
+                setUserEmail('');
+                setRequisitions([]);
+                setManpower([]);
+                setActivityLogs([]);
+                if (enforcePasswordLogin) {
+                  setAuthRequired(true);
+                  setAuthChecking(false);
+                }
               }
             });
+
+            if (!enforcePasswordLogin) {
+              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await fb.signInWithCustomToken(auth, __initial_auth_token);
+              } else {
+                await fb.signInAnonymously(auth);
+              }
+            }
           } catch (err) {
             console.error('Cloud init error:', err);
             if (!cancelled) {
-              setCloudError(err.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ — สลับเป็นโหมดบันทึกในเครื่องชั่วคราว');
-              activateLocalMode();
+              setCloudError(err.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้');
+              setAuthChecking(false);
             }
           }
         };
@@ -599,12 +642,13 @@
             const list = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
             setRequisitions(list);
             setCloudStatus('synced');
+            setCloudError('');
             setLastUpdated(`ซิงค์เรียลไทม์แล้ว (${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.)`);
           },
           (err) => {
             console.error('Requisitions listener error:', err);
             setCloudStatus('error');
-            setCloudError('ไม่สามารถอ่านข้อมูล Job Requisition ได้');
+            setCloudError('ไม่มีสิทธิ์เข้าถึงข้อมูล หรือยังไม่ได้ Publish Firestore Rules ใน Firebase Console');
           }
         );
 
@@ -648,14 +692,34 @@
         };
       }, [user, db, appId]);
 
+      const handleEmailLogin = async (email, password) => {
+        if (!authInstance || !window.__FB__) {
+          throw new Error('ระบบเชื่อมต่อฐานข้อมูลยังไม่พร้อม');
+        }
+        await window.__FB__.signInWithEmailAndPassword(authInstance, email.trim(), password);
+      };
+
+      const handleSignOut = async () => {
+        if (!authInstance || !window.__FB__) return;
+        try {
+          await window.__FB__.signOut(authInstance);
+          addToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+        } catch (err) {
+          console.error('Sign out error:', err);
+          addToast('ไม่สามารถออกจากระบบได้', 'error');
+        }
+      };
+
+      const getActorLabel = () => displayName.trim() || userEmail || userId || 'local-user';
+
       // Helper: Log Team Activity (Cloud or Local)
       const recordActivity = async (action, detail) => {
         const entry = {
           id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           action,
           detail,
-          actorName: displayName.trim() || 'ผู้ใช้งาน',
-          actorId: userId || 'local-user',
+          actorName: getActorLabel(),
+          actorId: userEmail || userId || 'local-user',
           timestamp: Date.now(),
           timeLabel: new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }),
         };
@@ -729,7 +793,6 @@
         });
       }, [requisitions, levelSlas, warningThreshold]);
 
-      // All Audit Rows (Reconciling Manpower vs Active Job Requisitions)
       const allAuditRows = useMemo(() => {
         const map = new Map();
 
@@ -782,7 +845,7 @@
 
         return Array.from(map.values()).map((row) => {
           const plannedVacancy = Math.max(0, row.budget - row.actual - row.pendingJoin);
-          const variance = row.activeOpenings - plannedVacancy; // >0 over-budget, <0 missing req
+          const variance = row.activeOpenings - plannedVacancy;
           let auditStatus = 'matched';
           if (!row.inPlan) {
             auditStatus = 'unmapped';
@@ -813,7 +876,6 @@
         [allAuditRows]
       );
 
-      // BU Dropdown Options with counts and alert indicators
       const buOptions = useMemo(() => {
         const buMap = new Map();
         const touch = (bu) => {
@@ -837,7 +899,6 @@
         return Array.from(buMap.values()).sort((a, b) => b.openCount - a.openCount || a.name.localeCompare(b.name));
       }, [manpower, enrichedReqs, allAuditRows]);
 
-      // Function Group options filtered by selected BU
       const fgOptions = useMemo(() => {
         const set = new Set();
         allAuditRows.forEach((r) => {
@@ -846,7 +907,6 @@
         return Array.from(set).sort((a, b) => a.localeCompare(b));
       }, [allAuditRows, selectedBU]);
 
-      // Filtered Audit Rows
       const filteredAuditRows = useMemo(() => {
         return allAuditRows.filter((r) => {
           if (selectedBU !== 'ALL' && r.buName !== selectedBU) return false;
@@ -860,7 +920,6 @@
         return filteredAuditRows.filter((r) => r.auditStatus === auditStatusFilter);
       }, [filteredAuditRows, auditStatusFilter]);
 
-      // Filtered Requisitions (Global BU/FG/Status + Meeting Mode + Search/Owner + Sort)
       const filteredReqs = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
         const list = enrichedReqs.filter((r) => {
@@ -890,7 +949,6 @@
         });
       }, [enrichedReqs, selectedBU, selectedFG, reqStatusFilter, meetingMode, ownerFilter, searchQuery, sortConfig]);
 
-      // KPIs & Pipeline Summary
       const kpis = useMemo(() => {
         const budget = filteredAuditRows.reduce((s, r) => s + r.budget, 0);
         const actual = filteredAuditRows.reduce((s, r) => s + r.actual, 0);
@@ -924,30 +982,13 @@
         const unmappedGroups = filteredAuditRows.filter((r) => r.auditStatus === 'unmapped').length;
 
         return {
-          budget,
-          actual,
-          pendingJoin,
-          activeOpenings,
-          vacancyRate,
-          postJoinVacancy,
-          totalApplicants,
-          totalInterviewed,
-          totalOffered,
-          interviewConv,
-          offerConv,
-          overdueCount,
-          atRiskCount,
-          hmBottlenecks,
-          recBottlenecks,
-          outOfBudgetCount,
-          overBudgetGroups,
-          missingReqGroups,
-          matchedGroups,
-          unmappedGroups,
+          budget, actual, pendingJoin, activeOpenings, vacancyRate, postJoinVacancy,
+          totalApplicants, totalInterviewed, totalOffered, interviewConv, offerConv,
+          overdueCount, atRiskCount, hmBottlenecks, recBottlenecks, outOfBudgetCount,
+          overBudgetGroups, missingReqGroups, matchedGroups, unmappedGroups,
         };
       }, [filteredAuditRows, enrichedReqs, filteredReqs, selectedBU, selectedFG]);
 
-      // BU Comparison Summary for Executive Dashboard
       const buComparison = useMemo(() => {
         const map = new Map();
         allAuditRows.forEach((r) => {
@@ -964,7 +1005,6 @@
         return Array.from(map.values()).sort((a, b) => b.activeOpenings - a.activeOpenings);
       }, [allAuditRows]);
 
-      // Smart Insights for Executive Dashboard
       const smartInsights = useMemo(() => {
         const insights = [];
         const highestRiskGroup = [...filteredAuditRows].sort((a, b) => b.overdueCount - a.overdueCount || b.activeOpenings - a.activeOpenings)[0];
@@ -1063,7 +1103,7 @@
             }
 
             const nowIso = new Date().toISOString();
-            const actor = displayName.trim() || userId || 'local-user';
+            const actor = getActorLabel();
             const existingByReqId = new Map(requisitions.map((r) => [String(r.reqId).trim(), r]));
 
             const preparedReqs = parsedReqs.map((item, idx) => {
@@ -1178,7 +1218,7 @@
             }
 
             const nowIso = new Date().toISOString();
-            const actor = displayName.trim() || userId || 'local-user';
+            const actor = getActorLabel();
 
             if (isCloudActive) {
               const fb = window.__FB__;
@@ -1232,7 +1272,7 @@
         }
         try {
           const nowIso = new Date().toISOString();
-          const actor = displayName.trim() || userId || 'local-user';
+          const actor = getActorLabel();
           const newItems = unmapped.map((u) => ({
             id: sanitizeDocId(`mp_${u.buName}_${u.fgName}`),
             buName: u.buName,
@@ -1283,7 +1323,7 @@
             budget: auditRow.activeOpenings,
             actual: 0,
             pendingJoin: 0,
-            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedBy: getActorLabel(),
             updatedAt: new Date().toISOString(),
           };
 
@@ -1450,7 +1490,7 @@
             ...updated,
             id: docId,
             reqId: finalReqId,
-            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedBy: getActorLabel(),
             updatedAt: new Date().toISOString(),
           };
 
@@ -1515,7 +1555,7 @@
             const fb = window.__FB__;
             await fb.updateDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', id), {
               [field]: num,
-              updatedBy: displayName.trim() || userId,
+              updatedBy: getActorLabel(),
               updatedAt: new Date().toISOString(),
             });
           } catch (err) {
@@ -1530,7 +1570,7 @@
           const payload = {
             ...newRow,
             id: mpId,
-            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedBy: getActorLabel(),
             updatedAt: new Date().toISOString(),
           };
           if (isCloudActive) {
@@ -1584,7 +1624,7 @@
             await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'sla_config'), {
               levelSlas: nextLevelSlas,
               warningThreshold: nextWarningThreshold,
-              updatedBy: displayName.trim() || userId,
+              updatedBy: getActorLabel(),
               updatedAt: new Date().toISOString(),
             });
           } catch (err) {
@@ -1606,7 +1646,7 @@
             const fb = window.__FB__;
             await fb.updateDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', reqDocId), {
               customSla: customVal,
-              updatedBy: displayName.trim() || userId,
+              updatedBy: getActorLabel(),
               updatedAt: new Date().toISOString(),
             });
           } catch (err) {
@@ -1642,6 +1682,31 @@
           if (isCloudActive) setCloudStatus('error');
         }
       };
+
+      // =====================================================================
+      // AUTH GATE: LOADING OR LOGIN SCREEN (BEFORE RENDERING ANY DATA)
+      // =====================================================================
+      if (authChecking) {
+        return (
+          <div className={`min-h-screen flex items-center justify-center p-4 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
+            <div className="ios-glass rounded-3xl px-8 py-6 text-center space-y-3 animate-spring">
+              <div className="w-10 h-10 mx-auto rounded-full border-4 border-blue-500/30 border-t-blue-600 animate-spin" />
+              <div className="text-sm font-bold">กำลังตรวจสอบสิทธิ์การเข้าถึง...</div>
+            </div>
+          </div>
+        );
+      }
+
+      if (authRequired && !user) {
+        return (
+          <SecureLoginScreen
+            darkMode={darkMode}
+            onToggleDark={() => setDarkMode((d) => !d)}
+            onLogin={handleEmailLogin}
+            appVersion={APP_VERSION}
+          />
+        );
+      }
 
       const customSlaCount = requisitions.filter((r) => r.customSla !== null && r.customSla !== undefined && r.customSla !== '').length;
       const totalActiveOpeningsAll = enrichedReqs.filter((r) => r._isActive).reduce((s, r) => s + (Number(r.openings) || 1), 0);
@@ -1723,10 +1788,10 @@
                     <button
                       onClick={() => setShowDeployModal(true)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ios-glass-subtle hover:bg-white/75 dark:hover:bg-white/15 cursor-pointer"
-                      title="วิธี Embed ใน Google Sites และ Deploy เวอร์ชันใหม่บนลิงก์เดิม"
+                      title="คู่มือ Google Sites & ความปลอดภัย"
                     >
-                      <span>🌐</span>
-                      <span className="hidden md:inline">Google Sites / Deploy</span>
+                      <span>🔐</span>
+                      <span className="hidden md:inline">Security / Deploy</span>
                     </button>
 
                     <button
@@ -1773,7 +1838,7 @@
                   </div>
                 </div>
 
-                {/* Collaborator Identity Bar */}
+                {/* Collaborator Identity Bar + Sign Out */}
                 <div className="mt-2.5 pt-2.5 border-t border-slate-500/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-slate-600 dark:text-slate-300">👤 ชื่อผู้บันทึกของคุณ:</span>
@@ -1781,25 +1846,41 @@
                       type="text"
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      placeholder="พิมพ์ชื่อเล่น/แผนก (เช่น คุณเอ HR)"
+                      placeholder={userEmail || 'พิมพ์ชื่อเล่น/แผนก (เช่น คุณเอ HR)'}
                       className="px-2.5 py-1 rounded-full ios-glass-subtle text-[11px] w-48 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                     />
                   </div>
-                  {userId && (
-                    <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold">User ID:</span>
-                      <code className="px-2 py-0.5 rounded-lg ios-glass-subtle font-mono text-[10px] select-all break-all">
-                        {userId}
-                      </code>
-                      <button
-                        type="button"
-                        onClick={() => { if (copyTextFallback(userId)) addToast('คัดลอก User ID แล้ว', 'info'); }}
-                        className="px-2 py-0.5 rounded-full ios-glass-subtle hover:bg-blue-500/15 text-[10px] font-bold cursor-pointer"
-                      >
-                        คัดลอก
-                      </button>
-                    </div>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {userEmail ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                          <span>🔐</span>
+                          <span>{userEmail}</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleSignOut}
+                          className="px-2.5 py-0.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
+                        >
+                          ออกจากระบบ
+                        </button>
+                      </>
+                    ) : userId ? (
+                      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        <span className="font-semibold">User ID:</span>
+                        <code className="px-2 py-0.5 rounded-lg ios-glass-subtle font-mono text-[10px] select-all">
+                          {userId}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={() => { if (copyTextFallback(userId)) addToast('คัดลอก User ID แล้ว', 'info'); }}
+                          className="px-2 py-0.5 rounded-full ios-glass-subtle hover:bg-blue-500/15 text-[10px] font-bold cursor-pointer"
+                        >
+                          คัดลอก
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
 
                 {cloudError && (
@@ -1808,12 +1889,11 @@
                   </div>
                 )}
 
-                {/* Global Filter Bar & Navigation Tabs (Shown when data exists) */}
+                {/* Global Filter Bar & Navigation Tabs */}
                 {!isCompletelyEmpty && (
                   <div className="mt-3 pt-3 border-t border-slate-500/10 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        {/* Apple iOS Glass BU Dropdown */}
                         <BUDropdown
                           options={buOptions}
                           selected={selectedBU}
@@ -1824,7 +1904,6 @@
                           }}
                         />
 
-                        {/* Function Group Filter */}
                         <select
                           value={selectedFG}
                           onChange={(e) => setSelectedFG(e.target.value)}
@@ -1836,7 +1915,6 @@
                           ))}
                         </select>
 
-                        {/* Requisition Status Segmented Pill */}
                         <div className="inline-flex p-0.5 rounded-full ios-glass-subtle text-[11px] font-bold">
                           {[
                             { id: 'ACTIVE', label: 'เปิดรับ (Active)' },
@@ -1872,7 +1950,6 @@
                         )}
                       </div>
 
-                      {/* iOS Meeting Mode Toggle */}
                       <label className="inline-flex items-center gap-2 cursor-pointer select-none">
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                           🔴 โหมดประชุม (เฉพาะจุดเสี่ยง)
@@ -1895,7 +1972,6 @@
                       </label>
                     </div>
 
-                    {/* 4-Tab iOS Segmented Control */}
                     <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                       {[
                         { id: 'executive', label: '1. Executive Dashboard', icon: '✨' },
@@ -1947,10 +2023,8 @@
                 />
               ) : (
                 <div className="space-y-6 animate-spring">
-                  {/* ==================== TAB 1: EXECUTIVE DASHBOARD ==================== */}
                   {activeTab === 'executive' && (
                     <>
-                      {/* 5 Manpower KPI Cards */}
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
                         <KpiCard label="Budgeted HC" value={kpis.budget} sub="แผนกำลังคนอนุมัติ" icon="📋" tone="slate" />
                         <KpiCard label="Actual HC" value={kpis.actual} sub="ปฏิบัติงานจริง" icon="👥" tone="blue" />
@@ -1959,7 +2033,6 @@
                         <KpiCard label="Vacancy Rate" value={`${kpis.vacancyRate}%`} sub={`หลังเริ่มงาน ~${kpis.postJoinVacancy}%`} icon="📉" tone={kpis.vacancyRate > 15 ? 'rose' : 'violet'} />
                       </div>
 
-                      {/* Smart Insights Grid */}
                       <div className="ios-glass rounded-3xl p-5 space-y-3">
                         <div className="flex items-center justify-between">
                           <h2 className="text-sm font-extrabold flex items-center gap-2">
@@ -1983,9 +2056,7 @@
                         </div>
                       </div>
 
-                      {/* BU Comparison + Pipeline Funnel */}
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        {/* BU Comparison */}
                         <div className="lg:col-span-7 ios-glass rounded-3xl p-5 space-y-3">
                           <div className="flex items-center justify-between">
                             <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
@@ -2033,7 +2104,6 @@
                           </div>
                         </div>
 
-                        {/* Recruitment Funnel & Bottleneck Split */}
                         <div className="lg:col-span-5 ios-glass rounded-3xl p-5 space-y-4">
                           <h3 className="text-sm font-extrabold">🌪️ Recruitment Funnel & Bottleneck Split</h3>
                           <div className="space-y-3">
@@ -2057,7 +2127,6 @@
                         </div>
                       </div>
 
-                      {/* Top 5 Urgent Escalations */}
                       <div className="ios-glass rounded-3xl p-5 space-y-3">
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm font-extrabold">🚨 Top 5 ตำแหน่งเร่งด่วนที่สุด (Urgent Escalations)</h3>
@@ -2110,7 +2179,6 @@
                     </>
                   )}
 
-                  {/* ==================== TAB 2: AUDIT (REQ VS MANPOWER) ==================== */}
                   {activeTab === 'audit' && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -2288,7 +2356,6 @@
                     </div>
                   )}
 
-                  {/* ==================== TAB 3: MANPOWER SNAPSHOT ==================== */}
                   {activeTab === 'manpower' && (
                     <div className="ios-glass rounded-3xl overflow-hidden">
                       <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
@@ -2395,10 +2462,8 @@
                     </div>
                   )}
 
-                  {/* ==================== TAB 4: RECRUITMENT ACTION TRACKER ==================== */}
                   {activeTab === 'tracker' && (
                     <div className="space-y-4">
-                      {/* 4 Pipeline Summary Strip Cards */}
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <KpiCard label="ใบสมัครทั้งหมด" value={kpis.totalApplicants} sub="Applicants ในตารางนี้" icon="📄" tone="blue" />
                         <KpiCard label="สัมภาษณ์แล้ว" value={kpis.totalInterviewed} sub={`Conversion ${kpis.interviewConv}%`} icon="🎙️" tone="violet" />
@@ -2406,7 +2471,6 @@
                         <KpiCard label="คอขวด (🔴+🟡)" value={kpis.overdueCount + kpis.atRiskCount} sub={`HM ${kpis.hmBottlenecks} • Recruiter ${kpis.recBottlenecks}`} icon="🚧" tone="rose" />
                       </div>
 
-                      {/* Search / Owner Filter / Add Button */}
                       <div className="ios-glass rounded-3xl overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2.5">
                           <div className="flex flex-wrap items-center gap-2 flex-1">
@@ -2673,6 +2737,123 @@
     }
 
     // =========================================================================
+    // 4.5 SECURE LOGIN SCREEN (APPLE iOS GLASS)
+    // =========================================================================
+    function SecureLoginScreen({ darkMode, onToggleDark, onLogin, appVersion }) {
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [showPass, setShowPass] = useState(false);
+      const [loading, setLoading] = useState(false);
+      const [errorMsg, setErrorMsg] = useState('');
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+        setLoading(true);
+        try {
+          await onLogin(email, password);
+        } catch (err) {
+          setErrorMsg(mapAuthErrorThai(err?.code));
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return (
+        <div className={`min-h-screen relative flex items-center justify-center p-4 overflow-hidden ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
+          <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/25 dark:bg-blue-600/25 blur-3xl"></div>
+            <div className="orb-float-slow absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-violet-400/25 dark:bg-violet-600/25 blur-3xl"></div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleDark}
+            className="fixed top-4 right-4 z-20 w-9 h-9 rounded-full ios-glass-subtle flex items-center justify-center text-sm cursor-pointer"
+            title="สลับธีม"
+          >
+            {darkMode ? '☀️' : '🌙'}
+          </button>
+
+          <div className="relative z-10 w-full max-w-md ios-modal-sheet rounded-3xl p-7 sm:p-8 animate-spring space-y-6">
+            <div className="text-center space-y-2">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 text-2xl">
+                🔐
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold">
+                <span>CONFIDENTIAL ACCESS</span>
+                <span>•</span>
+                <span>{appVersion}</span>
+              </div>
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight">
+                Manpower & Recruitment Command Center
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                กรุณาเข้าสู่ระบบด้วยบัญชีที่ได้รับอนุญาตเพื่อดูและอัปเดตข้อมูล
+              </p>
+            </div>
+
+            {errorMsg && (
+              <div className="p-3 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-xs font-bold text-rose-700 dark:text-rose-300 text-center">
+                ⚠️ {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="text-xs font-bold block mb-1.5">อีเมล (Email)</label>
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="w-full px-4 py-2.5 rounded-2xl ios-glass-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold block mb-1.5">รหัสผ่าน (Password)</label>
+                <div className="relative">
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full px-4 py-2.5 pr-12 rounded-2xl ios-glass-subtle text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass((s) => !s)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-blue-600 cursor-pointer"
+                  >
+                    {showPass ? 'ซ่อน' : 'ดู'}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-extrabold shadow-lg shadow-blue-500/25 transition-all disabled:opacity-60 cursor-pointer"
+              >
+                {loading ? 'กำลังตรวจสอบสิทธิ์...' : 'เข้าสู่ระบบ (Sign In)'}
+              </button>
+            </form>
+
+            <div className="pt-3 border-t border-slate-500/15 text-center text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              🛡️ ระบบนี้จำกัดเฉพาะผู้ได้รับสิทธิ์เท่านั้น (ไม่มีการสมัครสมาชิกด้วยตนเอง)<br />
+              หากยังไม่มีบัญชีหรือลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบ HR ของคุณ
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
     // 5. SUB-COMPONENTS (CLOUD BADGE, BU DROPDOWN, CARDS, BADGES)
     // =========================================================================
     function CloudStatusPill({ status }) {
@@ -2850,7 +3031,7 @@
     }
 
     // =========================================================================
-    // 6. UPLOAD JOB REQUISITION MODAL (MULTI-USER MERGE / REPLACE)
+    // 6. UPLOAD JOB REQUISITION MODAL
     // =========================================================================
     function ReqUploadModal({ hasExisting, onUpload, onDownloadTemplate, onClose }) {
       const fileRef = useRef(null);
@@ -3258,7 +3439,7 @@
     }
 
     // =========================================================================
-    // 8.5 TEAM ACTIVITY LOG & GOOGLE SITES DEPLOY GUIDE MODALS
+    // 8.5 TEAM ACTIVITY LOG & SECURITY / DEPLOY GUIDE MODALS
     // =========================================================================
     function ActivityLogModal({ logs, onClose }) {
       return (
@@ -3285,7 +3466,7 @@
                     </div>
                     <div className="font-semibold">{log.detail}</div>
                     <div className="text-[10px] text-slate-500 dark:text-slate-400 break-all">
-                      โดย: <strong>{log.actorName}</strong> (ID: <span className="font-mono">{log.actorId}</span>)
+                      โดย: <strong>{log.actorName}</strong> (<span className="font-mono">{log.actorId}</span>)
                     </div>
                   </div>
                 ))
@@ -3302,52 +3483,46 @@
     }
 
     function DeployGoogleSitesModal({ appVersion, onClose, addToast }) {
-      const deployCmd = 'firebase deploy --only hosting';
+      const secureRule = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /artifacts/{appId}/public/data/{document=**} {\n      allow read, write: if request.auth != null\n        && request.auth.token.firebase.sign_in_provider == 'password';\n    }\n  }\n}`;
       return (
         <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
           <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold">🌐 คู่มือ Embed ใน Google Sites & Deploy เวอร์ชันใหม่บนลิงก์เดิม</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">เวอร์ชันปัจจุบัน: <strong>{appVersion}</strong> — อัปเดตโค้ดใหม่ได้ตลอดโดยไม่ต้องแก้ลิงก์ใน Google Sites</p>
+                <h3 className="text-base font-extrabold">🔐 ความปลอดภัย (Confidential Login) & Google Sites</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">เวอร์ชัน: <strong>{appVersion}</strong> — ล็อกข้อมูลด้วย Email/Password โดย Admin เป็นผู้สร้างบัญชีเท่านั้น</p>
               </div>
               <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed flex-1">
               <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
-                <div className="font-extrabold text-blue-600 dark:text-blue-400">ขั้นตอนที่ 1: นำไฟล์ขึ้น Hosting ที่มีลิงก์ถาวร (Firebase Hosting หรือ GitHub Pages)</div>
+                <div className="font-extrabold text-emerald-600 dark:text-emerald-400">1. เปิดใช้งาน Email/Password และปิด Anonymous ใน Firebase</div>
                 <ol className="list-decimal pl-5 space-y-1">
-                  <li>บันทึกไฟล์นี้เป็นชื่อ <code>index.html</code> แล้วใส่ค่า <code>EXTERNAL_FIREBASE_CONFIG</code> จากโปรเจกต์ของคุณในโค้ด (เปิดใช้งาน Anonymous Auth และฐานข้อมูล Cloud)</li>
-                  <li>Deploy ขึ้น <strong>Firebase Hosting</strong> (จะได้ลิงก์ถาวรเช่น <code>https://your-project.web.app</code>) หรือ <strong>GitHub Pages</strong></li>
+                  <li>เข้า Firebase Console → <strong>Authentication → Sign-in method</strong></li>
+                  <li><strong>ปิด (Disable)</strong> ตัวเลือก <code>Anonymous</code></li>
+                  <li><strong>เปิด (Enable)</strong> ตัวเลือก <code>Email/Password</code> แล้วกด Save</li>
+                  <li>ไปที่แท็บ <strong>Users</strong> → กด <strong>Add user</strong> เพื่อเพิ่มอีเมลและรหัสผ่านให้เฉพาะคนในทีม (คนนอกจะสมัครเองไม่ได้)</li>
                 </ol>
               </div>
 
               <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
-                <div className="font-extrabold text-emerald-600 dark:text-emerald-400">ขั้นตอนที่ 2: นำไปฝัง (Embed) ใน Google Sites (ทำครั้งเดียวจบ)</div>
-                <ol className="list-decimal pl-5 space-y-1">
-                  <li>เปิดหน้า <strong>Google Sites</strong> ของทีมคุณ → กดเมนูขวา <strong>แทรก (Insert)</strong> → <strong>ฝัง (Embed)</strong></li>
-                  <li>เลือกแท็บ <strong>ตาม URL (By URL)</strong> แล้ววางลิงก์ถาวรจากขั้นตอนที่ 1 (เลือกแสดงผลแบบ <strong>ทั้งหน้า / Whole page</strong>)</li>
-                  <li>ขยายกรอบให้เต็มความกว้างหน้าเว็บแล้วกด <strong>เผยแพร่ (Publish)</strong> — ทุกคนในทีมจะอัปโหลดและเห็นข้อมูลตรงกันทันที</li>
-                </ol>
-              </div>
-
-              <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
-                <div className="font-extrabold text-violet-600 dark:text-violet-400">ขั้นตอนที่ 3: วิธี Deploy เวอร์ชันใหม่ในลิงก์เดิม</div>
-                <p>เมื่อมีการปรับฟีเจอร์หรือแก้โค้ดในอนาคต เพียงนำไฟล์ <code>index.html</code> เวอร์ชันใหม่ไปแทนที่ไฟล์เดิมแล้วรันคำสั่ง Deploy (หรือ Push ขึ้น GitHub):</p>
-                <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-[11px]">
-                  <span>{deployCmd}</span>
+                <div className="flex items-center justify-between">
+                  <div className="font-extrabold text-blue-600 dark:text-blue-400">2. ล็อกกฎฐานข้อมูล (Firestore Rules)</div>
                   <button
                     type="button"
-                    onClick={() => { if (copyTextFallback(deployCmd)) addToast('คัดลอกคำสั่งแล้ว', 'info'); }}
-                    className="px-2.5 py-1 rounded-lg bg-white/10 text-white hover:bg-white/20 text-[10px] font-sans font-bold cursor-pointer"
+                    onClick={() => { if (copyTextFallback(secureRule)) addToast('คัดลอก Firestore Rules แล้ว', 'info'); }}
+                    className="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-bold cursor-pointer"
                   >
-                    คัดลอก
+                    คัดลอกกฎ
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Google Sites จะโหลดเวอร์ชันใหม่ให้อัตโนมัติทันทีโดย <strong>ลิงก์เดิมไม่เปลี่ยน</strong> และ <strong>ข้อมูลบน Cloud ไม่หาย</strong>
-                </p>
+                <pre className="p-3 rounded-xl bg-slate-900 text-emerald-400 font-mono text-[10px] overflow-x-auto">{secureRule}</pre>
+              </div>
+
+              <div className="p-4 rounded-2xl ios-glass-subtle space-y-1.5">
+                <div className="font-extrabold text-violet-600 dark:text-violet-400">3. อัปเดตทับไฟล์เดิมบน GitHub Pages</div>
+                <p>ใส่ค่า <code>EXTERNAL_FIREBASE_CONFIG</code> ในไฟล์นี้แล้วอัปโหลดทับ <code>index.html</code> บน GitHub เดิม ลิงก์ใน Google Sites จะขึ้นหน้าจอ Login ทันทีโดยไม่ต้องแก้ลิงก์ครับ</p>
               </div>
             </div>
 
@@ -3488,7 +3663,7 @@
               </svg>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-2">
-              เริ่มต้นใช้งานร่วมกันทั้งทีม (Cloud Multi-User)
+              เริ่มต้นใช้งานร่วมกันทั้งทีม (Secure Cloud)
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed mb-6">
               ระบบพร้อมรับไฟล์ <strong>Job Requisition (.xlsx / .csv)</strong> และ <strong>แผนกำลังคน (Manpower Plan)</strong> จากข้อมูลจริงของคุณ โดยไม่มีข้อมูล Mock-up ค้างอยู่
