@@ -1,0 +1,3590 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Manpower & Recruitment Command Center (Cloud Multi-User)</title>
+
+  <!-- Google Fonts: Noto Sans Thai alongside Apple SF Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Noto Sans Thai"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 & ReactDOM 18 UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- SheetJS (xlsx) CDN -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Cloud Database & Auth SDK (ESM Bridge for Real-Time Multi-User Sync) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, collection, getDocs, writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__FB__ = {
+      initializeApp,
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged,
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      getDocs,
+      writeBatch,
+    };
+    window.__FB_READY__ = true;
+    window.dispatchEvent(new Event('fb-ready'));
+  </script>
+
+  <style>
+    /* Apple iOS Liquid Glass Design Tokens */
+    .ambient-daylight {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.12), transparent 48%),
+        linear-gradient(135deg, #f3f6fb 0%, #eef2f9 50%, #f7f9fc 100%);
+    }
+    .ambient-midnight {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(124, 58, 237, 0.20), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.14), transparent 50%),
+        linear-gradient(135deg, #070b14 0%, #0d1323 50%, #090e1a 100%);
+    }
+
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .dark .ios-glass {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .ios-glass-strong {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+    .dark .ios-glass-strong {
+      background: rgba(10, 15, 28, 0.78);
+      box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .ios-glass-subtle {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .dark .ios-glass-subtle {
+      background: rgba(30, 41, 59, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .ios-modal-sheet {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25);
+    }
+    .dark .ios-modal-sheet {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.05); }
+    }
+    .orb-float { animation: orbFloat 14s ease-in-out infinite; }
+    .orb-float-slow { animation: orbFloat 20s ease-in-out infinite reverse; }
+
+    @keyframes springPop {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-spring { animation: springPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Custom Slim Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-blue-500/20 selection:text-blue-700">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef, useEffect } = React;
+
+    // =========================================================================
+    // 1. CONSTANTS, VERSION & SELF-HOSTING CONFIG
+    // =========================================================================
+    const APP_VERSION = 'v2.0 Cloud';
+
+    // สำหรับการนำไป Deploy เองบน Firebase Hosting / GitHub Pages เพื่อ Embed ใน Google Sites:
+    // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางในตัวแปรด้านล่างนี้
+    const EXTERNAL_FIREBASE_CONFIG = {
+  	apiKey: "AIzaSyAMtdZ2VpAp9hGM8RhCXOkUtcHn5VxCuHI",
+  	authDomain: "mapower-recruitment-tracking.firebaseapp.com",
+  	projectId: "mapower-recruitment-tracking",
+  	storageBucket: "mapower-recruitment-tracking.firebasestorage.app",
+  	messagingSenderId: "136926719778",
+  	appId: "1:136926719778:web:2b9f1938da9a3b3a80bf7b",
+  	measurementId: "G-NLZYFKY7YV"
+};
+
+
+    const LOCAL_STORAGE_KEYS = {
+      REQS: 'mp_rec_cloud_fallback_reqs_v2',
+      MP: 'mp_rec_cloud_fallback_mp_v2',
+      SLA: 'mp_rec_cloud_fallback_sla_v2',
+      LOGS: 'mp_rec_cloud_fallback_logs_v2',
+      NAME: 'mp_rec_user_display_name',
+    };
+
+    const ROLE_LEVELS = [
+      'Executive / Lead',
+      'Senior / Specialist',
+      'Mid-Level',
+      'Junior / Associate',
+    ];
+
+    const DEFAULT_LEVEL_SLAS = {
+      'Executive / Lead': 60,
+      'Senior / Specialist': 45,
+      'Mid-Level': 35,
+      'Junior / Associate': 25,
+    };
+
+    const STAGES = ['Pre-Approved', 'Sourcing', 'Screening', 'Interview', 'Offer', 'Pending Join', 'Closed'];
+    const OWNERS = ['Hiring Manager', 'Recruiter', 'HRBP'];
+    const REASONS = [
+      'Additional hires in the budget (จ้างเพิ่มตามงบประมาณ)',
+      'Replace of resignation',
+      'Replace of Transfer',
+      'Additional hires outside the budget (จ้างเพิ่มนอกงบประมาณ)',
+    ];
+
+    // =========================================================================
+    // 2. HELPERS: DOC ID, CLIPBOARD, LOCAL STORAGE
+    // =========================================================================
+    function sanitizeDocId(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/[^a-zA-Z0-9ก-๙_-]/g, '_')
+        .slice(0, 120) || `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function readLocalJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeLocalJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    // =========================================================================
+    // 3. DATE, AGING, SLA, AUDIT & EXCEL PARSING UTILITIES
+    // =========================================================================
+    function cleanVal(v) {
+      if (v === null || v === undefined) return '';
+      const s = String(v).trim();
+      if (s === '–' || s === '-' || s === 'N/A' || s === 'null' || s === 'undefined') return '';
+      return s;
+    }
+
+    function makeAuditKey(buName, fgName) {
+      return `${(cleanVal(buName) || 'Unassigned BU').toLowerCase()}||${(cleanVal(fgName) || 'Unassigned Function Group').toLowerCase()}`;
+    }
+
+    function parseFlexibleDate(val) {
+      if (!val) return null;
+      if (val instanceof Date && !isNaN(val.getTime())) return val;
+      if (typeof val === 'number' && val > 20000) {
+        // Excel serial date
+        const utcDays = Math.floor(val - 25569);
+        const d = new Date(utcDays * 86400 * 1000);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      const str = String(val).trim();
+      if (!str || str === '–' || str === '-') return null;
+
+      // Match DD/MM/YYYY or DD/MM/YYYY HH:mm:ss
+      const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (dmy) {
+        const day = parseInt(dmy[1], 10);
+        const month = parseInt(dmy[2], 10) - 1;
+        const year = parseInt(dmy[3], 10);
+        const hh = parseInt(dmy[4] || '0', 10);
+        const mm = parseInt(dmy[5] || '0', 10);
+        const ss = parseInt(dmy[6] || '0', 10);
+        const d = new Date(year, month, day, hh, mm, ss);
+        if (!isNaN(d.getTime())) return d;
+      }
+
+      const iso = new Date(str);
+      return isNaN(iso.getTime()) ? null : iso;
+    }
+
+    function formatDateShort(val) {
+      const d = parseFlexibleDate(val);
+      if (!d) return cleanVal(val) || '—';
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function computeAgingDays(dateCreated) {
+      const d = parseFlexibleDate(dateCreated);
+      if (!d) return 0;
+      const now = new Date();
+      const diffMs = now.getTime() - d.getTime();
+      return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+    }
+
+    function inferJobLevel(title, grade) {
+      const text = `${title || ''} ${grade || ''}`.toLowerCase();
+      if (/vp|director|head|lead|manager|principal|architect|chief|exec/.test(text)) return 'Executive / Lead';
+      if (/senior|sr\.|specialist|expert|staff|master/.test(text)) return 'Senior / Specialist';
+      if (/junior|jr\.|associate|intern|trainee|officer|entry/.test(text)) return 'Junior / Associate';
+      return 'Mid-Level';
+    }
+
+    function normalizeRowKeys(rawRow) {
+      const out = {};
+      Object.keys(rawRow || {}).forEach((k) => {
+        const cleanKey = String(k).trim().toLowerCase().replace(/\s+/g, ' ');
+        out[cleanKey] = rawRow[k];
+      });
+      return out;
+    }
+
+    function pickField(normRow, candidates) {
+      for (const c of candidates) {
+        const key = c.toLowerCase();
+        if (normRow[key] !== undefined && normRow[key] !== '') return normRow[key];
+      }
+      return '';
+    }
+
+    function parseRequisitionRows(rawRows) {
+      if (!Array.isArray(rawRows)) return [];
+      const results = [];
+      rawRows.forEach((raw, idx) => {
+        const r = normalizeRowKeys(raw);
+        const reqId = cleanVal(pickField(r, ['job requisition id', 'req id', 'requisition id', 'id']));
+        const buName = cleanVal(pickField(r, ['business unit name', 'business unit', 'bu', 'bu name'])) || 'Unassigned BU';
+        const fgName = cleanVal(pickField(r, ['function group name', 'function group', 'department', 'team', 'หน่วยงาน'])) || 'Unassigned Function Group';
+
+        if (!reqId && fgName === 'Unassigned Function Group' && buName === 'Unassigned BU') return;
+
+        const divName = cleanVal(pickField(r, ['division name', 'division']));
+        const posNum = cleanVal(pickField(r, ['position number', 'position id']));
+        const explicitTitle = cleanVal(pickField(r, ['job title', 'position title', 'title', 'ตำแหน่ง']));
+        const jobTitle = explicitTitle || (divName ? `${divName} (${posNum || reqId || idx + 1})` : `${fgName} — Pos ${posNum || reqId || idx + 1}`);
+        const reqStatus = cleanVal(pickField(r, ['requisition status', 'status', 'สถานะ'])) || 'Approved';
+        const isClosed = reqStatus.toLowerCase() === 'closed' || reqStatus.toLowerCase() === 'cancelled';
+
+        const dateCreatedRaw = pickField(r, ['date created (timestamp)', 'date created', 'created date', 'open date']);
+        const jobStartRaw = pickField(r, ['job start date', 'target start date', 'start date']);
+        const jobGrade = cleanVal(pickField(r, ['job grade code', 'job grade', 'grade']));
+        const explicitLevel = cleanVal(pickField(r, ['job level', 'level', 'ระดับ']));
+        const jobLevel = ROLE_LEVELS.includes(explicitLevel) ? explicitLevel : inferJobLevel(jobTitle, jobGrade);
+
+        const explicitStage = cleanVal(pickField(r, ['stage', 'current stage', 'ขั้นตอนปัจจุบัน']));
+        const stage = explicitStage || (isClosed ? 'Closed' : reqStatus.toLowerCase().includes('pre') ? 'Pre-Approved' : 'Sourcing');
+
+        const customSlaRaw = pickField(r, ['custom sla', 'sla (days)', 'sla']);
+        const parsedCustomSla = customSlaRaw !== '' && !isNaN(Number(customSlaRaw)) && Number(customSlaRaw) > 0
+          ? Number(customSlaRaw)
+          : null;
+
+        results.push({
+          id: sanitizeDocId(`req_${reqId || idx}`),
+          reqId: reqId || `REQ-${10000 + idx}`,
+          buCode: cleanVal(pickField(r, ['business unit code', 'bu code'])),
+          buName,
+          companyCode: cleanVal(pickField(r, ['company code'])),
+          companyName: cleanVal(pickField(r, ['company name', 'company'])),
+          dateCreated: dateCreatedRaw instanceof Date ? formatDateShort(dateCreatedRaw) : cleanVal(dateCreatedRaw),
+          fgCode: cleanVal(pickField(r, ['function group code', 'fg code'])),
+          fgName,
+          divCode: cleanVal(pickField(r, ['division code'])),
+          divName,
+          immediateOrg: cleanVal(pickField(r, ['immediate organisation', 'immediate organization'])),
+          jobGrade,
+          jobStartDate: jobStartRaw instanceof Date ? formatDateShort(jobStartRaw) : cleanVal(jobStartRaw),
+          openings: Math.max(1, parseInt(pickField(r, ['number of openings', 'openings', 'headcount']), 10) || 1),
+          positionNumber: posNum,
+          reason: cleanVal(pickField(r, ['reason for hiring (เหตุผลที่ขอว่าจ้าง)', 'reason for hiring', 'reason', 'ประเภท'])) || REASONS[0],
+          reqStatus,
+          replacementFor: cleanVal(pickField(r, ['replacement for whom', 'replacement'])),
+          jobTitle,
+          jobLevel,
+          stage,
+          applicants: Math.max(0, parseInt(pickField(r, ['applicants', 'total applicants', 'ใบสมัคร']), 10) || 0),
+          interviewed: Math.max(0, parseInt(pickField(r, ['interviewed', 'interviews', 'สัมภาษณ์']), 10) || 0),
+          offered: Math.max(0, parseInt(pickField(r, ['offered', 'offer', 'offers']), 10) || 0),
+          owner: cleanVal(pickField(r, ['owner', 'blocker owner', 'ผู้รับผิดชอบ'])) || 'Recruiter',
+          blocker: cleanVal(pickField(r, ['blocker', 'blocker / next action', 'next action', 'คอขวด'])),
+          customSla: parsedCustomSla,
+        });
+      });
+      return results;
+    }
+
+    function parseManpowerRows(rawRows) {
+      if (!Array.isArray(rawRows)) return [];
+      const results = [];
+      rawRows.forEach((raw) => {
+        const r = normalizeRowKeys(raw);
+        const fgName = cleanVal(pickField(r, ['function group name', 'function group', 'department', 'team', 'หน่วยงาน']));
+        if (!fgName) return;
+        const buName = cleanVal(pickField(r, ['business unit name', 'business unit', 'bu', 'bu name'])) || 'Unassigned BU';
+        const fgCode = cleanVal(pickField(r, ['function group code', 'fg code']));
+        const budget = Math.max(0, parseInt(pickField(r, ['budget hc', 'budgeted hc', 'budget', 'plan', 'แผนกำลังคน']), 10) || 0);
+        const actual = Math.max(0, parseInt(pickField(r, ['actual hc', 'actual', 'onboard', 'กำลังคนจริง']), 10) || 0);
+        const pendingJoin = Math.max(0, parseInt(pickField(r, ['pending join', 'offer accepted', 'รอเริ่มงาน']), 10) || 0);
+        results.push({
+          id: sanitizeDocId(`mp_${buName}_${fgName}`),
+          buName,
+          fgCode,
+          fgName,
+          budget,
+          actual,
+          pendingJoin,
+        });
+      });
+      return results;
+    }
+
+    // =========================================================================
+    // 4. MAIN APPLICATION (MULTI-USER REAL-TIME CLOUD SYNC + LOCAL FALLBACK)
+    // =========================================================================
+    function App() {
+      const [darkMode, setDarkMode] = useState(false);
+
+      // Cloud Auth & Database State
+      const [db, setDb] = useState(null);
+      const [appId, setAppId] = useState('default-app-id');
+      const [user, setUser] = useState(null);
+      const [userId, setUserId] = useState('');
+      const [displayName, setDisplayName] = useState(() => localStorage.getItem(LOCAL_STORAGE_KEYS.NAME) || '');
+      const [cloudStatus, setCloudStatus] = useState('connecting'); // 'connecting' | 'synced' | 'saving' | 'error' | 'local'
+      const [cloudError, setCloudError] = useState('');
+
+      // Shared Data (starts empty — zero mock data; falls back to localStorage only if Cloud isn't configured)
+      const [requisitions, setRequisitions] = useState([]);
+      const [manpower, setManpower] = useState([]);
+      const [levelSlas, setLevelSlas] = useState(DEFAULT_LEVEL_SLAS);
+      const [warningThreshold, setWarningThreshold] = useState(70);
+      const [activityLogs, setActivityLogs] = useState([]);
+
+      // 4 Main Tabs & Global Filters
+      const [activeTab, setActiveTab] = useState('executive');
+      const [selectedBU, setSelectedBU] = useState('ALL');
+      const [selectedFG, setSelectedFG] = useState('ALL');
+      const [reqStatusFilter, setReqStatusFilter] = useState('ACTIVE');
+      const [meetingMode, setMeetingMode] = useState(false);
+      const [lastUpdated, setLastUpdated] = useState('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
+
+      // Audit & Tracker Controls
+      const [auditStatusFilter, setAuditStatusFilter] = useState('ALL');
+      const [expandedAuditKey, setExpandedAuditKey] = useState(null);
+      const [searchQuery, setSearchQuery] = useState('');
+      const [ownerFilter, setOwnerFilter] = useState('ALL');
+      const [sortConfig, setSortConfig] = useState({ key: 'slaRatio', direction: 'desc' });
+
+      // Modals & Toasts
+      const [showSlaModal, setShowSlaModal] = useState(false);
+      const [showReqUploadModal, setShowReqUploadModal] = useState(false);
+      const [showManpowerModal, setShowManpowerModal] = useState(false);
+      const [showClearModal, setShowClearModal] = useState(false);
+      const [showActivityModal, setShowActivityModal] = useState(false);
+      const [showDeployModal, setShowDeployModal] = useState(false);
+      const [editingReq, setEditingReq] = useState(null);
+      const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+      const [toasts, setToasts] = useState([]);
+
+      const isCloudActive = Boolean(user && db && window.__FB__ && cloudStatus !== 'local');
+
+      useEffect(() => {
+        document.documentElement.classList.toggle('dark', darkMode);
+      }, [darkMode]);
+
+      useEffect(() => {
+        try { localStorage.setItem(LOCAL_STORAGE_KEYS.NAME, displayName); } catch {}
+      }, [displayName]);
+
+      const addToast = (message, type = 'success') => {
+        const id = Date.now() + Math.random();
+        setToasts((prev) => [...prev, { id, message, type }]);
+        setTimeout(() => {
+          setToasts((prev) => prev.filter((t) => t.id !== id));
+        }, 3800);
+      };
+
+      // Step 1: Initialize Firebase & Authenticate (or gracefully enter Local Mode if config not set)
+      useEffect(() => {
+        let unsubAuth = null;
+        let cancelled = false;
+
+        const activateLocalMode = () => {
+          if (cancelled) return;
+          const savedReqs = readLocalJson(LOCAL_STORAGE_KEYS.REQS, []);
+          const savedMp = readLocalJson(LOCAL_STORAGE_KEYS.MP, []);
+          const savedSla = readLocalJson(LOCAL_STORAGE_KEYS.SLA, null);
+          const savedLogs = readLocalJson(LOCAL_STORAGE_KEYS.LOGS, []);
+          setRequisitions(savedReqs);
+          setManpower(savedMp);
+          if (savedSla?.levelSlas) setLevelSlas(savedSla.levelSlas);
+          if (typeof savedSla?.warningThreshold === 'number') setWarningThreshold(savedSla.warningThreshold);
+          setActivityLogs(savedLogs);
+          setCloudStatus('local');
+          setLastUpdated('โหมดบันทึกในเครื่อง (ตั้งค่า Firebase Config เพื่อซิงค์ทีมเรียลไทม์)');
+        };
+
+        const initCloud = async () => {
+          const fb = window.__FB__;
+          const resolvedConfig =
+            typeof __firebase_config !== 'undefined' && __firebase_config
+              ? JSON.parse(__firebase_config)
+              : EXTERNAL_FIREBASE_CONFIG;
+
+          if (!fb || !resolvedConfig || !resolvedConfig.apiKey) {
+            activateLocalMode();
+            return;
+          }
+
+          try {
+            const resolvedAppId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'manpower-recruitment-shared';
+            const app = fb.initializeApp(resolvedConfig);
+            const firestore = fb.getFirestore(app);
+            const auth = fb.getAuth(app);
+
+            if (!cancelled) {
+              setAppId(resolvedAppId);
+              setDb(firestore);
+            }
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await fb.signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await fb.signInAnonymously(auth);
+            }
+
+            unsubAuth = fb.onAuthStateChanged(auth, (currentUser) => {
+              if (cancelled) return;
+              if (currentUser) {
+                setUser(currentUser);
+                setUserId(currentUser.uid);
+                setCloudStatus('synced');
+              } else {
+                setUser(null);
+                setUserId('');
+              }
+            });
+          } catch (err) {
+            console.error('Cloud init error:', err);
+            if (!cancelled) {
+              setCloudError(err.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ — สลับเป็นโหมดบันทึกในเครื่องชั่วคราว');
+              activateLocalMode();
+            }
+          }
+        };
+
+        if (window.__FB_READY__) {
+          initCloud();
+        } else {
+          const timer = setTimeout(() => {
+            if (!window.__FB_READY__) activateLocalMode();
+          }, 2500);
+          const onReady = () => {
+            clearTimeout(timer);
+            initCloud();
+          };
+          window.addEventListener('fb-ready', onReady, { once: true });
+          return () => {
+            cancelled = true;
+            clearTimeout(timer);
+            window.removeEventListener('fb-ready', onReady);
+          };
+        }
+
+        return () => {
+          cancelled = true;
+          if (unsubAuth) unsubAuth();
+        };
+      }, []);
+
+      // Step 2: Subscribe to Shared Public Collections AFTER auth completes
+      useEffect(() => {
+        if (!user || !db || !window.__FB__) return;
+        const fb = window.__FB__;
+
+        const reqCol = fb.collection(db, 'artifacts', appId, 'public', 'data', 'requisitions');
+        const mpCol = fb.collection(db, 'artifacts', appId, 'public', 'data', 'manpower');
+        const slaDoc = fb.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'sla_config');
+        const logCol = fb.collection(db, 'artifacts', appId, 'public', 'data', 'activity_logs');
+
+        const unsubReqs = fb.onSnapshot(
+          reqCol,
+          (snap) => {
+            const list = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+            setRequisitions(list);
+            setCloudStatus('synced');
+            setLastUpdated(`ซิงค์เรียลไทม์แล้ว (${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.)`);
+          },
+          (err) => {
+            console.error('Requisitions listener error:', err);
+            setCloudStatus('error');
+            setCloudError('ไม่สามารถอ่านข้อมูล Job Requisition ได้');
+          }
+        );
+
+        const unsubMp = fb.onSnapshot(
+          mpCol,
+          (snap) => {
+            setManpower(snap.docs.map((d) => ({ ...d.data(), id: d.id })));
+          },
+          (err) => console.error('Manpower listener error:', err)
+        );
+
+        const unsubSla = fb.onSnapshot(
+          slaDoc,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data.levelSlas) setLevelSlas(data.levelSlas);
+              if (typeof data.warningThreshold === 'number') setWarningThreshold(data.warningThreshold);
+            }
+          },
+          (err) => console.error('SLA listener error:', err)
+        );
+
+        const unsubLogs = fb.onSnapshot(
+          logCol,
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({ ...d.data(), id: d.id }))
+              .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+              .slice(0, 40);
+            setActivityLogs(list);
+          },
+          (err) => console.error('Activity log listener error:', err)
+        );
+
+        return () => {
+          unsubReqs();
+          unsubMp();
+          unsubSla();
+          unsubLogs();
+        };
+      }, [user, db, appId]);
+
+      // Helper: Log Team Activity (Cloud or Local)
+      const recordActivity = async (action, detail) => {
+        const entry = {
+          id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          action,
+          detail,
+          actorName: displayName.trim() || 'ผู้ใช้งาน',
+          actorId: userId || 'local-user',
+          timestamp: Date.now(),
+          timeLabel: new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }),
+        };
+
+        if (isCloudActive) {
+          try {
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'activity_logs', entry.id), entry);
+          } catch (err) {
+            console.error('Activity log write error:', err);
+          }
+        } else {
+          setActivityLogs((prev) => {
+            const next = [entry, ...prev].slice(0, 40);
+            writeLocalJson(LOCAL_STORAGE_KEYS.LOGS, next);
+            return next;
+          });
+        }
+      };
+
+      // Helper: Chunked Batch Write (safe for >400 rows)
+      const commitChunkedOperations = async (operations) => {
+        if (!isCloudActive) return;
+        const fb = window.__FB__;
+        const CHUNK_SIZE = 400;
+        for (let i = 0; i < operations.length; i += CHUNK_SIZE) {
+          const batch = fb.writeBatch(db);
+          operations.slice(i, i + CHUNK_SIZE).forEach((op) => {
+            if (op.type === 'set') batch.set(op.ref, op.data);
+            else if (op.type === 'delete') batch.delete(op.ref);
+          });
+          await batch.commit();
+        }
+      };
+
+      // =====================================================================
+      // DERIVED DATA: ENRICHED REQS, AUDIT RECONCILIATION, FILTERS, KPIs
+      // =====================================================================
+      const enrichedReqs = useMemo(() => {
+        return requisitions.map((r) => {
+          const statusLower = String(r.reqStatus || '').toLowerCase();
+          const stageLower = String(r.stage || '').toLowerCase();
+          const isClosed = statusLower === 'closed' || statusLower === 'cancelled' || stageLower === 'closed';
+          const aging = computeAgingDays(r.dateCreated);
+          const effectiveSla = r.customSla && Number(r.customSla) > 0
+            ? Number(r.customSla)
+            : (levelSlas[r.jobLevel] || 45);
+          const slaRatio = effectiveSla > 0 ? Math.round((aging / effectiveSla) * 100) : 0;
+
+          let traffic = 'on_track';
+          if (isClosed) {
+            traffic = 'closed';
+          } else if (aging > effectiveSla) {
+            traffic = 'overdue';
+          } else if (slaRatio >= warningThreshold) {
+            traffic = 'at_risk';
+          }
+
+          const isOutOfBudget = String(r.reason || '').toLowerCase().includes('outside') ||
+            String(r.reason || '').includes('นอกงบ');
+
+          return {
+            ...r,
+            _isActive: !isClosed,
+            _aging: aging,
+            _effectiveSla: effectiveSla,
+            _slaRatio: slaRatio,
+            _traffic: traffic,
+            _isOutOfBudget: isOutOfBudget,
+          };
+        });
+      }, [requisitions, levelSlas, warningThreshold]);
+
+      // All Audit Rows (Reconciling Manpower vs Active Job Requisitions)
+      const allAuditRows = useMemo(() => {
+        const map = new Map();
+
+        manpower.forEach((m) => {
+          const key = makeAuditKey(m.buName, m.fgName);
+          map.set(key, {
+            key,
+            mpId: m.id,
+            buName: m.buName || 'Unassigned BU',
+            fgCode: m.fgCode || '',
+            fgName: m.fgName || 'Unassigned Function Group',
+            budget: Number(m.budget) || 0,
+            actual: Number(m.actual) || 0,
+            pendingJoin: Number(m.pendingJoin) || 0,
+            inPlan: true,
+            activeOpenings: 0,
+            outOfBudgetOpenings: 0,
+            activeReqs: [],
+            overdueCount: 0,
+          });
+        });
+
+        enrichedReqs.forEach((r) => {
+          if (!r._isActive) return;
+          const key = makeAuditKey(r.buName, r.fgName);
+          if (!map.has(key)) {
+            map.set(key, {
+              key,
+              mpId: null,
+              buName: r.buName || 'Unassigned BU',
+              fgCode: r.fgCode || '',
+              fgName: r.fgName || 'Unassigned Function Group',
+              budget: 0,
+              actual: 0,
+              pendingJoin: 0,
+              inPlan: false,
+              activeOpenings: 0,
+              outOfBudgetOpenings: 0,
+              activeReqs: [],
+              overdueCount: 0,
+            });
+          }
+          const entry = map.get(key);
+          const openings = Number(r.openings) || 1;
+          entry.activeOpenings += openings;
+          if (r._isOutOfBudget) entry.outOfBudgetOpenings += openings;
+          if (r._traffic === 'overdue') entry.overdueCount += 1;
+          entry.activeReqs.push(r);
+        });
+
+        return Array.from(map.values()).map((row) => {
+          const plannedVacancy = Math.max(0, row.budget - row.actual - row.pendingJoin);
+          const variance = row.activeOpenings - plannedVacancy; // >0 over-budget, <0 missing req
+          let auditStatus = 'matched';
+          if (!row.inPlan) {
+            auditStatus = 'unmapped';
+          } else if (row.activeOpenings > plannedVacancy) {
+            auditStatus = 'over_budget';
+          } else if (row.activeOpenings < plannedVacancy) {
+            auditStatus = 'missing_req';
+          }
+          const vacancyRate = row.budget > 0 ? Math.round((plannedVacancy / row.budget) * 1000) / 10 : 0;
+          return {
+            ...row,
+            plannedVacancy,
+            variance,
+            auditStatus,
+            vacancyRate,
+          };
+        }).sort((a, b) => {
+          const priority = { over_budget: 0, unmapped: 1, missing_req: 2, matched: 3 };
+          if (priority[a.auditStatus] !== priority[b.auditStatus]) {
+            return priority[a.auditStatus] - priority[b.auditStatus];
+          }
+          return b.activeOpenings - a.activeOpenings;
+        });
+      }, [manpower, enrichedReqs]);
+
+      const unmappedAllCount = useMemo(
+        () => allAuditRows.filter((r) => r.auditStatus === 'unmapped').length,
+        [allAuditRows]
+      );
+
+      // BU Dropdown Options with counts and alert indicators
+      const buOptions = useMemo(() => {
+        const buMap = new Map();
+        const touch = (bu) => {
+          const name = bu || 'Unassigned BU';
+          if (!buMap.has(name)) buMap.set(name, { name, openCount: 0, hasAlert: false });
+          return buMap.get(name);
+        };
+        manpower.forEach((m) => touch(m.buName));
+        enrichedReqs.forEach((r) => {
+          const entry = touch(r.buName);
+          if (r._isActive) {
+            entry.openCount += Number(r.openings) || 1;
+            if (r._traffic === 'overdue') entry.hasAlert = true;
+          }
+        });
+        allAuditRows.forEach((a) => {
+          if (a.auditStatus === 'over_budget' || a.auditStatus === 'unmapped') {
+            touch(a.buName).hasAlert = true;
+          }
+        });
+        return Array.from(buMap.values()).sort((a, b) => b.openCount - a.openCount || a.name.localeCompare(b.name));
+      }, [manpower, enrichedReqs, allAuditRows]);
+
+      // Function Group options filtered by selected BU
+      const fgOptions = useMemo(() => {
+        const set = new Set();
+        allAuditRows.forEach((r) => {
+          if (selectedBU === 'ALL' || r.buName === selectedBU) set.add(r.fgName);
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }, [allAuditRows, selectedBU]);
+
+      // Filtered Audit Rows
+      const filteredAuditRows = useMemo(() => {
+        return allAuditRows.filter((r) => {
+          if (selectedBU !== 'ALL' && r.buName !== selectedBU) return false;
+          if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return false;
+          return true;
+        });
+      }, [allAuditRows, selectedBU, selectedFG]);
+
+      const displayedAuditRows = useMemo(() => {
+        if (auditStatusFilter === 'ALL') return filteredAuditRows;
+        return filteredAuditRows.filter((r) => r.auditStatus === auditStatusFilter);
+      }, [filteredAuditRows, auditStatusFilter]);
+
+      // Filtered Requisitions (Global BU/FG/Status + Meeting Mode + Search/Owner + Sort)
+      const filteredReqs = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        const list = enrichedReqs.filter((r) => {
+          if (selectedBU !== 'ALL' && r.buName !== selectedBU) return false;
+          if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return false;
+          if (reqStatusFilter === 'ACTIVE' && !r._isActive) return false;
+          if (reqStatusFilter === 'CLOSED' && r._isActive) return false;
+          if (meetingMode && r._traffic !== 'overdue' && r._traffic !== 'at_risk') return false;
+          if (ownerFilter !== 'ALL' && r.owner !== ownerFilter) return false;
+          if (q) {
+            const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r.buName} ${r.divName} ${r.blocker} ${r.owner} ${r.positionNumber}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = sortConfig.direction === 'asc' ? 1 : -1;
+        return [...list].sort((a, b) => {
+          switch (sortConfig.key) {
+            case 'aging': return (a._aging - b._aging) * dir;
+            case 'slaRatio': return (a._slaRatio - b._slaRatio) * dir;
+            case 'applicants': return (a.applicants - b.applicants) * dir;
+            case 'reqId': return String(a.reqId).localeCompare(String(b.reqId)) * dir;
+            case 'jobTitle': return String(a.jobTitle).localeCompare(String(b.jobTitle)) * dir;
+            default: return (a._slaRatio - b._slaRatio) * dir;
+          }
+        });
+      }, [enrichedReqs, selectedBU, selectedFG, reqStatusFilter, meetingMode, ownerFilter, searchQuery, sortConfig]);
+
+      // KPIs & Pipeline Summary
+      const kpis = useMemo(() => {
+        const budget = filteredAuditRows.reduce((s, r) => s + r.budget, 0);
+        const actual = filteredAuditRows.reduce((s, r) => s + r.actual, 0);
+        const pendingJoin = filteredAuditRows.reduce((s, r) => s + r.pendingJoin, 0);
+        const activeOpenings = filteredAuditRows.reduce((s, r) => s + r.activeOpenings, 0);
+        const vacancyRate = budget > 0 ? Math.round((activeOpenings / budget) * 1000) / 10 : 0;
+        const postJoinVacancy = budget > 0 ? Math.max(0, Math.round(((budget - actual - pendingJoin) / budget) * 1000) / 10) : 0;
+
+        const scopeActiveReqs = enrichedReqs.filter((r) => {
+          if (!r._isActive) return false;
+          if (selectedBU !== 'ALL' && r.buName !== selectedBU) return false;
+          if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return false;
+          return true;
+        });
+
+        const totalApplicants = filteredReqs.reduce((s, r) => s + (Number(r.applicants) || 0), 0);
+        const totalInterviewed = filteredReqs.reduce((s, r) => s + (Number(r.interviewed) || 0), 0);
+        const totalOffered = filteredReqs.reduce((s, r) => s + (Number(r.offered) || 0), 0);
+        const interviewConv = totalApplicants > 0 ? Math.round((totalInterviewed / totalApplicants) * 100) : 0;
+        const offerConv = totalInterviewed > 0 ? Math.round((totalOffered / totalInterviewed) * 100) : 0;
+
+        const overdueCount = scopeActiveReqs.filter((r) => r._traffic === 'overdue').length;
+        const atRiskCount = scopeActiveReqs.filter((r) => r._traffic === 'at_risk').length;
+        const hmBottlenecks = scopeActiveReqs.filter((r) => (r._traffic === 'overdue' || r._traffic === 'at_risk') && r.owner === 'Hiring Manager').length;
+        const recBottlenecks = scopeActiveReqs.filter((r) => (r._traffic === 'overdue' || r._traffic === 'at_risk') && r.owner === 'Recruiter').length;
+        const outOfBudgetCount = scopeActiveReqs.filter((r) => r._isOutOfBudget).length;
+
+        const overBudgetGroups = filteredAuditRows.filter((r) => r.auditStatus === 'over_budget').length;
+        const missingReqGroups = filteredAuditRows.filter((r) => r.auditStatus === 'missing_req').length;
+        const matchedGroups = filteredAuditRows.filter((r) => r.auditStatus === 'matched').length;
+        const unmappedGroups = filteredAuditRows.filter((r) => r.auditStatus === 'unmapped').length;
+
+        return {
+          budget,
+          actual,
+          pendingJoin,
+          activeOpenings,
+          vacancyRate,
+          postJoinVacancy,
+          totalApplicants,
+          totalInterviewed,
+          totalOffered,
+          interviewConv,
+          offerConv,
+          overdueCount,
+          atRiskCount,
+          hmBottlenecks,
+          recBottlenecks,
+          outOfBudgetCount,
+          overBudgetGroups,
+          missingReqGroups,
+          matchedGroups,
+          unmappedGroups,
+        };
+      }, [filteredAuditRows, enrichedReqs, filteredReqs, selectedBU, selectedFG]);
+
+      // BU Comparison Summary for Executive Dashboard
+      const buComparison = useMemo(() => {
+        const map = new Map();
+        allAuditRows.forEach((r) => {
+          if (!map.has(r.buName)) {
+            map.set(r.buName, { buName: r.buName, budget: 0, actual: 0, pendingJoin: 0, activeOpenings: 0, overdue: 0 });
+          }
+          const b = map.get(r.buName);
+          b.budget += r.budget;
+          b.actual += r.actual;
+          b.pendingJoin += r.pendingJoin;
+          b.activeOpenings += r.activeOpenings;
+          b.overdue += r.overdueCount;
+        });
+        return Array.from(map.values()).sort((a, b) => b.activeOpenings - a.activeOpenings);
+      }, [allAuditRows]);
+
+      // Smart Insights for Executive Dashboard
+      const smartInsights = useMemo(() => {
+        const insights = [];
+        const highestRiskGroup = [...filteredAuditRows].sort((a, b) => b.overdueCount - a.overdueCount || b.activeOpenings - a.activeOpenings)[0];
+        if (highestRiskGroup && highestRiskGroup.activeOpenings > 0) {
+          insights.push({
+            icon: '🎯',
+            title: 'หน่วยงานที่ต้องเร่งปิดตำแหน่งสูงสุด',
+            body: `${highestRiskGroup.fgName} (${highestRiskGroup.buName}) มีตำแหน่งเปิดรับ ${highestRiskGroup.activeOpenings} อัตรา${highestRiskGroup.overdueCount > 0 ? ` และเกิน SLA แล้ว ${highestRiskGroup.overdueCount} รายการ` : ''}`,
+            tone: highestRiskGroup.overdueCount > 0 ? 'rose' : 'blue',
+          });
+        }
+
+        if (kpis.overdueCount + kpis.atRiskCount > 0) {
+          const mainOwner = kpis.hmBottlenecks > kpis.recBottlenecks ? 'Hiring Manager' : 'Recruiter';
+          insights.push({
+            icon: '⚡',
+            title: 'วิเคราะห์รากเหง้าคอขวด (Bottleneck Owner)',
+            body: `พบ ${kpis.overdueCount + kpis.atRiskCount} ตำแหน่งที่ติดคอขวด (🔴 ${kpis.overdueCount} / 🟡 ${kpis.atRiskCount}) โดยค้างอยู่ที่ ${mainOwner} มากที่สุด (HM: ${kpis.hmBottlenecks}, Recruiter: ${kpis.recBottlenecks})`,
+            tone: 'amber',
+          });
+        } else {
+          insights.push({
+            icon: '✅',
+            title: 'สถานะ SLA อยู่ในเกณฑ์ดี',
+            body: 'ยังไม่มีตำแหน่งที่เกินกำหนด SLA หรืออยู่ในภาวะเฝ้าระวังในขอบเขตที่เลือก',
+            tone: 'emerald',
+          });
+        }
+
+        if (kpis.overBudgetGroups > 0 || kpis.unmappedGroups > 0) {
+          insights.push({
+            icon: '🛡️',
+            title: 'แจ้งเตือนการตรวจสอบเทียบแผน (Audit Alert)',
+            body: `พบ ${kpis.overBudgetGroups} หน่วยงานเปิดรับเกินแผน และ ${kpis.unmappedGroups} หน่วยงานยังไม่อยู่ในแผน Manpower แนะนำตรวจสอบในแท็บ "ตรวจสอบเทียบแผน"`,
+            tone: 'violet',
+          });
+        } else {
+          insights.push({
+            icon: '📊',
+            title: 'อัตราการแปลงผู้สมัคร (Funnel Health)',
+            body: `ใบสมัคร ${kpis.totalApplicants} → สัมภาษณ์ ${kpis.totalInterviewed} (${kpis.interviewConv}%) → Offer ${kpis.totalOffered} (${kpis.offerConv}%)`,
+            tone: 'blue',
+          });
+        }
+
+        insights.push({
+          icon: '📈',
+          title: 'คาดการณ์ Vacancy หลังผู้สมัครเริ่มงานครบ',
+          body: kpis.budget > 0
+            ? `ปัจจุบัน Actual ${kpis.actual}/${kpis.budget} คน และมี Pending Join ${kpis.pendingJoin} คน เมื่อเริ่มงานครบจะเหลือช่องว่างตามแผน ${kpis.postJoinVacancy}%`
+            : 'อัปโหลดหรือตั้งค่าแผนกำลังคน (Budget HC) เพื่อคำนวณ Vacancy Rate อัตโนมัติ',
+          tone: 'emerald',
+        });
+
+        return insights;
+      }, [filteredAuditRows, kpis]);
+
+      const topUrgentReqs = useMemo(() => {
+        return enrichedReqs
+          .filter((r) => r._isActive && (selectedBU === 'ALL' || r.buName === selectedBU) && (selectedFG === 'ALL' || r.fgName === selectedFG))
+          .sort((a, b) => b._slaRatio - a._slaRatio || b._aging - a._aging)
+          .slice(0, 5);
+      }, [enrichedReqs, selectedBU, selectedFG]);
+
+      const handleSort = (key) => {
+        setSortConfig((prev) => ({
+          key,
+          direction: prev.key === key && prev.direction === 'desc' ? 'asc' : 'desc',
+        }));
+      };
+
+      // =====================================================================
+      // CLOUD-SYNCED (OR LOCAL FALLBACK) FILE UPLOAD / DOWNLOAD / CRUD HANDLERS
+      // =====================================================================
+      const handleUploadJobRequisition = (file, mode = 'merge') => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            if (isCloudActive) setCloudStatus('saving');
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array', cellDates: true });
+            const sheetNames = wb.SheetNames;
+            const reqSheetName =
+              sheetNames.find((s) => s.toLowerCase().includes('requisition')) ||
+              sheetNames.find((s) => s.toLowerCase().includes('recruitment')) ||
+              sheetNames[0];
+
+            const rawReqRows = XLSX.utils.sheet_to_json(wb.Sheets[reqSheetName], { defval: '' });
+            const parsedReqs = parseRequisitionRows(rawReqRows);
+
+            if (parsedReqs.length === 0) {
+              if (isCloudActive) setCloudStatus('synced');
+              addToast('ไม่พบข้อมูล Job Requisition ในไฟล์ที่อัปโหลด', 'error');
+              return;
+            }
+
+            const nowIso = new Date().toISOString();
+            const actor = displayName.trim() || userId || 'local-user';
+            const existingByReqId = new Map(requisitions.map((r) => [String(r.reqId).trim(), r]));
+
+            const preparedReqs = parsedReqs.map((item, idx) => {
+              const stableId = sanitizeDocId(`req_${item.reqId || idx}`);
+              const prev = existingByReqId.get(String(item.reqId).trim());
+              return mode === 'merge' && prev
+                ? {
+                    ...item,
+                    id: prev.id || stableId,
+                    applicants: item.applicants || prev.applicants || 0,
+                    interviewed: item.interviewed || prev.interviewed || 0,
+                    offered: item.offered || prev.offered || 0,
+                    blocker: item.blocker || prev.blocker || '',
+                    customSla: item.customSla !== null ? item.customSla : (prev.customSla ?? null),
+                    updatedBy: actor,
+                    updatedAt: nowIso,
+                  }
+                : {
+                    ...item,
+                    id: stableId,
+                    updatedBy: actor,
+                    updatedAt: nowIso,
+                  };
+            });
+
+            const mpSheetName = sheetNames.find((s) => s.toLowerCase().includes('manpower'));
+            let parsedMp = [];
+            if (mpSheetName) {
+              const rawMpRows = XLSX.utils.sheet_to_json(wb.Sheets[mpSheetName], { defval: '' });
+              parsedMp = parseManpowerRows(rawMpRows);
+            }
+            const mpMsg = parsedMp.length > 0 ? ` และแผน Manpower ${parsedMp.length} หน่วยงาน` : '';
+
+            if (isCloudActive) {
+              const fb = window.__FB__;
+              const ops = [];
+              if (mode === 'replace') {
+                const existingSnap = await fb.getDocs(fb.collection(db, 'artifacts', appId, 'public', 'data', 'requisitions'));
+                existingSnap.docs.forEach((d) => ops.push({ type: 'delete', ref: d.ref }));
+              }
+              preparedReqs.forEach((merged) => {
+                ops.push({
+                  type: 'set',
+                  ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', merged.id),
+                  data: merged,
+                });
+              });
+              parsedMp.forEach((m) => {
+                const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
+                ops.push({
+                  type: 'set',
+                  ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', mpId),
+                  data: { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso },
+                });
+              });
+              await commitChunkedOperations(ops);
+              setCloudStatus('synced');
+            } else {
+              setRequisitions((prev) => {
+                const nextMap = new Map(mode === 'replace' ? [] : prev.map((x) => [x.id, x]));
+                preparedReqs.forEach((item) => nextMap.set(item.id, item));
+                const nextList = Array.from(nextMap.values());
+                writeLocalJson(LOCAL_STORAGE_KEYS.REQS, nextList);
+                return nextList;
+              });
+              if (parsedMp.length > 0) {
+                setManpower((prev) => {
+                  const nextMap = new Map(prev.map((x) => [x.id, x]));
+                  parsedMp.forEach((m) => {
+                    const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
+                    nextMap.set(mpId, { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso });
+                  });
+                  const nextList = Array.from(nextMap.values());
+                  writeLocalJson(LOCAL_STORAGE_KEYS.MP, nextList);
+                  return nextList;
+                });
+              }
+            }
+
+            await recordActivity(
+              'Upload Job Requisition',
+              `อัปโหลดไฟล์ "${file.name}" (${preparedReqs.length} รายการ${mpMsg}) โหมด ${mode === 'merge' ? 'ผสานข้อมูล' : 'แทนที่ทั้งหมด'}`
+            );
+
+            setShowReqUploadModal(false);
+            addToast(`บันทึกสำเร็จ: Job Requisition ${preparedReqs.length} รายการ${mpMsg}`);
+          } catch (err) {
+            console.error(err);
+            if (isCloudActive) setCloudStatus('error');
+            addToast('ไม่สามารถอ่านหรือบันทึกไฟล์ได้ กรุณาตรวจสอบไฟล์อีกครั้ง', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      };
+
+      const handleUploadManpowerFile = (file, mode = 'merge') => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            if (isCloudActive) setCloudStatus('saving');
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array', cellDates: true });
+            const mpSheetName = wb.SheetNames.find((s) => s.toLowerCase().includes('manpower')) || wb.SheetNames[0];
+            const rawMpRows = XLSX.utils.sheet_to_json(wb.Sheets[mpSheetName], { defval: '' });
+            const parsedMp = parseManpowerRows(rawMpRows);
+
+            if (parsedMp.length === 0) {
+              if (isCloudActive) setCloudStatus('synced');
+              addToast('ไม่พบข้อมูลแผนกำลังคน (ต้องมีคอลัมน์ Function Group Name)', 'error');
+              return;
+            }
+
+            const nowIso = new Date().toISOString();
+            const actor = displayName.trim() || userId || 'local-user';
+
+            if (isCloudActive) {
+              const fb = window.__FB__;
+              const ops = [];
+              if (mode === 'replace') {
+                const existingSnap = await fb.getDocs(fb.collection(db, 'artifacts', appId, 'public', 'data', 'manpower'));
+                existingSnap.docs.forEach((d) => ops.push({ type: 'delete', ref: d.ref }));
+              }
+              parsedMp.forEach((m) => {
+                const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
+                ops.push({
+                  type: 'set',
+                  ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', mpId),
+                  data: { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso },
+                });
+              });
+              await commitChunkedOperations(ops);
+              setCloudStatus('synced');
+            } else {
+              setManpower((prev) => {
+                const nextMap = new Map(mode === 'replace' ? [] : prev.map((x) => [x.id, x]));
+                parsedMp.forEach((m) => {
+                  const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
+                  nextMap.set(mpId, { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso });
+                });
+                const nextList = Array.from(nextMap.values());
+                writeLocalJson(LOCAL_STORAGE_KEYS.MP, nextList);
+                return nextList;
+              });
+            }
+
+            await recordActivity(
+              'Upload Manpower',
+              `อัปโหลดไฟล์ "${file.name}" (${parsedMp.length} หน่วยงาน) โหมด ${mode === 'merge' ? 'ผสานข้อมูล' : 'แทนที่ทั้งหมด'}`
+            );
+            addToast(`บันทึกแผน Manpower ${parsedMp.length} หน่วยงานเรียบร้อยแล้ว`);
+          } catch (err) {
+            console.error(err);
+            if (isCloudActive) setCloudStatus('error');
+            addToast('ไม่สามารถอ่านหรือบันทึกไฟล์ Manpower ได้', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      };
+
+      const handleAutoSyncUnmapped = async () => {
+        const unmapped = allAuditRows.filter((r) => r.auditStatus === 'unmapped');
+        if (unmapped.length === 0) {
+          addToast('ทุก Function Group จาก Job Requisition อยู่ในแผน Manpower แล้ว', 'info');
+          return;
+        }
+        try {
+          const nowIso = new Date().toISOString();
+          const actor = displayName.trim() || userId || 'local-user';
+          const newItems = unmapped.map((u) => ({
+            id: sanitizeDocId(`mp_${u.buName}_${u.fgName}`),
+            buName: u.buName,
+            fgCode: u.fgCode || '',
+            fgName: u.fgName,
+            budget: u.activeOpenings,
+            actual: 0,
+            pendingJoin: 0,
+            updatedBy: actor,
+            updatedAt: nowIso,
+          }));
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = newItems.map((item) => ({
+              type: 'set',
+              ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', item.id),
+              data: item,
+            }));
+            await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const next = [...prev, ...newItems];
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+
+          await recordActivity('Sync Manpower', `ดึง ${unmapped.length} หน่วยงานจาก Job Requisition เข้าแผนกำลังคน`);
+          addToast(`ซิงค์ ${unmapped.length} หน่วยงานเข้าแผน Manpower เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('เกิดข้อผิดพลาดในการซิงค์หน่วยงาน', 'error');
+        }
+      };
+
+      const handleQuickAddAuditToManpower = async (auditRow) => {
+        try {
+          const mpId = sanitizeDocId(`mp_${auditRow.buName}_${auditRow.fgName}`);
+          const payload = {
+            id: mpId,
+            buName: auditRow.buName,
+            fgCode: auditRow.fgCode || '',
+            fgName: auditRow.fgName,
+            budget: auditRow.activeOpenings,
+            actual: 0,
+            pendingJoin: 0,
+            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedAt: new Date().toISOString(),
+          };
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', mpId), payload);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const next = [...prev, payload];
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+
+          await recordActivity('Add Manpower', `เพิ่มหน่วยงาน "${auditRow.fgName}" เข้าแผนกำลังคน`);
+          addToast(`เพิ่ม "${auditRow.fgName}" เข้าแผน Manpower แล้ว`);
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('ไม่สามารถเพิ่มหน่วยงานได้', 'error');
+        }
+      };
+
+      const handleDownloadFullTemplate = () => {
+        const wb = XLSX.utils.book_new();
+        const reqHeaders = [[
+          'Job Requisition ID', 'Business Unit Code', 'Business Unit Name',
+          'Company Code', 'Company Name', 'Date Created (Timestamp)',
+          'Function Group Code', 'Function Group Name', 'Division Code', 'Division Name',
+          'Immediate Organisation', 'Job Grade Code', 'Job Start Date',
+          'Number of Openings', 'Position Number', 'Reason for hiring (เหตุผลที่ขอว่าจ้าง)',
+          'Requisition Status', 'Replacement for whom',
+          'Job Title', 'Job Level', 'Stage', 'Applicants', 'Interviewed', 'Offered', 'Owner', 'Blocker', 'Custom SLA',
+        ]];
+        const mpHeaders = [[
+          'Business Unit Name', 'Function Group Code', 'Function Group Name',
+          'Budget HC', 'Actual HC', 'Pending Join',
+        ]];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(reqHeaders), 'Job Requisition');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mpHeaders), 'Manpower');
+        XLSX.writeFile(wb, 'Template_Job_Requisition_and_Manpower.xlsx');
+        addToast('ดาวน์โหลดเทมเพลตเรียบร้อยแล้ว');
+      };
+
+      const handleDownloadManpowerTemplate = () => {
+        const wb = XLSX.utils.book_new();
+        const mpHeaders = [[
+          'Business Unit Name', 'Function Group Code', 'Function Group Name',
+          'Budget HC', 'Actual HC', 'Pending Join',
+        ]];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mpHeaders), 'Manpower');
+        XLSX.writeFile(wb, 'Template_Manpower_Plan.xlsx');
+        addToast('ดาวน์โหลดเทมเพลต Manpower เรียบร้อยแล้ว');
+      };
+
+      const handleExportFullReport = () => {
+        const wb = XLSX.utils.book_new();
+        const reqData = enrichedReqs.map((r) => ({
+          'Job Requisition ID': r.reqId,
+          'Business Unit Code': r.buCode,
+          'Business Unit Name': r.buName,
+          'Company Code': r.companyCode,
+          'Company Name': r.companyName,
+          'Date Created (Timestamp)': r.dateCreated,
+          'Function Group Code': r.fgCode,
+          'Function Group Name': r.fgName,
+          'Division Code': r.divCode,
+          'Division Name': r.divName,
+          'Immediate Organisation': r.immediateOrg,
+          'Job Grade Code': r.jobGrade,
+          'Job Start Date': r.jobStartDate,
+          'Number of Openings': r.openings,
+          'Position Number': r.positionNumber,
+          'Reason for hiring (เหตุผลที่ขอว่าจ้าง)': r.reason,
+          'Requisition Status': r.reqStatus,
+          'Replacement for whom': r.replacementFor,
+          'Job Title': r.jobTitle,
+          'Job Level': r.jobLevel,
+          'Stage': r.stage,
+          'Aging (Days)': r._aging,
+          'Effective SLA': r._effectiveSla,
+          'SLA Status': r._traffic,
+          'Applicants': r.applicants,
+          'Interviewed': r.interviewed,
+          'Offered': r.offered,
+          'Owner': r.owner,
+          'Blocker': r.blocker,
+          'Custom SLA': r.customSla ?? '',
+        }));
+
+        const mpData = manpower.map((m) => ({
+          'Business Unit Name': m.buName,
+          'Function Group Code': m.fgCode,
+          'Function Group Name': m.fgName,
+          'Budget HC': m.budget,
+          'Actual HC': m.actual,
+          'Pending Join': m.pendingJoin,
+        }));
+
+        const auditData = allAuditRows.map((a) => ({
+          'Business Unit Name': a.buName,
+          'Function Group Name': a.fgName,
+          'Budget HC': a.budget,
+          'Actual HC': a.actual,
+          'Pending Join': a.pendingJoin,
+          'Planned Vacancy': a.plannedVacancy,
+          'Active Open Reqs': a.activeOpenings,
+          'Variance (Req - Vacancy)': a.variance,
+          'Audit Status': a.auditStatus,
+          'Out-of-Budget Reqs': a.outOfBudgetOpenings,
+        }));
+
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(reqData), 'Job Requisition');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mpData), 'Manpower');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(auditData), 'Audit_Req_vs_Manpower');
+        XLSX.writeFile(wb, `Manpower_Recruitment_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        addToast('ส่งออกรายงาน Excel 3 ชีตเรียบร้อยแล้ว');
+      };
+
+      const handleClearAllData = async () => {
+        try {
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = [];
+            const reqSnap = await fb.getDocs(fb.collection(db, 'artifacts', appId, 'public', 'data', 'requisitions'));
+            reqSnap.docs.forEach((d) => ops.push({ type: 'delete', ref: d.ref }));
+            const mpSnap = await fb.getDocs(fb.collection(db, 'artifacts', appId, 'public', 'data', 'manpower'));
+            mpSnap.docs.forEach((d) => ops.push({ type: 'delete', ref: d.ref }));
+            await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setRequisitions([]);
+            setManpower([]);
+            writeLocalJson(LOCAL_STORAGE_KEYS.REQS, []);
+            writeLocalJson(LOCAL_STORAGE_KEYS.MP, []);
+          }
+
+          await recordActivity('Clear Data', `ล้างข้อมูลทั้งหมด (${requisitions.length} Reqs, ${manpower.length} Manpower)`);
+          setSelectedBU('ALL');
+          setSelectedFG('ALL');
+          setReqStatusFilter('ACTIVE');
+          setMeetingMode(false);
+          setSearchQuery('');
+          setOwnerFilter('ALL');
+          setAuditStatusFilter('ALL');
+          setExpandedAuditKey(null);
+          setShowClearModal(false);
+          addToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว', 'info');
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('เกิดข้อผิดพลาดในการล้างข้อมูล', 'error');
+        }
+      };
+
+      const handleSaveReq = async (updated) => {
+        try {
+          const finalReqId = updated.reqId.trim() || `REQ-${Math.floor(10000 + Math.random() * 90000)}`;
+          const docId = updated.id || sanitizeDocId(`req_${finalReqId}_${Date.now()}`);
+          const payload = {
+            ...updated,
+            id: docId,
+            reqId: finalReqId,
+            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedAt: new Date().toISOString(),
+          };
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', docId), payload);
+            setCloudStatus('synced');
+          } else {
+            setRequisitions((prev) => {
+              const exists = prev.some((r) => r.id === docId);
+              const next = exists ? prev.map((r) => (r.id === docId ? payload : r)) : [payload, ...prev];
+              writeLocalJson(LOCAL_STORAGE_KEYS.REQS, next);
+              return next;
+            });
+          }
+
+          await recordActivity(updated.id ? 'Edit Requisition' : 'Add Requisition', `${finalReqId} — ${payload.jobTitle}`);
+          addToast(`บันทึก ${finalReqId} เรียบร้อยแล้ว`);
+          setEditingReq(null);
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('ไม่สามารถบันทึกตำแหน่งงานได้', 'error');
+        }
+      };
+
+      const handleDeleteReq = async (id) => {
+        try {
+          const target = requisitions.find((r) => r.id === id);
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.deleteDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', id));
+            setCloudStatus('synced');
+          } else {
+            setRequisitions((prev) => {
+              const next = prev.filter((r) => r.id !== id);
+              writeLocalJson(LOCAL_STORAGE_KEYS.REQS, next);
+              return next;
+            });
+          }
+          await recordActivity('Delete Requisition', target ? `${target.reqId} — ${target.jobTitle}` : id);
+          setConfirmDeleteId(null);
+          addToast('ลบรายการ Job Requisition เรียบร้อยแล้ว', 'info');
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('ไม่สามารถลบรายการได้', 'error');
+        }
+      };
+
+      const handleUpdateManpowerField = async (id, field, value) => {
+        const num = Math.max(0, parseInt(value, 10) || 0);
+        setManpower((prev) => {
+          const next = prev.map((m) => (m.id === id ? { ...m, [field]: num } : m));
+          if (!isCloudActive) writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+          return next;
+        });
+        if (isCloudActive) {
+          try {
+            const fb = window.__FB__;
+            await fb.updateDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', id), {
+              [field]: num,
+              updatedBy: displayName.trim() || userId,
+              updatedAt: new Date().toISOString(),
+            });
+          } catch (err) {
+            console.error('Update manpower field error:', err);
+          }
+        }
+      };
+
+      const handleAddManpowerRow = async (newRow) => {
+        try {
+          const mpId = sanitizeDocId(`mp_${newRow.buName}_${newRow.fgName}`);
+          const payload = {
+            ...newRow,
+            id: mpId,
+            updatedBy: displayName.trim() || userId || 'local-user',
+            updatedAt: new Date().toISOString(),
+          };
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', mpId), payload);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const exists = prev.some((m) => m.id === mpId);
+              const next = exists ? prev.map((m) => (m.id === mpId ? payload : m)) : [...prev, payload];
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+          await recordActivity('Add Manpower', `เพิ่มหน่วยงาน "${newRow.fgName}" (${newRow.buName})`);
+          addToast(`บันทึก "${newRow.fgName}" แล้ว`);
+        } catch (err) {
+          console.error(err);
+          addToast('ไม่สามารถเพิ่มหน่วยงานได้', 'error');
+        }
+      };
+
+      const handleDeleteManpowerRow = async (id) => {
+        try {
+          const target = manpower.find((m) => m.id === id);
+          if (isCloudActive) {
+            const fb = window.__FB__;
+            await fb.deleteDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', id));
+          } else {
+            setManpower((prev) => {
+              const next = prev.filter((m) => m.id !== id);
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+          await recordActivity('Delete Manpower', target ? `${target.fgName} (${target.buName})` : id);
+          addToast('ลบหน่วยงานออกจากแผนแล้ว', 'info');
+        } catch (err) {
+          console.error(err);
+          addToast('ไม่สามารถลบหน่วยงานได้', 'error');
+        }
+      };
+
+      const handleSaveSlaConfig = async (nextLevelSlas, nextWarningThreshold) => {
+        setLevelSlas(nextLevelSlas);
+        setWarningThreshold(nextWarningThreshold);
+        if (isCloudActive) {
+          try {
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'sla_config'), {
+              levelSlas: nextLevelSlas,
+              warningThreshold: nextWarningThreshold,
+              updatedBy: displayName.trim() || userId,
+              updatedAt: new Date().toISOString(),
+            });
+          } catch (err) {
+            console.error('Save SLA config error:', err);
+          }
+        } else {
+          writeLocalJson(LOCAL_STORAGE_KEYS.SLA, { levelSlas: nextLevelSlas, warningThreshold: nextWarningThreshold });
+        }
+      };
+
+      const handleUpdateCustomSla = async (reqDocId, customVal) => {
+        setRequisitions((prev) => {
+          const next = prev.map((r) => (r.id === reqDocId ? { ...r, customSla: customVal } : r));
+          if (!isCloudActive) writeLocalJson(LOCAL_STORAGE_KEYS.REQS, next);
+          return next;
+        });
+        if (isCloudActive) {
+          try {
+            const fb = window.__FB__;
+            await fb.updateDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', reqDocId), {
+              customSla: customVal,
+              updatedBy: displayName.trim() || userId,
+              updatedAt: new Date().toISOString(),
+            });
+          } catch (err) {
+            console.error('Update custom SLA error:', err);
+          }
+        }
+      };
+
+      const handleResetAllCustomSla = async () => {
+        try {
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = requisitions
+              .filter((r) => r.customSla !== null && r.customSla !== undefined)
+              .map((r) => ({
+                type: 'set',
+                ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', r.id),
+                data: { ...r, customSla: null },
+              }));
+            if (ops.length > 0) await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setRequisitions((prev) => {
+              const next = prev.map((r) => ({ ...r, customSla: null }));
+              writeLocalJson(LOCAL_STORAGE_KEYS.REQS, next);
+              return next;
+            });
+          }
+          addToast('รีเซ็ต Custom SLA ทั้งหมดกลับเป็นค่ามาตรฐานแล้ว', 'info');
+        } catch (err) {
+          console.error(err);
+          if (isCloudActive) setCloudStatus('error');
+        }
+      };
+
+      const customSlaCount = requisitions.filter((r) => r.customSla !== null && r.customSla !== undefined && r.customSla !== '').length;
+      const totalActiveOpeningsAll = enrichedReqs.filter((r) => r._isActive).reduce((s, r) => s + (Number(r.openings) || 1), 0);
+      const isCompletelyEmpty = requisitions.length === 0 && manpower.length === 0;
+      const hasActiveFilters = selectedBU !== 'ALL' || selectedFG !== 'ALL' || reqStatusFilter !== 'ACTIVE' || meetingMode;
+
+      return (
+        <div className={`min-h-screen relative overflow-x-hidden transition-colors duration-300 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
+          {/* Floating Ambient Orbs */}
+          <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/20 dark:bg-blue-600/20 blur-3xl"></div>
+            <div className="orb-float-slow absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-violet-400/20 dark:bg-violet-600/20 blur-3xl"></div>
+            <div className="orb-float absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-emerald-400/15 dark:bg-emerald-500/15 blur-3xl"></div>
+          </div>
+
+          <div className="relative z-10 flex flex-col min-h-screen">
+            {/* ==================== TOP GLASS HEADER ==================== */}
+            <header className="sticky top-0 z-30 ios-glass-strong border-b border-white/50 dark:border-white/10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  {/* Brand + Cloud Sync Status */}
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 shrink-0">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+                          Manpower & Recruitment Command Center
+                        </h1>
+                        <span className="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold">
+                          {APP_VERSION}
+                        </span>
+                        <CloudStatusPill status={cloudStatus} />
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{lastUpdated}</p>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => setShowReqUploadModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 shadow-sm transition-all cursor-pointer"
+                    >
+                      <span>📂</span>
+                      <span>Upload Job Requisition</span>
+                    </button>
+
+                    <button
+                      onClick={() => setShowManpowerModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all cursor-pointer"
+                    >
+                      <span>🏢</span>
+                      <span>Upload / Setup Manpower</span>
+                      {unmappedAllCount > 0 && (
+                        <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/25 text-[10px] font-extrabold">
+                          +{unmappedAllCount}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => setShowActivityModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ios-glass-subtle hover:bg-white/75 dark:hover:bg-white/15 cursor-pointer"
+                      title="ประวัติการอัปโหลดและแก้ไขของทีม"
+                    >
+                      <span>🕒</span>
+                      <span className="hidden sm:inline">ประวัติทีม</span>
+                      {activityLogs.length > 0 && (
+                        <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                          {activityLogs.length}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => setShowDeployModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ios-glass-subtle hover:bg-white/75 dark:hover:bg-white/15 cursor-pointer"
+                      title="วิธี Embed ใน Google Sites และ Deploy เวอร์ชันใหม่บนลิงก์เดิม"
+                    >
+                      <span>🌐</span>
+                      <span className="hidden md:inline">Google Sites / Deploy</span>
+                    </button>
+
+                    <button
+                      onClick={() => setShowSlaModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ios-glass-subtle hover:bg-white/75 dark:hover:bg-white/15 cursor-pointer"
+                    >
+                      <span>⚙️</span>
+                      <span className="hidden sm:inline">ตั้งค่า SLA</span>
+                      {customSlaCount > 0 && (
+                        <span className="px-1.5 rounded-full bg-blue-500/20 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                          {customSlaCount}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={handleExportFullReport}
+                      disabled={isCompletelyEmpty}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold ios-glass-subtle hover:bg-white/75 dark:hover:bg-white/15 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      title="ส่งออกรายงาน Excel 3 ชีต"
+                    >
+                      <span>📤</span>
+                      <span className="hidden lg:inline">ส่งออก Excel</span>
+                    </button>
+
+                    {!isCompletelyEmpty && (
+                      <button
+                        onClick={() => setShowClearModal(true)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 transition-all cursor-pointer"
+                        title="ล้างข้อมูลทั้งหมด"
+                      >
+                        <span>🗑️</span>
+                        <span className="hidden lg:inline">ล้างข้อมูล</span>
+                      </button>
+                    )}
+
+                    <button
+                      onClick={() => setDarkMode((d) => !d)}
+                      className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-sm hover:scale-105 transition-transform cursor-pointer"
+                      title={darkMode ? 'สลับเป็น Daylight Glass' : 'สลับเป็น Midnight Glass'}
+                    >
+                      {darkMode ? '☀️' : '🌙'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Collaborator Identity Bar */}
+                <div className="mt-2.5 pt-2.5 border-t border-slate-500/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-slate-600 dark:text-slate-300">👤 ชื่อผู้บันทึกของคุณ:</span>
+                    <input
+                      type="text"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="พิมพ์ชื่อเล่น/แผนก (เช่น คุณเอ HR)"
+                      className="px-2.5 py-1 rounded-full ios-glass-subtle text-[11px] w-48 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                    />
+                  </div>
+                  {userId && (
+                    <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                      <span className="font-semibold">User ID:</span>
+                      <code className="px-2 py-0.5 rounded-lg ios-glass-subtle font-mono text-[10px] select-all break-all">
+                        {userId}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => { if (copyTextFallback(userId)) addToast('คัดลอก User ID แล้ว', 'info'); }}
+                        className="px-2 py-0.5 rounded-full ios-glass-subtle hover:bg-blue-500/15 text-[10px] font-bold cursor-pointer"
+                      >
+                        คัดลอก
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {cloudError && (
+                  <div className="mt-2 p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 font-semibold">
+                    ⚠️ {cloudError}
+                  </div>
+                )}
+
+                {/* Global Filter Bar & Navigation Tabs (Shown when data exists) */}
+                {!isCompletelyEmpty && (
+                  <div className="mt-3 pt-3 border-t border-slate-500/10 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {/* Apple iOS Glass BU Dropdown */}
+                        <BUDropdown
+                          options={buOptions}
+                          selected={selectedBU}
+                          totalOpenings={totalActiveOpeningsAll}
+                          onSelect={(val) => {
+                            setSelectedBU(val);
+                            setSelectedFG('ALL');
+                          }}
+                        />
+
+                        {/* Function Group Filter */}
+                        <select
+                          value={selectedFG}
+                          onChange={(e) => setSelectedFG(e.target.value)}
+                          className="px-3 py-1.5 rounded-full ios-glass-subtle text-xs font-semibold max-w-[220px] truncate focus:outline-none cursor-pointer"
+                        >
+                          <option value="ALL">ทุก Function Group ({fgOptions.length})</option>
+                          {fgOptions.map((fg) => (
+                            <option key={fg} value={fg}>{fg}</option>
+                          ))}
+                        </select>
+
+                        {/* Requisition Status Segmented Pill */}
+                        <div className="inline-flex p-0.5 rounded-full ios-glass-subtle text-[11px] font-bold">
+                          {[
+                            { id: 'ACTIVE', label: 'เปิดรับ (Active)' },
+                            { id: 'ALL', label: 'ทั้งหมด' },
+                            { id: 'CLOSED', label: 'ปิดแล้ว' },
+                          ].map((st) => (
+                            <button
+                              key={st.id}
+                              onClick={() => setReqStatusFilter(st.id)}
+                              className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                                reqStatusFilter === st.id
+                                  ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400'
+                                  : 'text-slate-600 dark:text-slate-300'
+                              }`}
+                            >
+                              {st.label}
+                            </button>
+                          ))}
+                        </div>
+
+                        {hasActiveFilters && (
+                          <button
+                            onClick={() => {
+                              setSelectedBU('ALL');
+                              setSelectedFG('ALL');
+                              setReqStatusFilter('ACTIVE');
+                              setMeetingMode(false);
+                            }}
+                            className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                          >
+                            ✕ รีเซ็ตตัวกรอง
+                          </button>
+                        )}
+                      </div>
+
+                      {/* iOS Meeting Mode Toggle */}
+                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                          🔴 โหมดประชุม (เฉพาะจุดเสี่ยง)
+                        </span>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={meetingMode}
+                          onClick={() => setMeetingMode((m) => !m)}
+                          className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${
+                            meetingMode ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-700'
+                          }`}
+                        >
+                          <span
+                            className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                              meetingMode ? 'translate-x-5' : 'translate-x-0'
+                            }`}
+                          />
+                        </button>
+                      </label>
+                    </div>
+
+                    {/* 4-Tab iOS Segmented Control */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                      {[
+                        { id: 'executive', label: '1. Executive Dashboard', icon: '✨' },
+                        {
+                          id: 'audit',
+                          label: '2. ตรวจสอบเทียบแผน (Req vs. Manpower)',
+                          icon: '🛡️',
+                          badge: kpis.overBudgetGroups + kpis.unmappedGroups,
+                        },
+                        { id: 'manpower', label: '3. Manpower Snapshot', icon: '📊' },
+                        { id: 'tracker', label: '4. Action Tracker', icon: '🎯', badge: kpis.overdueCount },
+                      ].map((t) => (
+                        <button
+                          key={t.id}
+                          onClick={() => setActiveTab(t.id)}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                            activeTab === t.id
+                              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                              : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
+                          }`}
+                        >
+                          <span>{t.icon}</span>
+                          <span>{t.label}</span>
+                          {t.badge > 0 && (
+                            <span
+                              className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
+                                activeTab === t.id ? 'bg-white/25 text-white' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                              }`}
+                            >
+                              {t.badge}
+                            </span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </header>
+
+            {/* ==================== MAIN CONTENT ==================== */}
+            <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              {isCompletelyEmpty ? (
+                <EmptyOnboardingView
+                  onUploadReq={(file) => handleUploadJobRequisition(file, 'merge')}
+                  onOpenManpowerModal={() => setShowManpowerModal(true)}
+                  onDownloadFullTemplate={handleDownloadFullTemplate}
+                  onDownloadManpowerTemplate={handleDownloadManpowerTemplate}
+                />
+              ) : (
+                <div className="space-y-6 animate-spring">
+                  {/* ==================== TAB 1: EXECUTIVE DASHBOARD ==================== */}
+                  {activeTab === 'executive' && (
+                    <>
+                      {/* 5 Manpower KPI Cards */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                        <KpiCard label="Budgeted HC" value={kpis.budget} sub="แผนกำลังคนอนุมัติ" icon="📋" tone="slate" />
+                        <KpiCard label="Actual HC" value={kpis.actual} sub="ปฏิบัติงานจริง" icon="👥" tone="blue" />
+                        <KpiCard label="Pending Join" value={kpis.pendingJoin} sub="Offer Accepted รอเริ่มงาน" icon="🤝" tone="emerald" />
+                        <KpiCard label="Active Open Req" value={kpis.activeOpenings} sub={`เกิน SLA ${kpis.overdueCount} รายการ`} icon="🔥" tone="amber" />
+                        <KpiCard label="Vacancy Rate" value={`${kpis.vacancyRate}%`} sub={`หลังเริ่มงาน ~${kpis.postJoinVacancy}%`} icon="📉" tone={kpis.vacancyRate > 15 ? 'rose' : 'violet'} />
+                      </div>
+
+                      {/* Smart Insights Grid */}
+                      <div className="ios-glass rounded-3xl p-5 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h2 className="text-sm font-extrabold flex items-center gap-2">
+                            <span>🧠</span>
+                            <span>Smart Executive Insights (วิเคราะห์อัตโนมัติจากข้อมูลจริง)</span>
+                          </h2>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                            อัปเดตตามตัวกรองที่เลือก
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {smartInsights.map((ins, i) => (
+                            <div key={i} className="p-3.5 rounded-2xl ios-glass-subtle flex items-start gap-3">
+                              <div className="text-xl shrink-0">{ins.icon}</div>
+                              <div>
+                                <div className="text-xs font-extrabold">{ins.title}</div>
+                                <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">{ins.body}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* BU Comparison + Pipeline Funnel */}
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        {/* BU Comparison */}
+                        <div className="lg:col-span-7 ios-glass rounded-3xl p-5 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
+                            <span className="text-[11px] text-slate-500">คลิกเพื่อกรอง BU</span>
+                          </div>
+                          <div className="space-y-2.5">
+                            {buComparison.map((b) => {
+                              const maxOpen = Math.max(1, ...buComparison.map((x) => x.activeOpenings));
+                              const pct = Math.round((b.activeOpenings / maxOpen) * 100);
+                              const active = selectedBU === b.buName;
+                              return (
+                                <button
+                                  key={b.buName}
+                                  onClick={() => {
+                                    setSelectedBU(active ? 'ALL' : b.buName);
+                                    setSelectedFG('ALL');
+                                  }}
+                                  className={`w-full text-left p-3 rounded-2xl transition-all cursor-pointer ${
+                                    active ? 'bg-blue-500/15 ring-2 ring-blue-500/40' : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between text-xs font-bold mb-1.5">
+                                    <span className="truncate pr-2">{b.buName}</span>
+                                    <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                                      <span className="text-slate-500 dark:text-slate-400">HC {b.actual}/{b.budget}</span>
+                                      <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300">
+                                        เปิดรับ {b.activeOpenings}
+                                      </span>
+                                      {b.overdue > 0 && (
+                                        <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
+                                          🔴 {b.overdue}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <div className="h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500"
+                                      style={{ width: `${pct}%` }}
+                                    />
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Recruitment Funnel & Bottleneck Split */}
+                        <div className="lg:col-span-5 ios-glass rounded-3xl p-5 space-y-4">
+                          <h3 className="text-sm font-extrabold">🌪️ Recruitment Funnel & Bottleneck Split</h3>
+                          <div className="space-y-3">
+                            <FunnelBar label="ใบสมัครทั้งหมด (Applicants)" value={kpis.totalApplicants} max={Math.max(1, kpis.totalApplicants)} color="from-sky-500 to-blue-600" />
+                            <FunnelBar label={`สัมภาษณ์แล้ว (${kpis.interviewConv}% จากใบสมัคร)`} value={kpis.totalInterviewed} max={Math.max(1, kpis.totalApplicants)} color="from-indigo-500 to-violet-600" />
+                            <FunnelBar label={`Offer แล้ว (${kpis.offerConv}% จากสัมภาษณ์)`} value={kpis.totalOffered} max={Math.max(1, kpis.totalApplicants)} color="from-emerald-500 to-teal-600" />
+                          </div>
+
+                          <div className="pt-3 border-t border-slate-500/15 grid grid-cols-2 gap-2.5">
+                            <div className="p-3 rounded-2xl ios-glass-subtle">
+                              <div className="text-[11px] font-bold text-slate-500">ค้างที่ Hiring Manager</div>
+                              <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">{kpis.hmBottlenecks}</div>
+                              <div className="text-[10px] text-slate-500">ตำแหน่งเสี่ยง (🔴+🟡)</div>
+                            </div>
+                            <div className="p-3 rounded-2xl ios-glass-subtle">
+                              <div className="text-[11px] font-bold text-slate-500">ค้างที่ Recruiter</div>
+                              <div className="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">{kpis.recBottlenecks}</div>
+                              <div className="text-[10px] text-slate-500">ตำแหน่งเสี่ยง (🔴+🟡)</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Top 5 Urgent Escalations */}
+                      <div className="ios-glass rounded-3xl p-5 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-extrabold">🚨 Top 5 ตำแหน่งเร่งด่วนที่สุด (Urgent Escalations)</h3>
+                          <button
+                            onClick={() => setActiveTab('tracker')}
+                            className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                          >
+                            ดูทั้งหมดใน Action Tracker →
+                          </button>
+                        </div>
+                        {topUrgentReqs.length === 0 ? (
+                          <div className="py-6 text-center text-xs text-slate-500">ไม่มีตำแหน่งที่กำลังเปิดรับในตัวกรองนี้</div>
+                        ) : (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-xs text-left">
+                              <thead className="text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-500/15">
+                                <tr>
+                                  <th className="py-2 pr-3">Req ID / ตำแหน่ง</th>
+                                  <th className="py-2 px-3">Function Group</th>
+                                  <th className="py-2 px-3 text-center">Aging / SLA</th>
+                                  <th className="py-2 px-3 text-center">สถานะ</th>
+                                  <th className="py-2 pl-3">คอขวด & ผู้รับผิดชอบ</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-500/10">
+                                {topUrgentReqs.map((r) => (
+                                  <tr key={r.id} className="hover:bg-white/40 dark:hover:bg-white/5 cursor-pointer" onClick={() => setEditingReq(r)}>
+                                    <td className="py-2.5 pr-3">
+                                      <div className="font-bold">{r.jobTitle}</div>
+                                      <div className="text-[10px] font-mono text-slate-500">{r.reqId} • {r.jobLevel}</div>
+                                    </td>
+                                    <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{r.fgName}</td>
+                                    <td className="py-2.5 px-3 text-center tabular-nums font-bold">
+                                      {r._aging} / {r._effectiveSla} วัน
+                                    </td>
+                                    <td className="py-2.5 px-3 text-center">
+                                      <TrafficBadge status={r._traffic} />
+                                    </td>
+                                    <td className="py-2.5 pl-3">
+                                      <span className="font-semibold">{r.owner}</span>
+                                      {r.blocker && <span className="text-slate-500 dark:text-slate-400"> — {r.blocker}</span>}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
+
+                  {/* ==================== TAB 2: AUDIT (REQ VS MANPOWER) ==================== */}
+                  {activeTab === 'audit' && (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <AuditFilterCard
+                          active={auditStatusFilter === 'over_budget'}
+                          onClick={() => setAuditStatusFilter(auditStatusFilter === 'over_budget' ? 'ALL' : 'over_budget')}
+                          label="🔴 เปิดเกินแผน (Over-Budget)"
+                          count={kpis.overBudgetGroups}
+                          color="rose"
+                        />
+                        <AuditFilterCard
+                          active={auditStatusFilter === 'missing_req'}
+                          onClick={() => setAuditStatusFilter(auditStatusFilter === 'missing_req' ? 'ALL' : 'missing_req')}
+                          label="🟡 ยังไม่เปิด Req ครบ (Missing Req)"
+                          count={kpis.missingReqGroups}
+                          color="amber"
+                        />
+                        <AuditFilterCard
+                          active={auditStatusFilter === 'matched'}
+                          onClick={() => setAuditStatusFilter(auditStatusFilter === 'matched' ? 'ALL' : 'matched')}
+                          label="🟢 ตรงตามแผน (Matched)"
+                          count={kpis.matchedGroups}
+                          color="emerald"
+                        />
+                        <AuditFilterCard
+                          active={auditStatusFilter === 'unmapped'}
+                          onClick={() => setAuditStatusFilter(auditStatusFilter === 'unmapped' ? 'ALL' : 'unmapped')}
+                          label="🟣 ไม่พบในแผน Manpower"
+                          count={kpis.unmappedGroups}
+                          color="violet"
+                        />
+                      </div>
+
+                      {kpis.outOfBudgetCount > 0 && (
+                        <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/30 flex items-center justify-between gap-3 text-xs">
+                          <div className="font-bold text-rose-700 dark:text-rose-300">
+                            ⚠️ พบใบคำขอจ้างงานนอกงบประมาณ (Out-of-Budget) จำนวน {kpis.outOfBudgetCount} รายการที่กำลังเปิดรับ
+                          </div>
+                          <button
+                            onClick={() => { setActiveTab('tracker'); setSearchQuery('นอกงบ'); }}
+                            className="px-3 py-1 rounded-full bg-rose-600 text-white font-bold hover:bg-rose-700 cursor-pointer shrink-0"
+                          >
+                            ดูรายการ
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="ios-glass rounded-3xl overflow-hidden">
+                        <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <h2 className="text-sm font-extrabold">🛡️ ตารางตรวจสอบ Job Requisition เทียบแผน Manpower</h2>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                              ที่ว่างตามแผน = Budget - Actual - Pending Join (คลิกที่แถวเพื่อดูรายการ Req ด้านใน)
+                            </p>
+                          </div>
+                          {kpis.unmappedGroups > 0 && (
+                            <button
+                              onClick={handleAutoSyncUnmapped}
+                              className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 cursor-pointer"
+                            >
+                              ⚡ ซิงค์ {kpis.unmappedGroups} หน่วยงานที่ยังไม่มีในแผน
+                            </button>
+                          )}
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs text-left">
+                            <thead className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-500/5 border-b border-slate-500/10">
+                              <tr>
+                                <th className="py-3 px-4">Business Unit / Function Group</th>
+                                <th className="py-3 px-3 text-center">Budget</th>
+                                <th className="py-3 px-3 text-center">Actual</th>
+                                <th className="py-3 px-3 text-center">Pending</th>
+                                <th className="py-3 px-3 text-center">ที่ว่างตามแผน</th>
+                                <th className="py-3 px-3 text-center">เปิด Req จริง</th>
+                                <th className="py-3 px-3 text-center">ส่วนต่าง</th>
+                                <th className="py-3 px-4 text-center">ผลการตรวจสอบ</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-500/10">
+                              {displayedAuditRows.length === 0 ? (
+                                <tr>
+                                  <td colSpan="8" className="py-10 text-center text-slate-500">ไม่พบข้อมูลในเงื่อนไขที่เลือก</td>
+                                </tr>
+                              ) : (
+                                displayedAuditRows.map((row) => {
+                                  const isExpanded = expandedAuditKey === row.key;
+                                  return (
+                                    <React.Fragment key={row.key}>
+                                      <tr
+                                        onClick={() => setExpandedAuditKey(isExpanded ? null : row.key)}
+                                        className="hover:bg-white/50 dark:hover:bg-white/5 cursor-pointer transition-colors"
+                                      >
+                                        <td className="py-3 px-4">
+                                          <div className="font-bold flex items-center gap-1.5">
+                                            <span className="text-[10px] text-slate-400">{isExpanded ? '▼' : '▶'}</span>
+                                            <span>{row.fgName}</span>
+                                          </div>
+                                          <div className="text-[10px] text-slate-500 pl-4">{row.buName}</div>
+                                        </td>
+                                        <td className="py-3 px-3 text-center tabular-nums font-semibold">{row.inPlan ? row.budget : '—'}</td>
+                                        <td className="py-3 px-3 text-center tabular-nums">{row.inPlan ? row.actual : '—'}</td>
+                                        <td className="py-3 px-3 text-center tabular-nums">{row.inPlan ? row.pendingJoin : '—'}</td>
+                                        <td className="py-3 px-3 text-center tabular-nums font-bold">{row.inPlan ? row.plannedVacancy : '—'}</td>
+                                        <td className="py-3 px-3 text-center tabular-nums font-extrabold text-blue-600 dark:text-blue-400">
+                                          {row.activeOpenings}
+                                        </td>
+                                        <td className="py-3 px-3 text-center tabular-nums font-extrabold">
+                                          {!row.inPlan ? (
+                                            <span className="text-violet-600">+{row.activeOpenings}</span>
+                                          ) : row.variance > 0 ? (
+                                            <span className="text-rose-600">+{row.variance}</span>
+                                          ) : row.variance < 0 ? (
+                                            <span className="text-amber-600">{row.variance}</span>
+                                          ) : (
+                                            <span className="text-emerald-600">0</span>
+                                          )}
+                                        </td>
+                                        <td className="py-3 px-4 text-center">
+                                          <div className="inline-flex items-center gap-1.5">
+                                            <AuditBadge status={row.auditStatus} />
+                                            {row.auditStatus === 'unmapped' && (
+                                              <button
+                                                onClick={(e) => {
+                                                  e.stopPropagation();
+                                                  handleQuickAddAuditToManpower(row);
+                                                }}
+                                                className="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-bold hover:bg-violet-700 cursor-pointer"
+                                              >
+                                                + เพิ่มเข้าแผน
+                                              </button>
+                                            )}
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      {isExpanded && (
+                                        <tr className="bg-slate-500/5">
+                                          <td colSpan="8" className="p-4">
+                                            {row.activeReqs.length === 0 ? (
+                                              <div className="text-xs text-slate-500">ไม่มีใบคำขอ Job Requisition ที่เปิดอยู่ในหน่วยงานนี้</div>
+                                            ) : (
+                                              <div className="space-y-1.5">
+                                                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-2">
+                                                  รายการ Job Requisition ที่เปิดรับ ({row.activeReqs.length} รายการ):
+                                                </div>
+                                                {row.activeReqs.map((req) => (
+                                                  <div
+                                                    key={req.id}
+                                                    onClick={() => setEditingReq(req)}
+                                                    className="p-2.5 rounded-xl ios-glass-subtle flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-white/80 dark:hover:bg-white/10 cursor-pointer"
+                                                  >
+                                                    <div>
+                                                      <span className="font-mono font-bold text-blue-600 dark:text-blue-400 mr-2">{req.reqId}</span>
+                                                      <span className="font-bold">{req.jobTitle}</span>
+                                                      <span className="text-slate-500 ml-2">({req.reason})</span>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                      <span className="tabular-nums font-semibold">{req._aging}/{req._effectiveSla} วัน</span>
+                                                      <TrafficBadge status={req._traffic} />
+                                                    </div>
+                                                  </div>
+                                                ))}
+                                              </div>
+                                            )}
+                                          </td>
+                                        </tr>
+                                      )}
+                                    </React.Fragment>
+                                  );
+                                })
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ==================== TAB 3: MANPOWER SNAPSHOT ==================== */}
+                  {activeTab === 'manpower' && (
+                    <div className="ios-glass rounded-3xl overflow-hidden">
+                      <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h2 className="text-sm font-extrabold">📊 Manpower Snapshot รายหน่วยงาน (พิมพ์แก้ไขตัวเลขได้ทันที)</h2>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            การแก้ไขตัวเลข Budget / Actual / Pending Join จะบันทึกและคำนวณ Vacancy Rate อัตโนมัติ
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => setShowManpowerModal(true)}
+                          className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
+                        >
+                          + เพิ่ม / อัปโหลดแผนกำลังคน
+                        </button>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-xs text-left">
+                          <thead className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-500/5 border-b border-slate-500/10">
+                            <tr>
+                              <th className="py-3 px-4">หน่วยงาน (Function Group)</th>
+                              <th className="py-3 px-3 text-center">Budget HC</th>
+                              <th className="py-3 px-3 text-center">Actual HC</th>
+                              <th className="py-3 px-3 text-center">Pending Join</th>
+                              <th className="py-3 px-3 text-center">Active Open Req</th>
+                              <th className="py-3 px-3 text-center">Vacancy (%)</th>
+                              <th className="py-3 px-4">ความคืบหน้ากำลังคน</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-500/10">
+                            {filteredAuditRows.filter((r) => r.inPlan).length === 0 ? (
+                              <tr>
+                                <td colSpan="7" className="py-10 text-center text-slate-500">
+                                  ยังไม่มีแผนกำลังคนในขอบเขตที่เลือก — กดปุ่ม "Upload / Setup Manpower" เพื่อเพิ่มข้อมูล
+                                </td>
+                              </tr>
+                            ) : (
+                              filteredAuditRows.filter((r) => r.inPlan).map((row) => {
+                                const fillPct = row.budget > 0 ? Math.min(100, Math.round(((row.actual + row.pendingJoin) / row.budget) * 100)) : 0;
+                                return (
+                                  <tr key={row.key} className="hover:bg-white/40 dark:hover:bg-white/5">
+                                    <td className="py-3 px-4">
+                                      <button
+                                        onClick={() => { setSelectedFG(row.fgName); setActiveTab('tracker'); }}
+                                        className="font-bold text-left hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+                                      >
+                                        {row.fgName}
+                                      </button>
+                                      <div className="text-[10px] text-slate-500">{row.buName}</div>
+                                    </td>
+                                    <td className="py-2.5 px-3 text-center">
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        value={row.budget}
+                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'budget', e.target.value)}
+                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                      />
+                                    </td>
+                                    <td className="py-2.5 px-3 text-center">
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        value={row.actual}
+                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'actual', e.target.value)}
+                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                      />
+                                    </td>
+                                    <td className="py-2.5 px-3 text-center">
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        value={row.pendingJoin}
+                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'pendingJoin', e.target.value)}
+                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                                      />
+                                    </td>
+                                    <td className="py-3 px-3 text-center font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
+                                      {row.activeOpenings}
+                                    </td>
+                                    <td className="py-3 px-3 text-center font-bold tabular-nums">
+                                      <span className={row.vacancyRate > 15 ? 'text-rose-600' : row.vacancyRate > 5 ? 'text-amber-600' : 'text-emerald-600'}>
+                                        {row.vacancyRate}%
+                                      </span>
+                                    </td>
+                                    <td className="py-3 px-4 min-w-[140px]">
+                                      <div className="flex items-center gap-2">
+                                        <div className="flex-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
+                                          <div
+                                            className={`h-full rounded-full ${fillPct >= 95 ? 'bg-emerald-500' : fillPct >= 80 ? 'bg-blue-500' : 'bg-amber-500'}`}
+                                            style={{ width: `${fillPct}%` }}
+                                          />
+                                        </div>
+                                        <span className="text-[10px] font-bold tabular-nums w-8 text-right">{fillPct}%</span>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ==================== TAB 4: RECRUITMENT ACTION TRACKER ==================== */}
+                  {activeTab === 'tracker' && (
+                    <div className="space-y-4">
+                      {/* 4 Pipeline Summary Strip Cards */}
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <KpiCard label="ใบสมัครทั้งหมด" value={kpis.totalApplicants} sub="Applicants ในตารางนี้" icon="📄" tone="blue" />
+                        <KpiCard label="สัมภาษณ์แล้ว" value={kpis.totalInterviewed} sub={`Conversion ${kpis.interviewConv}%`} icon="🎙️" tone="violet" />
+                        <KpiCard label="Offer แล้ว" value={kpis.totalOffered} sub={`Conversion ${kpis.offerConv}%`} icon="🎉" tone="emerald" />
+                        <KpiCard label="คอขวด (🔴+🟡)" value={kpis.overdueCount + kpis.atRiskCount} sub={`HM ${kpis.hmBottlenecks} • Recruiter ${kpis.recBottlenecks}`} icon="🚧" tone="rose" />
+                      </div>
+
+                      {/* Search / Owner Filter / Add Button */}
+                      <div className="ios-glass rounded-3xl overflow-hidden">
+                        <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2.5">
+                          <div className="flex flex-wrap items-center gap-2 flex-1">
+                            <input
+                              type="text"
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              placeholder="🔍 ค้นหา Req ID, ตำแหน่ง, หน่วยงาน, คอขวด..."
+                              className="px-3.5 py-1.5 rounded-full ios-glass-subtle text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                            />
+                            <select
+                              value={ownerFilter}
+                              onChange={(e) => setOwnerFilter(e.target.value)}
+                              className="px-3 py-1.5 rounded-full ios-glass-subtle text-xs font-semibold cursor-pointer"
+                            >
+                              <option value="ALL">ผู้รับผิดชอบทั้งหมด</option>
+                              {OWNERS.map((o) => <option key={o} value={o}>{o}</option>)}
+                            </select>
+                          </div>
+                          <button
+                            onClick={() =>
+                              setEditingReq({
+                                id: '',
+                                reqId: '',
+                                buName: selectedBU !== 'ALL' ? selectedBU : (buOptions[0]?.name || ''),
+                                fgName: selectedFG !== 'ALL' ? selectedFG : '',
+                                jobTitle: '',
+                                jobLevel: 'Mid-Level',
+                                dateCreated: formatDateShort(new Date()),
+                                openings: 1,
+                                reason: REASONS[0],
+                                reqStatus: 'Approved',
+                                stage: 'Sourcing',
+                                applicants: 0,
+                                interviewed: 0,
+                                offered: 0,
+                                owner: 'Recruiter',
+                                blocker: '',
+                                customSla: null,
+                              })
+                            }
+                            className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+                          >
+                            + เพิ่มตำแหน่งงาน
+                          </button>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs text-left">
+                            <thead className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-500/5 border-b border-slate-500/10">
+                              <tr>
+                                <th className="py-3 px-4 cursor-pointer hover:text-blue-600" onClick={() => handleSort('jobTitle')}>
+                                  Req ID / ตำแหน่ง {sortConfig.key === 'jobTitle' ? (sortConfig.direction === 'asc' ? '↑' : '↓') : ''}
+                                </th>
+                                <th className="py-3 px-3">ขั้นตอน</th>
+                                <th className="py-3 px-3 text-center cursor-pointer hover:text-blue-600" onClick={() => handleSort('applicants')}>
+                                  สถานะผู้สมัคร (สมัคร/สัมภาษณ์/Offer)
+                                </th>
+                                <th className="py-3 px-3 text-center cursor-pointer hover:text-blue-600" onClick={() => handleSort('slaRatio')}>
+                                  Aging / SLA {sortConfig.key === 'slaRatio' ? (sortConfig.direction === 'asc' ? '↑' : '↓') : ''}
+                                </th>
+                                <th className="py-3 px-3 text-center">ไฟจราจร</th>
+                                <th className="py-3 px-3">คอขวด (Blocker) & ผู้รับผิดชอบ</th>
+                                <th className="py-3 px-3 text-right">จัดการ</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-500/10">
+                              {filteredReqs.length === 0 ? (
+                                <tr>
+                                  <td colSpan="7" className="py-10 text-center text-slate-500">
+                                    ไม่พบตำแหน่งงานที่ตรงกับตัวกรอง
+                                  </td>
+                                </tr>
+                              ) : (
+                                filteredReqs.map((r) => (
+                                  <tr key={r.id} className="hover:bg-white/45 dark:hover:bg-white/5">
+                                    <td className="py-3 px-4 max-w-[260px]">
+                                      <div className="font-bold truncate">{r.jobTitle}</div>
+                                      <div className="text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5 mt-0.5">
+                                        <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">{r.reqId}</span>
+                                        <span>•</span>
+                                        <span className="truncate">{r.fgName}</span>
+                                        {r._isOutOfBudget && (
+                                          <span className="px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 font-bold">นอกงบ</span>
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="py-3 px-3 whitespace-nowrap">
+                                      <span className="px-2.5 py-1 rounded-full ios-glass-subtle font-semibold text-[11px]">
+                                        {r.stage}
+                                      </span>
+                                    </td>
+                                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                                      <div className="inline-flex items-center gap-1 tabular-nums text-[11px] font-bold">
+                                        <span className="px-2 py-0.5 rounded-lg bg-sky-500/12 text-sky-700 dark:text-sky-300" title="ใบสมัคร">
+                                          📄 {r.applicants}
+                                        </span>
+                                        <span className="px-2 py-0.5 rounded-lg bg-violet-500/12 text-violet-700 dark:text-violet-300" title="สัมภาษณ์แล้ว">
+                                          🎙️ {r.interviewed}
+                                        </span>
+                                        <span
+                                          className={`px-2 py-0.5 rounded-lg ${
+                                            r.offered > 0
+                                              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/40'
+                                              : 'bg-slate-500/10 text-slate-500'
+                                          }`}
+                                          title="Offer แล้ว"
+                                        >
+                                          🎉 {r.offered}
+                                        </span>
+                                      </div>
+                                    </td>
+                                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                                      <div className="font-extrabold tabular-nums">
+                                        {r._aging} / {r._effectiveSla} วัน
+                                      </div>
+                                      {r.customSla && (
+                                        <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-bold">
+                                          Custom SLA
+                                        </span>
+                                      )}
+                                    </td>
+                                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                                      <TrafficBadge status={r._traffic} />
+                                    </td>
+                                    <td className="py-3 px-3 max-w-[240px]">
+                                      <div className="font-bold text-[11px]">{r.owner}</div>
+                                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                        {r.blocker || '—'}
+                                      </div>
+                                    </td>
+                                    <td className="py-3 px-3 text-right whitespace-nowrap">
+                                      <button
+                                        onClick={() => setEditingReq(r)}
+                                        className="px-2.5 py-1 rounded-full ios-glass-subtle hover:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold mr-1 cursor-pointer"
+                                      >
+                                        แก้ไข
+                                      </button>
+                                      <button
+                                        onClick={() => setConfirmDeleteId(r.id)}
+                                        className="px-2 py-1 rounded-full hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold cursor-pointer"
+                                      >
+                                        ลบ
+                                      </button>
+                                    </td>
+                                  </tr>
+                                ))
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </main>
+          </div>
+
+          {/* ==================== MODALS ==================== */}
+          {showClearModal && (
+            <ClearDataConfirmModal
+              reqCount={requisitions.length}
+              mpCount={manpower.length}
+              onCancel={() => setShowClearModal(false)}
+              onConfirm={handleClearAllData}
+            />
+          )}
+
+          {confirmDeleteId && (
+            <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="ios-modal-sheet rounded-3xl max-w-sm w-full p-6 animate-spring space-y-4">
+                <h3 className="text-base font-bold">ยืนยันการลบตำแหน่งงาน?</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">รายการนี้จะถูกลบออกทันที</p>
+                <div className="flex justify-end gap-2">
+                  <button onClick={() => setConfirmDeleteId(null)} className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer">
+                    ยกเลิก
+                  </button>
+                  <button onClick={() => handleDeleteReq(confirmDeleteId)} className="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">
+                    ยืนยันลบ
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showReqUploadModal && (
+            <ReqUploadModal
+              hasExisting={requisitions.length > 0}
+              onUpload={handleUploadJobRequisition}
+              onDownloadTemplate={handleDownloadFullTemplate}
+              onClose={() => setShowReqUploadModal(false)}
+            />
+          )}
+
+          {showManpowerModal && (
+            <ManpowerSetupModal
+              manpower={manpower}
+              unmappedCount={unmappedAllCount}
+              onAutoSync={handleAutoSyncUnmapped}
+              onUploadFile={handleUploadManpowerFile}
+              onAddRow={handleAddManpowerRow}
+              onDeleteRow={handleDeleteManpowerRow}
+              onDownloadTemplate={handleDownloadManpowerTemplate}
+              onClose={() => setShowManpowerModal(false)}
+            />
+          )}
+
+          {showSlaModal && (
+            <SlaSettingsModal
+              levelSlas={levelSlas}
+              warningThreshold={warningThreshold}
+              onSaveConfig={handleSaveSlaConfig}
+              requisitions={enrichedReqs}
+              onUpdateCustomSla={handleUpdateCustomSla}
+              onResetAllCustom={handleResetAllCustomSla}
+              onClose={() => setShowSlaModal(false)}
+            />
+          )}
+
+          {showActivityModal && (
+            <ActivityLogModal
+              logs={activityLogs}
+              onClose={() => setShowActivityModal(false)}
+            />
+          )}
+
+          {showDeployModal && (
+            <DeployGoogleSitesModal
+              appVersion={APP_VERSION}
+              onClose={() => setShowDeployModal(false)}
+              addToast={addToast}
+            />
+          )}
+
+          {editingReq && (
+            <ReqEditModal
+              req={editingReq}
+              levelSlas={levelSlas}
+              onSave={handleSaveReq}
+              onClose={() => setEditingReq(null)}
+            />
+          )}
+
+          {/* ==================== TOAST NOTIFICATIONS ==================== */}
+          <div className="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm">
+            {toasts.map((t) => (
+              <div
+                key={t.id}
+                className={`px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold animate-spring backdrop-blur-xl border ${
+                  t.type === 'error'
+                    ? 'bg-rose-600/95 text-white border-rose-400/40'
+                    : t.type === 'info'
+                    ? 'bg-slate-900/90 text-white border-white/15'
+                    : 'bg-emerald-600/95 text-white border-emerald-400/40'
+                }`}
+              >
+                {t.message}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 5. SUB-COMPONENTS (CLOUD BADGE, BU DROPDOWN, CARDS, BADGES)
+    // =========================================================================
+    function CloudStatusPill({ status }) {
+      const cfg = {
+        synced: { dot: 'bg-emerald-500', text: 'Cloud Synced', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+        saving: { dot: 'bg-blue-500 animate-ping', text: 'กำลังบันทึก...', cls: 'bg-blue-500/15 text-blue-700 dark:text-blue-300' },
+        connecting: { dot: 'bg-amber-500 animate-pulse', text: 'กำลังเชื่อมต่อ...', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+        error: { dot: 'bg-rose-500', text: 'Sync ขัดข้อง', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
+        local: { dot: 'bg-sky-500', text: 'Local Saved', cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
+      }[status] || { dot: 'bg-slate-400', text: status, cls: 'bg-slate-500/15' };
+
+      return (
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${cfg.cls}`}>
+          <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+          <span>{cfg.text}</span>
+        </span>
+      );
+    }
+
+    function BUDropdown({ options, selected, totalOpenings, onSelect }) {
+      const [open, setOpen] = useState(false);
+      const [q, setQ] = useState('');
+      const boxRef = useRef(null);
+
+      useEffect(() => {
+        const onDocClick = (e) => {
+          if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false);
+        };
+        document.addEventListener('mousedown', onDocClick);
+        return () => document.removeEventListener('mousedown', onDocClick);
+      }, []);
+
+      const selectedOpt = options.find((o) => o.name === selected);
+      const filtered = options.filter((o) => o.name.toLowerCase().includes(q.toLowerCase()));
+
+      return (
+        <div className="relative" ref={boxRef}>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/15 text-xs font-bold cursor-pointer"
+          >
+            <span>🏢</span>
+            <span className="max-w-[180px] truncate">
+              {selected === 'ALL' ? 'ทุก Business Unit (All)' : selected}
+            </span>
+            <span className="px-1.5 py-0.2 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] tabular-nums">
+              {selected === 'ALL' ? totalOpenings : (selectedOpt?.openCount || 0)}
+            </span>
+            {selectedOpt?.hasAlert && <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />}
+            <span className="text-[10px] text-slate-400">▾</span>
+          </button>
+
+          {open && (
+            <div className="absolute left-0 mt-2 w-72 ios-modal-sheet rounded-2xl p-2 z-40 animate-spring">
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="ค้นหา Business Unit..."
+                className="w-full px-3 py-1.5 mb-2 rounded-xl ios-glass-subtle text-xs focus:outline-none"
+              />
+              <div className="max-h-60 overflow-y-auto space-y-1">
+                <button
+                  onClick={() => { onSelect('ALL'); setOpen(false); }}
+                  className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between cursor-pointer ${
+                    selected === 'ALL' ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300' : 'hover:bg-slate-500/10'
+                  }`}
+                >
+                  <span>ทุก Business Unit (All)</span>
+                  <span className="tabular-nums">{totalOpenings} Open {selected === 'ALL' ? '✓' : ''}</span>
+                </button>
+                {filtered.map((o) => (
+                  <button
+                    key={o.name}
+                    onClick={() => { onSelect(o.name); setOpen(false); }}
+                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer ${
+                      selected === o.name ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold' : 'hover:bg-slate-500/10'
+                    }`}
+                  >
+                    <span className="truncate flex items-center gap-1.5">
+                      {o.hasAlert && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />}
+                      <span className="truncate">{o.name}</span>
+                    </span>
+                    <span className="tabular-nums shrink-0 text-[11px]">
+                      {o.openCount} {selected === o.name ? '✓' : ''}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function KpiCard({ label, value, sub, icon, tone = 'blue' }) {
+      const toneMap = {
+        slate: 'text-slate-800 dark:text-white',
+        blue: 'text-blue-600 dark:text-blue-400',
+        emerald: 'text-emerald-600 dark:text-emerald-400',
+        amber: 'text-amber-600 dark:text-amber-400',
+        rose: 'text-rose-600 dark:text-rose-400',
+        violet: 'text-violet-600 dark:text-violet-400',
+      };
+      return (
+        <div className="ios-glass rounded-3xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+            <span className="truncate">{label}</span>
+            <span className="text-base">{icon}</span>
+          </div>
+          <div className={`text-2xl sm:text-3xl font-extrabold tabular-nums mt-2 ${toneMap[tone] || ''}`}>
+            {value}
+          </div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">{sub}</div>
+        </div>
+      );
+    }
+
+    function FunnelBar({ label, value, max, color }) {
+      const pct = Math.min(100, Math.round((value / Math.max(1, max)) * 100));
+      return (
+        <div>
+          <div className="flex items-center justify-between text-xs font-bold mb-1">
+            <span>{label}</span>
+            <span className="tabular-nums">{value}</span>
+          </div>
+          <div className="h-2.5 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
+            <div className={`h-full rounded-full bg-gradient-to-r ${color} transition-all duration-500`} style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+      );
+    }
+
+    function TrafficBadge({ status }) {
+      const map = {
+        overdue: { label: '🔴 เกินเป้า', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
+        at_risk: { label: '🟡 เฝ้าระวัง', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+        on_track: { label: '🟢 ตามแผน', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+        closed: { label: '⚪ ปิดแล้ว', cls: 'bg-slate-500/15 text-slate-600 dark:text-slate-300' },
+      };
+      const item = map[status] || map.on_track;
+      return <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.cls}`}>{item.label}</span>;
+    }
+
+    function AuditBadge({ status }) {
+      const map = {
+        over_budget: { label: '🔴 เปิดเกินแผน', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
+        missing_req: { label: '🟡 ยังเปิดไม่ครบ', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+        matched: { label: '🟢 ตรงตามแผน', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+        unmapped: { label: '🟣 ไม่พบในแผน', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300' },
+      };
+      const item = map[status] || map.matched;
+      return <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.cls}`}>{item.label}</span>;
+    }
+
+    function AuditFilterCard({ active, onClick, label, count, color }) {
+      const ringMap = {
+        rose: 'ring-rose-500/50 bg-rose-500/10',
+        amber: 'ring-amber-500/50 bg-amber-500/10',
+        emerald: 'ring-emerald-500/50 bg-emerald-500/10',
+        violet: 'ring-violet-500/50 bg-violet-500/10',
+      };
+      return (
+        <button
+          onClick={onClick}
+          className={`p-4 rounded-3xl text-left transition-all cursor-pointer ${
+            active ? `ring-2 ${ringMap[color]}` : 'ios-glass hover:scale-[1.01]'
+          }`}
+        >
+          <div className="text-xs font-bold">{label}</div>
+          <div className="text-2xl font-extrabold tabular-nums mt-1">{count} <span className="text-xs font-semibold text-slate-500">หน่วยงาน</span></div>
+        </button>
+      );
+    }
+
+    // =========================================================================
+    // 6. UPLOAD JOB REQUISITION MODAL (MULTI-USER MERGE / REPLACE)
+    // =========================================================================
+    function ReqUploadModal({ hasExisting, onUpload, onDownloadTemplate, onClose }) {
+      const fileRef = useRef(null);
+      const [dragging, setDragging] = useState(false);
+      const [uploadMode, setUploadMode] = useState('merge');
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-lg w-full p-6 animate-spring space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">📂 Upload Job Requisition</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">รองรับไฟล์ Excel (.xlsx / .xls) 18 คอลัมน์มาตรฐาน และ CSV</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            {hasExisting && (
+              <div className="p-3 rounded-2xl ios-glass-subtle space-y-2 text-xs">
+                <div className="font-bold">รูปแบบการนำเข้า (สำหรับใช้งานหลายคน):</div>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="reqUploadMode" checked={uploadMode === 'merge'} onChange={() => setUploadMode('merge')} className="mt-0.5" />
+                  <div>
+                    <div className="font-bold text-emerald-700 dark:text-emerald-300">ผสานข้อมูลตาม Req ID (Merge — แนะนำ)</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">อัปเดตเฉพาะรายการที่มีในไฟล์นี้ โดยไม่ลบข้อมูลของทีมอื่น และคงบันทึก Blocker/Pipeline เดิม</div>
+                  </div>
+                </label>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input type="radio" name="reqUploadMode" checked={uploadMode === 'replace'} onChange={() => setUploadMode('replace')} className="mt-0.5" />
+                  <div>
+                    <div className="font-bold text-rose-600 dark:text-rose-400">แทนที่ข้อมูลทั้งหมด (Replace All)</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">ล้างข้อมูลเดิมทั้งหมดแล้วแทนที่ด้วยไฟล์ใหม่นี้</div>
+                  </div>
+                </label>
+              </div>
+            )}
+
+            <div
+              onClick={() => fileRef.current?.click()}
+              onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragging(false);
+                if (e.dataTransfer.files?.[0]) onUpload(e.dataTransfer.files[0], uploadMode);
+              }}
+              className={`p-8 rounded-2xl border-2 border-dashed text-center transition-all cursor-pointer ${
+                dragging ? 'border-blue-500 bg-blue-500/10' : 'border-slate-400/40 hover:border-blue-500 ios-glass-subtle'
+              }`}
+            >
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files?.[0]) onUpload(e.target.files[0], uploadMode);
+                  e.target.value = '';
+                }}
+              />
+              <div className="text-3xl mb-2">☁️</div>
+              <div className="text-sm font-bold">คลิกเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                รองรับไฟล์ Export จากระบบ Job Requisition.xlsx โดยตรง
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <button
+                type="button"
+                onClick={onDownloadTemplate}
+                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+              >
+                📥 ดาวน์โหลดเทมเพลต (.xlsx)
+              </button>
+              <button onClick={onClose} className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer">
+                ปิด
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 7. UPLOAD / SETUP MANPOWER MODAL
+    // =========================================================================
+    function ManpowerSetupModal({ manpower, unmappedCount, onAutoSync, onUploadFile, onAddRow, onDeleteRow, onDownloadTemplate, onClose }) {
+      const [tab, setTab] = useState('upload');
+      const [uploadMode, setUploadMode] = useState(manpower.length > 0 ? 'merge' : 'replace');
+      const [dragging, setDragging] = useState(false);
+      const fileRef = useRef(null);
+
+      const [buName, setBuName] = useState('');
+      const [fgCode, setFgCode] = useState('');
+      const [fgName, setFgName] = useState('');
+      const [budget, setBudget] = useState(0);
+      const [actual, setActual] = useState(0);
+      const [pendingJoin, setPendingJoin] = useState(0);
+
+      const handleAddRow = (e) => {
+        e.preventDefault();
+        if (!fgName.trim()) return;
+        onAddRow({
+          buName: buName.trim() || 'Unassigned BU',
+          fgCode: fgCode.trim(),
+          fgName: fgName.trim(),
+          budget: Math.max(0, Number(budget) || 0),
+          actual: Math.max(0, Number(actual) || 0),
+          pendingJoin: Math.max(0, Number(pendingJoin) || 0),
+        });
+        setFgCode('');
+        setFgName('');
+        setBudget(0);
+        setActual(0);
+        setPendingJoin(0);
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">🏢 Upload / Setup แผนกำลังคน (Manpower Plan)</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">นำเข้าไฟล์แผนกำลังคน หรือเพิ่ม/แก้ไขรายหน่วยงาน</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            <div className="px-5 pt-4 flex items-center justify-between flex-wrap gap-2">
+              <div className="inline-flex p-1 rounded-full ios-glass-subtle text-xs font-bold">
+                <button
+                  onClick={() => setTab('upload')}
+                  className={`px-4 py-1.5 rounded-full cursor-pointer ${tab === 'upload' ? 'bg-white dark:bg-slate-800 shadow-sm' : ''}`}
+                >
+                  📤 Upload Excel / CSV
+                </button>
+                <button
+                  onClick={() => setTab('setup')}
+                  className={`px-4 py-1.5 rounded-full cursor-pointer ${tab === 'setup' ? 'bg-white dark:bg-slate-800 shadow-sm' : ''}`}
+                >
+                  ⚙️ Setup รายหน่วยงาน ({manpower.length})
+                </button>
+              </div>
+
+              {unmappedCount > 0 && (
+                <button
+                  onClick={onAutoSync}
+                  className="px-3 py-1.5 rounded-full text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 cursor-pointer"
+                >
+                  ⚡ ดึง {unmappedCount} หน่วยงานจาก Req ที่ยังไม่มีในแผน
+                </button>
+              )}
+            </div>
+
+            <div className="p-5 overflow-y-auto flex-1 space-y-4">
+              {tab === 'upload' ? (
+                <>
+                  <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <span className="font-bold">รูปแบบการนำเข้า:</span>
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input type="radio" name="mpMode" checked={uploadMode === 'merge'} onChange={() => setUploadMode('merge')} />
+                      <span className="font-semibold text-emerald-700 dark:text-emerald-300">ผสานกับข้อมูลเดิม (Merge — แนะนำ)</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input type="radio" name="mpMode" checked={uploadMode === 'replace'} onChange={() => setUploadMode('replace')} />
+                      <span>แทนที่ทั้งหมด (Replace)</span>
+                    </label>
+                  </div>
+
+                  <div
+                    onClick={() => fileRef.current?.click()}
+                    onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                    onDragLeave={() => setDragging(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setDragging(false);
+                      if (e.dataTransfer.files?.[0]) onUploadFile(e.dataTransfer.files[0], uploadMode);
+                    }}
+                    className={`p-8 rounded-2xl border-2 border-dashed text-center transition-all cursor-pointer ${
+                      dragging ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-400/40 hover:border-emerald-500 ios-glass-subtle'
+                    }`}
+                  >
+                    <input
+                      ref={fileRef}
+                      type="file"
+                      accept=".xlsx,.xls,.csv"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) onUploadFile(e.target.files[0], uploadMode);
+                        e.target.value = '';
+                      }}
+                    />
+                    <div className="text-3xl mb-2">📋</div>
+                    <div className="text-sm font-bold">คลิกเลือกไฟล์แผน Manpower หรือลากมาวางที่นี่</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                      คอลัมน์ที่รองรับ: Business Unit Name, Function Group Name, Budget HC, Actual HC, Pending Join
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={onDownloadTemplate}
+                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                  >
+                    📥 ดาวน์โหลดเทมเพลต Manpower (.xlsx)
+                  </button>
+                </>
+              ) : (
+                <>
+                  <form onSubmit={handleAddRow} className="p-4 rounded-2xl ios-glass-subtle grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+                    <input
+                      type="text"
+                      value={buName}
+                      onChange={(e) => setBuName(e.target.value)}
+                      placeholder="Business Unit Name"
+                      className="col-span-2 px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={fgName}
+                      onChange={(e) => setFgName(e.target.value)}
+                      placeholder="Function Group Name *"
+                      required
+                      className="col-span-2 px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={fgCode}
+                      onChange={(e) => setFgCode(e.target.value)}
+                      placeholder="FG Code"
+                      className="col-span-2 px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs focus:outline-none"
+                    />
+                    <div className="col-span-2">
+                      <label className="text-[10px] font-bold block mb-0.5">Budget HC</label>
+                      <input type="number" min="0" value={budget} onChange={(e) => setBudget(e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-[10px] font-bold block mb-0.5">Actual HC</label>
+                      <input type="number" min="0" value={actual} onChange={(e) => setActual(e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-[10px] font-bold block mb-0.5">Pending Join</label>
+                      <input type="number" min="0" value={pendingJoin} onChange={(e) => setPendingJoin(e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-6 flex justify-end">
+                      <button type="submit" className="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">
+                        + เพิ่มหน่วยงาน
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="space-y-2 max-h-60 overflow-y-auto">
+                    {manpower.length === 0 ? (
+                      <div className="py-6 text-center text-xs text-slate-500">ยังไม่มีหน่วยงานในแผนกำลังคน</div>
+                    ) : (
+                      manpower.map((m) => (
+                        <div key={m.id} className="p-3 rounded-2xl ios-glass-subtle flex items-center justify-between gap-2 text-xs">
+                          <div>
+                            <div className="font-bold">{m.fgName}</div>
+                            <div className="text-[10px] text-slate-500">{m.buName} • Budget {m.budget} / Actual {m.actual} / Pending {m.pendingJoin}</div>
+                          </div>
+                          <button onClick={() => onDeleteRow(m.id)} className="px-2 py-1 rounded-full text-rose-600 hover:bg-rose-500/15 font-bold cursor-pointer">
+                            ลบ
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="p-4 border-t border-slate-500/15 flex justify-end">
+              <button onClick={onClose} className="px-5 py-2 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer">
+                เสร็จสิ้น
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8. SLA SETTINGS MODAL
+    // =========================================================================
+    function SlaSettingsModal({ levelSlas, warningThreshold, onSaveConfig, requisitions, onUpdateCustomSla, onResetAllCustom, onClose }) {
+      const [search, setSearch] = useState('');
+      const activeReqs = requisitions.filter((r) => r._isActive);
+      const filteredReqs = activeReqs.filter((r) =>
+        String(r.reqId).toLowerCase().includes(search.toLowerCase()) ||
+        String(r.jobTitle).toLowerCase().includes(search.toLowerCase()) ||
+        String(r.fgName).toLowerCase().includes(search.toLowerCase())
+      );
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">⚙️ ตั้งค่า SLA แยกตามระดับและรายตำแหน่ง</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">ปรับเป้าหมายจำนวนวันสรรหาให้เหมาะกับความยากของแต่ละตำแหน่ง</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            <div className="p-5 overflow-y-auto space-y-5 flex-1">
+              <div>
+                <h4 className="text-xs font-extrabold mb-2.5">1. เกณฑ์ SLA มาตรฐานตามระดับตำแหน่ง (วัน)</h4>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {ROLE_LEVELS.map((lvl) => (
+                    <div key={lvl} className="p-3 rounded-2xl ios-glass-subtle">
+                      <label className="text-[11px] font-bold block mb-1 truncate">{lvl}</label>
+                      <input
+                        type="number"
+                        min="1"
+                        value={levelSlas[lvl] || 45}
+                        onChange={(e) => {
+                          const next = { ...levelSlas, [lvl]: Math.max(1, parseInt(e.target.value, 10) || 1) };
+                          onSaveConfig(next, warningThreshold);
+                        }}
+                        className="w-full px-2.5 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-sm font-extrabold tabular-nums"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl ios-glass-subtle">
+                <div className="flex items-center justify-between text-xs font-bold mb-2">
+                  <span>2. เกณฑ์แจ้งเตือนสีเหลือง (🟡 At-Risk Warning Threshold)</span>
+                  <span className="text-amber-600 dark:text-amber-400 tabular-nums">{warningThreshold}% ของ SLA</span>
+                </div>
+                <input
+                  type="range"
+                  min="40"
+                  max="95"
+                  value={warningThreshold}
+                  onChange={(e) => onSaveConfig(levelSlas, Number(e.target.value))}
+                  className="w-full accent-amber-500 cursor-pointer"
+                />
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h4 className="text-xs font-extrabold">3. ตั้งค่าเฉพาะรายตำแหน่ง (Custom SLA per Position)</h4>
+                  <button onClick={onResetAllCustom} className="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">
+                    รีเซ็ต Custom ทั้งหมด
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="ค้นหาตำแหน่งเพื่อกำหนด SLA เฉพาะ..."
+                  className="w-full px-3 py-2 mb-2.5 rounded-xl ios-glass-subtle text-xs focus:outline-none"
+                />
+                <div className="space-y-1.5 max-h-52 overflow-y-auto">
+                  {filteredReqs.length === 0 ? (
+                    <div className="py-4 text-center text-xs text-slate-500">ไม่มีตำแหน่งที่กำลังเปิดรับ</div>
+                  ) : (
+                    filteredReqs.map((r) => (
+                      <div key={r.id} className="p-2.5 rounded-xl ios-glass-subtle flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0">
+                          <div className="font-bold truncate">{r.jobTitle} <span className="font-mono text-[10px] text-slate-500">({r.reqId})</span></div>
+                          <div className="text-[10px] text-slate-500">มาตรฐาน: {levelSlas[r.jobLevel] || 45} วัน ({r.jobLevel})</div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <input
+                            type="number"
+                            min="1"
+                            placeholder={String(levelSlas[r.jobLevel] || 45)}
+                            value={r.customSla ?? ''}
+                            onChange={(e) => {
+                              const val = e.target.value === '' ? null : Math.max(1, parseInt(e.target.value, 10) || 1);
+                              onUpdateCustomSla(r.id, val);
+                            }}
+                            className="w-20 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/70 text-center font-bold tabular-nums text-xs"
+                          />
+                          {r.customSla && (
+                            <button
+                              onClick={() => onUpdateCustomSla(r.id, null)}
+                              className="text-[10px] font-bold text-slate-500 hover:text-rose-500 cursor-pointer"
+                              title="ใช้ค่ามาตรฐาน"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-slate-500/15 flex justify-end">
+              <button onClick={onClose} className="px-5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">
+                ปิด
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8.5 TEAM ACTIVITY LOG & GOOGLE SITES DEPLOY GUIDE MODALS
+    // =========================================================================
+    function ActivityLogModal({ logs, onClose }) {
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-xl w-full max-h-[82vh] flex flex-col animate-spring overflow-hidden">
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">🕒 ประวัติการอัปเดตของทีม (Team Activity Log)</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">แสดงรายการอัปโหลดและแก้ไขล่าสุดจากทุกคนในทีม</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+            <div className="p-5 overflow-y-auto space-y-2.5 flex-1">
+              {logs.length === 0 ? (
+                <div className="py-10 text-center text-xs text-slate-500">ยังไม่มีประวัติการอัปเดต</div>
+              ) : (
+                logs.map((log) => (
+                  <div key={log.id} className="p-3 rounded-2xl ios-glass-subtle text-xs space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold text-[10px]">
+                        {log.action}
+                      </span>
+                      <span className="text-[10px] text-slate-500 tabular-nums">{log.timeLabel}</span>
+                    </div>
+                    <div className="font-semibold">{log.detail}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 break-all">
+                      โดย: <strong>{log.actorName}</strong> (ID: <span className="font-mono">{log.actorId}</span>)
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="p-4 border-t border-slate-500/15 flex justify-end">
+              <button onClick={onClose} className="px-5 py-2 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer">
+                ปิด
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DeployGoogleSitesModal({ appVersion, onClose, addToast }) {
+      const deployCmd = 'firebase deploy --only hosting';
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">🌐 คู่มือ Embed ใน Google Sites & Deploy เวอร์ชันใหม่บนลิงก์เดิม</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">เวอร์ชันปัจจุบัน: <strong>{appVersion}</strong> — อัปเดตโค้ดใหม่ได้ตลอดโดยไม่ต้องแก้ลิงก์ใน Google Sites</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            <div className="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed flex-1">
+              <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
+                <div className="font-extrabold text-blue-600 dark:text-blue-400">ขั้นตอนที่ 1: นำไฟล์ขึ้น Hosting ที่มีลิงก์ถาวร (Firebase Hosting หรือ GitHub Pages)</div>
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>บันทึกไฟล์นี้เป็นชื่อ <code>index.html</code> แล้วใส่ค่า <code>EXTERNAL_FIREBASE_CONFIG</code> จากโปรเจกต์ของคุณในโค้ด (เปิดใช้งาน Anonymous Auth และฐานข้อมูล Cloud)</li>
+                  <li>Deploy ขึ้น <strong>Firebase Hosting</strong> (จะได้ลิงก์ถาวรเช่น <code>https://your-project.web.app</code>) หรือ <strong>GitHub Pages</strong></li>
+                </ol>
+              </div>
+
+              <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
+                <div className="font-extrabold text-emerald-600 dark:text-emerald-400">ขั้นตอนที่ 2: นำไปฝัง (Embed) ใน Google Sites (ทำครั้งเดียวจบ)</div>
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>เปิดหน้า <strong>Google Sites</strong> ของทีมคุณ → กดเมนูขวา <strong>แทรก (Insert)</strong> → <strong>ฝัง (Embed)</strong></li>
+                  <li>เลือกแท็บ <strong>ตาม URL (By URL)</strong> แล้ววางลิงก์ถาวรจากขั้นตอนที่ 1 (เลือกแสดงผลแบบ <strong>ทั้งหน้า / Whole page</strong>)</li>
+                  <li>ขยายกรอบให้เต็มความกว้างหน้าเว็บแล้วกด <strong>เผยแพร่ (Publish)</strong> — ทุกคนในทีมจะอัปโหลดและเห็นข้อมูลตรงกันทันที</li>
+                </ol>
+              </div>
+
+              <div className="p-4 rounded-2xl ios-glass-subtle space-y-2">
+                <div className="font-extrabold text-violet-600 dark:text-violet-400">ขั้นตอนที่ 3: วิธี Deploy เวอร์ชันใหม่ในลิงก์เดิม</div>
+                <p>เมื่อมีการปรับฟีเจอร์หรือแก้โค้ดในอนาคต เพียงนำไฟล์ <code>index.html</code> เวอร์ชันใหม่ไปแทนที่ไฟล์เดิมแล้วรันคำสั่ง Deploy (หรือ Push ขึ้น GitHub):</p>
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-[11px]">
+                  <span>{deployCmd}</span>
+                  <button
+                    type="button"
+                    onClick={() => { if (copyTextFallback(deployCmd)) addToast('คัดลอกคำสั่งแล้ว', 'info'); }}
+                    className="px-2.5 py-1 rounded-lg bg-white/10 text-white hover:bg-white/20 text-[10px] font-sans font-bold cursor-pointer"
+                  >
+                    คัดลอก
+                  </button>
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Google Sites จะโหลดเวอร์ชันใหม่ให้อัตโนมัติทันทีโดย <strong>ลิงก์เดิมไม่เปลี่ยน</strong> และ <strong>ข้อมูลบน Cloud ไม่หาย</strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-slate-500/15 flex justify-end">
+              <button onClick={onClose} className="px-5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">
+                เข้าใจแล้ว
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 9. ADD / EDIT JOB REQUISITION MODAL
+    // =========================================================================
+    function ReqEditModal({ req, levelSlas, onSave, onClose }) {
+      const [form, setForm] = useState({ ...req });
+
+      const setField = (k, v) => setForm((prev) => ({ ...prev, [k]: v }));
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        onSave({
+          ...form,
+          openings: Math.max(1, parseInt(form.openings, 10) || 1),
+          applicants: Math.max(0, parseInt(form.applicants, 10) || 0),
+          interviewed: Math.max(0, parseInt(form.interviewed, 10) || 0),
+          offered: Math.max(0, parseInt(form.offered, 10) || 0),
+          customSla: form.customSla === '' || form.customSla === null ? null : Math.max(1, parseInt(form.customSla, 10) || 1),
+        });
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <form onSubmit={handleSubmit} className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
+              <h3 className="text-base font-extrabold">{req.id ? `แก้ไขตำแหน่งงาน (${req.reqId})` : '+ เพิ่มตำแหน่งงานใหม่'}</h3>
+              <button type="button" onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            <div className="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs flex-1">
+              <div>
+                <label className="font-bold block mb-1">Job Requisition ID</label>
+                <input value={form.reqId || ''} onChange={(e) => setField('reqId', e.target.value)} placeholder="เช่น 26205" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">ชื่อตำแหน่ง (Job Title) *</label>
+                <input required value={form.jobTitle || ''} onChange={(e) => setField('jobTitle', e.target.value)} placeholder="เช่น Senior AI Engineer" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">Business Unit Name</label>
+                <input value={form.buName || ''} onChange={(e) => setField('buName', e.target.value)} placeholder="เช่น Information Technology" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">Function Group Name</label>
+                <input value={form.fgName || ''} onChange={(e) => setField('fgName', e.target.value)} placeholder="เช่น AI IoT & Data" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">ระดับตำแหน่ง (Job Level)</label>
+                <select value={form.jobLevel || 'Mid-Level'} onChange={(e) => setField('jobLevel', e.target.value)} className="w-full px-3 py-2 rounded-xl ios-glass-subtle">
+                  {ROLE_LEVELS.map((l) => <option key={l} value={l}>{l} (SLA {levelSlas[l]} วัน)</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="font-bold block mb-1">Custom SLA (วัน) — เว้นว่างเพื่อใช้ค่ามาตรฐาน</label>
+                <input type="number" min="1" value={form.customSla ?? ''} onChange={(e) => setField('customSla', e.target.value)} placeholder={`มาตรฐาน ${levelSlas[form.jobLevel] || 45} วัน`} className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">ขั้นตอนปัจจุบัน (Stage)</label>
+                <select value={form.stage || 'Sourcing'} onChange={(e) => setField('stage', e.target.value)} className="w-full px-3 py-2 rounded-xl ios-glass-subtle">
+                  {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="font-bold block mb-1">สถานะใบคำขอ (Requisition Status)</label>
+                <select value={form.reqStatus || 'Approved'} onChange={(e) => setField('reqStatus', e.target.value)} className="w-full px-3 py-2 rounded-xl ios-glass-subtle">
+                  <option value="Approved">Approved</option>
+                  <option value="Pre-Approved">Pre-Approved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+
+              <div className="sm:col-span-2 grid grid-cols-3 gap-2.5 p-3 rounded-2xl ios-glass-subtle">
+                <div>
+                  <label className="font-bold block mb-1">📄 จำนวนใบสมัคร</label>
+                  <input type="number" min="0" value={form.applicants || 0} onChange={(e) => setField('applicants', e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 font-bold" />
+                </div>
+                <div>
+                  <label className="font-bold block mb-1">🎙️ สัมภาษณ์แล้ว</label>
+                  <input type="number" min="0" value={form.interviewed || 0} onChange={(e) => setField('interviewed', e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 font-bold" />
+                </div>
+                <div>
+                  <label className="font-bold block mb-1">🎉 Offer แล้ว</label>
+                  <input type="number" min="0" value={form.offered || 0} onChange={(e) => setField('offered', e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold block mb-1">ผู้รับผิดชอบคอขวด (Owner)</label>
+                <select value={form.owner || 'Recruiter'} onChange={(e) => setField('owner', e.target.value)} className="w-full px-3 py-2 rounded-xl ios-glass-subtle">
+                  {OWNERS.map((o) => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="font-bold block mb-1">วันที่เปิดรับ (DD/MM/YYYY)</label>
+                <input value={form.dateCreated || ''} onChange={(e) => setField('dateCreated', e.target.value)} placeholder="DD/MM/YYYY" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="font-bold block mb-1">คอขวด (Blocker) & Next Action</label>
+                <textarea rows="2" value={form.blocker || ''} onChange={(e) => setField('blocker', e.target.value)} placeholder="เช่น รอ Hiring Manager ส่งผลสัมภาษณ์รอบ 2 ภายในวันศุกร์" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-slate-500/15 flex justify-end gap-2">
+              <button type="button" onClick={onClose} className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer">ยกเลิก</button>
+              <button type="submit" className="px-5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">บันทึกข้อมูล</button>
+            </div>
+          </form>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 10. EMPTY ONBOARDING VIEW & CLEAR DATA MODAL
+    // =========================================================================
+    function EmptyOnboardingView({ onUploadReq, onOpenManpowerModal, onDownloadFullTemplate, onDownloadManpowerTemplate }) {
+      const reqFileRef = useRef(null);
+      const [draggingReq, setDraggingReq] = useState(false);
+
+      return (
+        <div className="max-w-4xl mx-auto py-8 sm:py-12 space-y-6 animate-spring">
+          <div className="ios-glass rounded-3xl p-6 sm:p-10 text-center">
+            <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 mb-4">
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-2">
+              เริ่มต้นใช้งานร่วมกันทั้งทีม (Cloud Multi-User)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed mb-6">
+              ระบบพร้อมรับไฟล์ <strong>Job Requisition (.xlsx / .csv)</strong> และ <strong>แผนกำลังคน (Manpower Plan)</strong> จากข้อมูลจริงของคุณ โดยไม่มีข้อมูล Mock-up ค้างอยู่
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+              <div
+                onClick={() => reqFileRef.current?.click()}
+                onDragOver={(e) => { e.preventDefault(); setDraggingReq(true); }}
+                onDragLeave={() => setDraggingReq(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDraggingReq(false);
+                  if (e.dataTransfer.files?.[0]) onUploadReq(e.dataTransfer.files[0]);
+                }}
+                className={`p-6 rounded-2xl border-2 border-dashed transition-all cursor-pointer ${
+                  draggingReq ? 'border-blue-500 bg-blue-500/10' : 'border-slate-400/40 hover:border-blue-500 ios-glass-subtle'
+                }`}
+              >
+                <input
+                  ref={reqFileRef}
+                  type="file"
+                  accept=".xlsx,.xls,.csv"
+                  className="hidden"
+                  onChange={(e) => {
+                    if (e.target.files?.[0]) onUploadReq(e.target.files[0]);
+                    e.target.value = '';
+                  }}
+                />
+                <div className="text-2xl mb-2">📂</div>
+                <div className="text-sm font-extrabold">1. Upload Job Requisition</div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  คลิกหรือลากไฟล์ <code>Job Requisition.xlsx</code> 18 คอลัมน์มาวางที่นี่ได้ทันที
+                </p>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); onDownloadFullTemplate(); }}
+                  className="mt-3 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                >
+                  📥 ดาวน์โหลดเทมเพลตเปล่า (.xlsx)
+                </button>
+              </div>
+
+              <div
+                onClick={onOpenManpowerModal}
+                className="p-6 rounded-2xl border-2 border-dashed border-slate-400/40 hover:border-emerald-500 ios-glass-subtle transition-all cursor-pointer"
+              >
+                <div className="text-2xl mb-2">🏢</div>
+                <div className="text-sm font-extrabold">2. Upload / Setup Manpower</div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  นำเข้าแผนกำลังคน (Budget / Actual / Pending Join) เพื่อตรวจสอบเทียบกับตำแหน่งที่เปิดรับ
+                </p>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); onDownloadManpowerTemplate(); }}
+                  className="mt-3 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                >
+                  📥 ดาวน์โหลดเทมเพลต Manpower (.xlsx)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ClearDataConfirmModal({ reqCount, mpCount, onCancel, onConfirm }) {
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-md w-full p-6 animate-spring space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg shrink-0">
+                🗑️
+              </div>
+              <div>
+                <h3 className="text-base font-bold">ยืนยันการล้างข้อมูลทั้งหมด?</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  จะลบ Job Requisition ({reqCount} รายการ) และแผน Manpower ({mpCount} หน่วยงาน)
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button onClick={onCancel} className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer">
+                ยกเลิก
+              </button>
+              <button onClick={onConfirm} className="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">
+                ยืนยันล้างข้อมูล
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
