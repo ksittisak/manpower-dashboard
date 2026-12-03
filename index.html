@@ -76,76 +76,76 @@
   </script>
 
   <style>
-    /* Apple iOS Liquid Glass Pro Design Tokens */
+    /* Apple iOS Liquid Glass — Emerald & Gold Luxury Design Tokens */
     .ambient-daylight {
       background:
-        radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 90% 12%, rgba(139, 92, 246, 0.16), transparent 42%),
-        radial-gradient(circle at 52% 94%, rgba(16, 185, 129, 0.14), transparent 46%),
-        radial-gradient(circle at 22% 72%, rgba(236, 72, 153, 0.07), transparent 40%),
-        linear-gradient(145deg, #f4f7fc 0%, #edf2fa 48%, #f8faff 100%);
+        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(217, 155, 38, 0.18), transparent 44%),
+        radial-gradient(circle at 52% 94%, rgba(5, 150, 105, 0.14), transparent 48%),
+        radial-gradient(circle at 22% 72%, rgba(245, 196, 81, 0.10), transparent 40%),
+        linear-gradient(145deg, #f6f9f6 0%, #f3f6ef 48%, #faf8f2 100%);
     }
     .ambient-midnight {
       background:
-        radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.28), transparent 44%),
-        radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.24), transparent 44%),
-        radial-gradient(circle at 52% 94%, rgba(16, 185, 129, 0.16), transparent 48%),
-        linear-gradient(145deg, #060913 0%, #0c1324 50%, #080d19 100%);
+        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.24), transparent 45%),
+        radial-gradient(circle at 90% 12%, rgba(217, 155, 38, 0.20), transparent 45%),
+        radial-gradient(circle at 52% 94%, rgba(5, 150, 105, 0.18), transparent 50%),
+        linear-gradient(145deg, #04100c 0%, #071b14 50%, #05120d 100%);
     }
 
     .ios-glass {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(252, 250, 244, 0.62) 100%);
       backdrop-filter: blur(26px) saturate(190%);
       -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(217, 175, 82, 0.28);
       box-shadow:
-        0 12px 32px -12px rgba(15, 23, 42, 0.10),
-        0 2px 6px -2px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        0 12px 32px -12px rgba(6, 78, 59, 0.10),
+        0 2px 6px -2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
     .dark .ios-glass {
-      background: linear-gradient(155deg, rgba(22, 33, 56, 0.72) 0%, rgba(13, 20, 38, 0.58) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, rgba(10, 34, 26, 0.76) 0%, rgba(6, 22, 17, 0.64) 100%);
+      border: 1px solid rgba(217, 175, 82, 0.22);
       box-shadow:
-        0 16px 40px -14px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        0 16px 40px -14px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(245, 208, 120, 0.10);
     }
 
     .ios-glass-strong {
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 254, 250, 0.84);
       backdrop-filter: blur(32px) saturate(200%);
       -webkit-backdrop-filter: blur(32px) saturate(200%);
-      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.09);
     }
     .dark .ios-glass-strong {
-      background: rgba(9, 14, 26, 0.82);
-      box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.58);
+      background: rgba(5, 20, 15, 0.86);
+      box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.62);
     }
 
     .ios-glass-subtle {
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.64);
       backdrop-filter: blur(16px) saturate(170%);
       -webkit-backdrop-filter: blur(16px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(217, 175, 82, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
     .dark .ios-glass-subtle {
-      background: rgba(30, 41, 59, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: rgba(12, 42, 32, 0.58);
+      border: 1px solid rgba(217, 175, 82, 0.18);
+      box-shadow: inset 0 1px 0 rgba(245, 208, 120, 0.07);
     }
 
     .ios-modal-sheet {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 254, 250, 0.94);
       backdrop-filter: blur(36px) saturate(210%);
       -webkit-backdrop-filter: blur(36px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.90);
-      box-shadow: 0 28px 70px -16px rgba(15, 23, 42, 0.26);
+      border: 1px solid rgba(217, 175, 82, 0.35);
+      box-shadow: 0 28px 70px -16px rgba(6, 78, 59, 0.24);
     }
     .dark .ios-modal-sheet {
-      background: rgba(13, 20, 38, 0.90);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.72);
+      background: rgba(7, 26, 20, 0.94);
+      border: 1px solid rgba(217, 175, 82, 0.24);
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.74);
     }
 
     .ios-card-hover {
@@ -153,10 +153,10 @@
     }
     .ios-card-hover:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 36px -14px rgba(6, 78, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     .dark .ios-card-hover:hover {
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 208, 120, 0.16);
     }
 
     @keyframes orbFloat {
@@ -175,11 +175,11 @@
     /* Custom Slim Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(180, 140, 60, 0.38); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16, 120, 85, 0.65); }
   </style>
 </head>
-<body class="min-h-screen selection:bg-blue-500/20 selection:text-blue-700">
+<body class="min-h-screen selection:bg-emerald-500/20 selection:text-emerald-800">
   <div id="root"></div>
 
   <script type="text/babel">
@@ -188,7 +188,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSION & SELF-HOSTING SECURITY CONFIG
     // =========================================================================
-    const APP_VERSION = 'v2.4 Fixed';
+    const APP_VERSION = 'v2.6 Emerald Gold';
 
     // สำหรับ Deploy บน GitHub Pages / Netlify เพื่อ Embed ใน Google Sites:
     // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางแทนคำว่า null ด้านล่างนี้
@@ -1810,6 +1810,10 @@
           if (val) cleaned[bu] = val;
         });
         setHrbpMap(cleaned);
+        if (selectedHRBP !== 'ALL' && selectedHRBP !== '__UNASSIGNED__') {
+          const stillExists = Object.values(cleaned).includes(selectedHRBP);
+          if (!stillExists) setSelectedHRBP('ALL');
+        }
         if (isCloudActive) {
           try {
             setCloudStatus('saving');
@@ -1868,7 +1872,7 @@
         return (
           <div className={`min-h-screen flex items-center justify-center p-4 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
             <div className="ios-glass rounded-3xl px-8 py-6 text-center space-y-3 animate-spring">
-              <div className="w-10 h-10 mx-auto rounded-full border-4 border-blue-500/30 border-t-blue-600 animate-spin" />
+              <div className="w-10 h-10 mx-auto rounded-full border-4 border-amber-500/30 border-t-emerald-600 animate-spin" />
               <div className="text-sm font-bold">กำลังตรวจสอบสิทธิ์การเข้าถึง...</div>
             </div>
           </div>
@@ -1894,31 +1898,31 @@
 
       return (
         <div className={`min-h-screen relative overflow-x-hidden transition-colors duration-300 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
-          {/* Floating Ambient Orbs */}
+          {/* Floating Ambient Orbs (Emerald & Gold) */}
           <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/20 dark:bg-blue-600/20 blur-3xl"></div>
-            <div className="orb-float-slow absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-violet-400/20 dark:bg-violet-600/20 blur-3xl"></div>
-            <div className="orb-float absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-emerald-400/15 dark:bg-emerald-500/15 blur-3xl"></div>
+            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/20 dark:bg-emerald-600/20 blur-3xl"></div>
+            <div className="orb-float-slow absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-amber-400/20 dark:bg-amber-500/18 blur-3xl"></div>
+            <div className="orb-float absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-teal-400/15 dark:bg-teal-500/15 blur-3xl"></div>
           </div>
 
           <div className="relative z-10 flex flex-col min-h-screen">
             {/* ==================== TOP GLASS HEADER ==================== */}
-            <header className="sticky top-0 z-30 ios-glass-strong border-b border-white/60 dark:border-white/10">
+            <header className="sticky top-0 z-30 ios-glass-strong border-b border-amber-500/20 dark:border-amber-400/15">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Brand + Cloud Sync Status */}
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 ring-1 ring-white/30 shrink-0">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 ring-1 ring-amber-300/40 shrink-0">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 dark:from-white dark:via-blue-100 dark:to-indigo-200 bg-clip-text text-transparent">
+                        <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight bg-gradient-to-r from-emerald-950 via-emerald-800 to-amber-700 dark:from-amber-200 dark:via-emerald-100 dark:to-amber-300 bg-clip-text text-transparent">
                           Manpower & Recruitment Command Center
                         </h1>
-                        <span className="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold tracking-wide">
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[10px] font-extrabold tracking-wide">
                           {APP_VERSION}
                         </span>
                         <CloudStatusPill status={cloudStatus} />
@@ -1931,7 +1935,7 @@
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setShowReqUploadModal(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-slate-900 to-slate-800 dark:from-white dark:to-slate-100 text-white dark:text-slate-900 hover:opacity-95 shadow-md shadow-slate-900/15 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-800 to-emerald-950 dark:from-amber-400 dark:to-amber-500 text-amber-50 dark:text-emerald-950 hover:opacity-95 shadow-md shadow-emerald-900/20 transition-all cursor-pointer"
                     >
                       <span>📂</span>
                       <span>Upload Job Requisition</span>
@@ -1939,7 +1943,7 @@
 
                     <button
                       onClick={() => setShowManpowerModal(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:opacity-95 shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 text-white hover:opacity-95 shadow-md shadow-amber-600/25 transition-all cursor-pointer"
                     >
                       <span>🏢</span>
                       <span>Upload / Setup Manpower</span>
@@ -1953,13 +1957,13 @@
                     <div className="inline-flex items-center gap-1 p-1 rounded-full ios-glass-subtle">
                       <button
                         onClick={() => setShowHrbpModal(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/15 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-800 dark:text-amber-300 hover:bg-amber-500/15 transition-all cursor-pointer"
                         title="ตั้งค่าจับคู่ Business Unit กับ HRBP"
                       >
                         <span>👥</span>
                         <span className="hidden sm:inline">ตั้งค่า HRBP</span>
                         {mappedHrbpCount > 0 && (
-                          <span className="px-1.5 rounded-full bg-indigo-500/20 text-[10px] font-extrabold">
+                          <span className="px-1.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-extrabold">
                             {mappedHrbpCount}
                           </span>
                         )}
@@ -1973,7 +1977,7 @@
                         <span>⚙️</span>
                         <span className="hidden md:inline">SLA</span>
                         {customSlaCount > 0 && (
-                          <span className="px-1.5 rounded-full bg-blue-500/20 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                          <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
                             {customSlaCount}
                           </span>
                         )}
@@ -2136,7 +2140,7 @@
                               onClick={() => setReqStatusFilter(st.id)}
                               className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
                                 reqStatusFilter === st.id
-                                  ? 'bg-white dark:bg-slate-800 shadow-sm text-blue-600 dark:text-blue-400'
+                                  ? 'bg-white dark:bg-emerald-950 shadow-sm text-emerald-700 dark:text-amber-300'
                                   : 'text-slate-600 dark:text-slate-300'
                               }`}
                             >
@@ -2190,13 +2194,13 @@
                         {selectedBUs.map((bu) => (
                           <span
                             key={bu}
-                            className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold border border-blue-500/20"
+                            className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 dark:text-amber-200 font-bold border border-emerald-600/25"
                           >
                             <span className="max-w-[180px] truncate">{bu}</span>
                             <button
                               type="button"
                               onClick={() => toggleBUSelection(bu)}
-                              className="w-4 h-4 rounded-full hover:bg-blue-500/25 flex items-center justify-center text-[10px] cursor-pointer"
+                              className="w-4 h-4 rounded-full hover:bg-emerald-600/25 flex items-center justify-center text-[10px] cursor-pointer"
                               title="เอาออก"
                             >
                               ✕
@@ -2231,7 +2235,7 @@
                           onClick={() => setActiveTab(t.id)}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                             activeTab === t.id
-                              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25'
+                              ? 'bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 text-white shadow-md shadow-emerald-700/25'
                               : 'hover:bg-white/70 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
                           }`}
                         >
@@ -2326,7 +2330,7 @@
                             <div className="flex items-center gap-2">
                               <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
                               {selectedBUs.length > 0 && (
-                                <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 dark:text-amber-300 text-[10px] font-bold">
                                   กรองอยู่ {buComparison.length} BU
                                 </span>
                               )}
@@ -2356,21 +2360,16 @@
                                   key={b.buName}
                                   onClick={() => toggleBUSelection(b.buName)}
                                   className={`w-full text-left p-3 rounded-2xl transition-all cursor-pointer ${
-                                    active ? 'bg-blue-500/15 ring-2 ring-blue-500/40' : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10'
+                                    active ? 'bg-emerald-600/15 ring-2 ring-amber-500/45' : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between text-xs font-bold mb-1.5 gap-2">
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       <span className="truncate">{b.buName}</span>
-                                      {b.hrbp && (
-                                        <span className="px-2 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold shrink-0">
-                                          👤 {b.hrbp}
-                                        </span>
-                                      )}
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0 tabular-nums">
                                       <span className="text-slate-500 dark:text-slate-400">HC {b.actual}/{b.budget}</span>
-                                      <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300">
+                                      <span className="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 dark:text-emerald-300">
                                         เปิดรับ {b.activeOpenings}
                                       </span>
                                       {b.overdue > 0 && (
@@ -2382,7 +2381,7 @@
                                   </div>
                                   <div className="h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
                                     <div
-                                      className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 transition-all duration-500"
+                                      className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 transition-all duration-500"
                                       style={{ width: `${pct}%` }}
                                     />
                                   </div>
@@ -2395,9 +2394,9 @@
                         <div className="lg:col-span-5 ios-glass rounded-3xl p-5 space-y-4">
                           <h3 className="text-sm font-extrabold">🌪️ Recruitment Funnel & Bottleneck Split</h3>
                           <div className="space-y-3">
-                            <FunnelBar label="ใบสมัครทั้งหมด (Applicants)" value={kpis.totalApplicants} max={Math.max(1, kpis.totalApplicants)} color="from-sky-500 to-blue-600" />
-                            <FunnelBar label={`สัมภาษณ์แล้ว (${kpis.interviewConv}% จากใบสมัคร)`} value={kpis.totalInterviewed} max={Math.max(1, kpis.totalApplicants)} color="from-indigo-500 to-violet-600" />
-                            <FunnelBar label={`Offer แล้ว (${kpis.offerConv}% จากสัมภาษณ์)`} value={kpis.totalOffered} max={Math.max(1, kpis.totalApplicants)} color="from-emerald-500 to-teal-600" />
+                            <FunnelBar label="ใบสมัครทั้งหมด (Applicants)" value={kpis.totalApplicants} max={Math.max(1, kpis.totalApplicants)} color="from-emerald-600 to-teal-500" />
+                            <FunnelBar label={`สัมภาษณ์แล้ว (${kpis.interviewConv}% จากใบสมัคร)`} value={kpis.totalInterviewed} max={Math.max(1, kpis.totalApplicants)} color="from-amber-500 to-yellow-500" />
+                            <FunnelBar label={`Offer แล้ว (${kpis.offerConv}% จากสัมภาษณ์)`} value={kpis.totalOffered} max={Math.max(1, kpis.totalApplicants)} color="from-emerald-700 to-amber-500" />
                           </div>
 
                           <div className="pt-3 border-t border-slate-500/15 grid grid-cols-2 gap-2.5">
@@ -2420,7 +2419,7 @@
                           <h3 className="text-sm font-extrabold">🚨 Top 5 ตำแหน่งเร่งด่วนที่สุด (Urgent Escalations)</h3>
                           <button
                             onClick={() => setActiveTab('tracker')}
-                            className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                            className="text-xs font-bold text-emerald-700 dark:text-amber-300 hover:underline cursor-pointer"
                           >
                             ดูทั้งหมดใน Action Tracker →
                           </button>
@@ -2565,13 +2564,8 @@
                                             <span className="text-[10px] text-slate-400">{isExpanded ? '▼' : '▶'}</span>
                                             <span>{row.fgName}</span>
                                           </div>
-                                          <div className="text-[10px] text-slate-500 pl-4 flex items-center gap-1.5 flex-wrap">
-                                            <span>{row.buName}</span>
-                                            {hrbpMap[row.buName] && (
-                                              <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">
-                                                👤 {hrbpMap[row.buName]}
-                                              </span>
-                                            )}
+                                          <div className="text-[10px] text-slate-500 pl-4">
+                                            {row.buName}
                                           </div>
                                         </td>
                                         <td className="py-3 px-3 text-center tabular-nums font-semibold">{row.inPlan ? row.budget : '—'}</td>
@@ -2584,7 +2578,7 @@
                                             </span>
                                           ) : row.netGap}
                                         </td>
-                                        <td className="py-3 px-3 text-center tabular-nums font-extrabold text-blue-600 dark:text-blue-400">
+                                        <td className="py-3 px-3 text-center tabular-nums font-extrabold text-emerald-700 dark:text-amber-300">
                                           {row.activeOpenings}
                                         </td>
                                         <td className="py-3 px-3 text-center tabular-nums font-extrabold">
@@ -2751,17 +2745,12 @@
                                       <td className="py-3 px-4">
                                         <button
                                           onClick={() => { setSelectedFG(row.fgName); setActiveTab('tracker'); }}
-                                          className="font-bold text-left hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+                                          className="font-bold text-left hover:text-emerald-700 dark:hover:text-amber-300 cursor-pointer"
                                         >
                                           {row.fgName}
                                         </button>
-                                        <div className="text-[10px] text-slate-500 flex items-center gap-1.5 flex-wrap mt-0.5">
-                                          <span>{row.buName}</span>
-                                          {hrbpMap[row.buName] && (
-                                            <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">
-                                              👤 {hrbpMap[row.buName]}
-                                            </span>
-                                          )}
+                                        <div className="text-[10px] text-slate-500 mt-0.5">
+                                          {row.buName}
                                         </div>
                                       </td>
                                       <td className="py-2.5 px-3 text-center">
@@ -2770,7 +2759,7 @@
                                           min="0"
                                           value={row.budget}
                                           onChange={(e) => handleUpdateManpowerField(row.mpId, 'budget', e.target.value)}
-                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                                         />
                                       </td>
                                       <td className="py-2.5 px-3 text-center">
@@ -2779,7 +2768,7 @@
                                           min="0"
                                           value={row.actual}
                                           onChange={(e) => handleUpdateManpowerField(row.mpId, 'actual', e.target.value)}
-                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                                         />
                                       </td>
                                       <td className="py-2.5 px-3 text-center">
@@ -2788,7 +2777,7 @@
                                           min="0"
                                           value={row.pendingJoin}
                                           onChange={(e) => handleUpdateManpowerField(row.mpId, 'pendingJoin', e.target.value)}
-                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                                          className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                                         />
                                       </td>
                                       <td className="py-3 px-3 text-center font-bold tabular-nums">
@@ -2802,7 +2791,7 @@
                                           </span>
                                         )}
                                       </td>
-                                      <td className="py-3 px-3 text-center font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
+                                      <td className="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-amber-300 tabular-nums">
                                         {row.activeOpenings}
                                       </td>
                                       <td className="py-3 px-3 text-center font-bold tabular-nums whitespace-nowrap">
@@ -2859,7 +2848,7 @@
                                       <span>{mpSummary.netGap}</span>
                                     )}
                                   </td>
-                                  <td className="py-3 px-3 text-center tabular-nums text-blue-600 dark:text-blue-400">
+                                  <td className="py-3 px-3 text-center tabular-nums text-emerald-700 dark:text-amber-300">
                                     {mpSummary.activeOpenings}
                                   </td>
                                   <td className="py-3 px-3 text-center tabular-nums whitespace-nowrap">
@@ -2879,7 +2868,7 @@
                                       <div className="flex-1 h-2.5 rounded-full bg-slate-300/70 dark:bg-slate-700 overflow-hidden">
                                         <div
                                           className={`h-full rounded-full ${
-                                            mpSummary.fillPct > 100 ? 'bg-rose-500' : mpSummary.fillPct >= 95 ? 'bg-emerald-500' : 'bg-blue-600'
+                                            mpSummary.fillPct > 100 ? 'bg-rose-500' : mpSummary.fillPct >= 95 ? 'bg-emerald-600' : 'bg-gradient-to-r from-emerald-600 to-amber-500'
                                           }`}
                                           style={{ width: `${Math.min(100, mpSummary.fillPct)}%` }}
                                         />
@@ -2949,7 +2938,7 @@
                                 customSla: null,
                               })
                             }
-                            className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 to-amber-600 text-white hover:opacity-95 shadow-sm cursor-pointer"
                           >
                             + เพิ่มตำแหน่งงาน
                           </button>
@@ -2987,14 +2976,9 @@
                                     <td className="py-3 px-4 max-w-[260px]">
                                       <div className="font-bold truncate">{r.jobTitle}</div>
                                       <div className="text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5 mt-0.5">
-                                        <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">{r.reqId}</span>
+                                        <span className="font-mono font-semibold text-emerald-700 dark:text-amber-300">{r.reqId}</span>
                                         <span>•</span>
                                         <span className="truncate">{r.fgName}</span>
-                                        {hrbpMap[r.buName] && (
-                                          <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">
-                                            👤 {hrbpMap[r.buName]}
-                                          </span>
-                                        )}
                                         {r._isOutOfBudget && (
                                           <span className="px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 font-bold">นอกงบ</span>
                                         )}
@@ -3213,8 +3197,8 @@
       return (
         <div className={`min-h-screen relative flex items-center justify-center p-4 overflow-hidden ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
           <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/25 dark:bg-blue-600/25 blur-3xl"></div>
-            <div className="orb-float-slow absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-violet-400/25 dark:bg-violet-600/25 blur-3xl"></div>
+            <div className="orb-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/25 dark:bg-emerald-600/25 blur-3xl"></div>
+            <div className="orb-float-slow absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-amber-400/25 dark:bg-amber-500/22 blur-3xl"></div>
           </div>
 
           <button
@@ -3228,10 +3212,10 @@
 
           <div className="relative z-10 w-full max-w-md ios-modal-sheet rounded-3xl p-7 sm:p-8 animate-spring space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 text-2xl">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 text-2xl">
                 🔐
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[10px] font-extrabold">
                 <span>CONFIDENTIAL ACCESS</span>
                 <span>•</span>
                 <span>{appVersion}</span>
@@ -3289,7 +3273,7 @@
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-extrabold shadow-lg shadow-blue-500/25 transition-all disabled:opacity-60 cursor-pointer"
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-emerald-700/25 transition-all disabled:opacity-60 cursor-pointer"
               >
                 {loading ? 'กำลังตรวจสอบสิทธิ์...' : 'เข้าสู่ระบบ (Sign In)'}
               </button>
@@ -3326,7 +3310,6 @@
 
     function HRBPDropdown({ options, selected, unassignedCount, onSelect, onOpenSettings }) {
       const [open, setOpen] = useState(false);
-      const [q, setQ] = useState('');
       const boxRef = useRef(null);
 
       useEffect(() => {
@@ -3337,12 +3320,10 @@
         return () => document.removeEventListener('mousedown', onDocClick);
       }, []);
 
-      const selectedOpt = options.find((o) => o.name === selected);
-      const filtered = options.filter((o) => o.name.toLowerCase().includes(q.toLowerCase()));
-
-      const labelText = selected === 'ALL'
-        ? 'HRBP: ทั้งหมด'
-        : selected === '__UNASSIGNED__'
+      const label =
+        selected === 'ALL'
+          ? 'HRBP: ทั้งหมด'
+          : selected === '__UNASSIGNED__'
           ? 'HRBP: ยังไม่ระบุ'
           : `HRBP: ${selected}`;
 
@@ -3351,101 +3332,71 @@
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               selected !== 'ALL'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
+                ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm shadow-amber-500/25'
                 : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/15'
             }`}
           >
             <span>👤</span>
-            <span className="max-w-[160px] truncate">{labelText}</span>
-            {selectedOpt && (
-              <span className="px-1.5 py-0.2 rounded-full bg-white/25 text-[10px] tabular-nums">
-                {selectedOpt.bus.length} BU
-              </span>
-            )}
-            <span className="text-[10px] opacity-70">▾</span>
+            <span className="max-w-[140px] truncate">{label}</span>
+            <span className="text-[10px] opacity-75">▾</span>
           </button>
 
           {open && (
-            <div className="absolute left-0 mt-2 w-72 ios-modal-sheet rounded-2xl p-2.5 z-40 animate-spring space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-extrabold text-slate-600 dark:text-slate-300">กรองตามผู้ดูแล (HRBP)</span>
+            <div className="absolute left-0 mt-2 w-72 ios-modal-sheet rounded-2xl p-2 z-40 animate-spring space-y-1">
+              <div className="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-slate-500">
+                <span>กรองตาม HRBP ผู้ดูแล</span>
                 <button
                   type="button"
                   onClick={() => { setOpen(false); onOpenSettings(); }}
-                  className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                  className="text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                 >
-                  ⚙️ ตั้งค่า Map BU
+                  ⚙️ ตั้งค่า Map
                 </button>
               </div>
-              {options.length > 4 && (
-                <input
-                  type="text"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="ค้นหาชื่อ HRBP..."
-                  className="w-full px-3 py-1.5 rounded-xl ios-glass-subtle text-xs focus:outline-none"
-                />
-              )}
               <div className="max-h-60 overflow-y-auto space-y-1">
                 <button
-                  type="button"
                   onClick={() => { onSelect('ALL'); setOpen(false); }}
                   className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between cursor-pointer ${
                     selected === 'ALL' ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'hover:bg-slate-500/10'
                   }`}
                 >
-                  <span>HRBP ทั้งหมด</span>
+                  <span>ทั้งหมด (All HRBP)</span>
                   <span>{selected === 'ALL' ? '✓' : ''}</span>
                 </button>
-
-                {filtered.length === 0 ? (
-                  <div className="p-3 text-center text-[11px] text-slate-500">
-                    ยังไม่ได้จับคู่ HRBP กับ BU<br />
-                    <button
-                      type="button"
-                      onClick={() => { setOpen(false); onOpenSettings(); }}
-                      className="mt-1.5 px-3 py-1 rounded-full bg-indigo-600 text-white font-bold cursor-pointer"
-                    >
-                      + ตั้งค่าจับคู่เลย
-                    </button>
-                  </div>
-                ) : (
-                  filtered.map((o) => (
-                    <button
-                      type="button"
-                      key={o.name}
-                      onClick={() => { onSelect(o.name); setOpen(false); }}
-                      className={`w-full px-3 py-2 rounded-xl text-left text-xs flex items-center justify-between gap-2 cursor-pointer ${
-                        selected === o.name ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold' : 'hover:bg-slate-500/10 font-semibold'
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <div className="truncate flex items-center gap-1.5">
-                          {o.hasAlert && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />}
-                          <span className="truncate">{o.name}</span>
-                        </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                          ดูแล {o.bus.length} BU • เปิดรับ {o.openCount} อัตรา
-                        </div>
-                      </div>
-                      <span className="text-xs shrink-0">{selected === o.name ? '✓' : ''}</span>
-                    </button>
-                  ))
-                )}
-
-                {unassignedCount > 0 && options.length > 0 && (
+                {options.map((h) => (
                   <button
-                    type="button"
-                    onClick={() => { onSelect('__UNASSIGNED__'); setOpen(false); }}
-                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between cursor-pointer border-t border-slate-500/10 mt-1 pt-2 ${
-                      selected === '__UNASSIGNED__' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold' : 'text-slate-500 hover:bg-slate-500/10'
+                    key={h.name}
+                    onClick={() => { onSelect(h.name); setOpen(false); }}
+                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer ${
+                      selected === h.name ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold' : 'hover:bg-slate-500/10'
                     }`}
                   >
-                    <span>ยังไม่ระบุ HRBP ({unassignedCount} BU)</span>
-                    <span>{selected === '__UNASSIGNED__' ? '✓' : ''}</span>
+                    <span className="truncate flex items-center gap-1.5">
+                      {h.hasAlert && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />}
+                      <span className="truncate">👤 {h.name}</span>
+                    </span>
+                    <span className="text-[10px] text-slate-500 shrink-0 tabular-nums">
+                      {h.bus.length} BU • {h.openCount} Open {selected === h.name ? '✓' : ''}
+                    </span>
                   </button>
+                ))}
+                {unassignedCount > 0 && (
+                  <button
+                    onClick={() => { onSelect('__UNASSIGNED__'); setOpen(false); }}
+                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between cursor-pointer ${
+                      selected === '__UNASSIGNED__' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold' : 'hover:bg-slate-500/10'
+                    }`}
+                  >
+                    <span>⚠️ ยังไม่ระบุ HRBP</span>
+                    <span className="text-[10px] tabular-nums">{unassignedCount} BU {selected === '__UNASSIGNED__' ? '✓' : ''}</span>
+                  </button>
+                )}
+                {options.length === 0 && (
+                  <div className="p-3 text-center text-[11px] text-slate-500">
+                    ยังไม่ได้จับคู่ HRBP กับ BU — กด &quot;⚙️ ตั้งค่า Map&quot; ด้านบนเพื่อเริ่มต้น
+                  </div>
                 )}
               </div>
             </div>
@@ -3470,27 +3421,29 @@
       const scopedOptions = useMemo(() => {
         return options.filter((o) => {
           if (selectedHRBP === 'ALL') return true;
-          if (selectedHRBP === '__UNASSIGNED__') return !(o.hrbp || '').trim();
-          return (o.hrbp || '').trim() === selectedHRBP;
+          const h = (o.hrbp || '').trim();
+          if (selectedHRBP === '__UNASSIGNED__') return !h;
+          return h === selectedHRBP;
         });
       }, [options, selectedHRBP]);
 
-      const filtered = scopedOptions.filter((o) =>
-        o.name.toLowerCase().includes(q.toLowerCase()) ||
-        (o.hrbp || '').toLowerCase().includes(q.toLowerCase())
+      const filtered = scopedOptions.filter(
+        (o) =>
+          o.name.toLowerCase().includes(q.toLowerCase()) ||
+          (o.hrbp || '').toLowerCase().includes(q.toLowerCase())
       );
 
-      const selectedOpenings = selectedBUs.length === 0
-        ? scopedOptions.reduce((s, o) => s + o.openCount, 0)
+      const selectedOpenCount = selectedBUs.length === 0
+        ? (selectedHRBP === 'ALL' ? totalOpenings : scopedOptions.reduce((s, o) => s + o.openCount, 0))
         : scopedOptions.filter((o) => selectedBUs.includes(o.name)).reduce((s, o) => s + o.openCount, 0);
 
-      const hasAnyAlert = selectedBUs.length === 0
-        ? scopedOptions.some((o) => o.hasAlert)
-        : scopedOptions.some((o) => selectedBUs.includes(o.name) && o.hasAlert);
+      const hasSelectedAlert = selectedBUs.length > 0 &&
+        scopedOptions.some((o) => selectedBUs.includes(o.name) && o.hasAlert);
 
-      const buttonLabel = selectedBUs.length === 0
-        ? 'ทุก Business Unit (All)'
-        : selectedBUs.length === 1
+      const buttonText =
+        selectedBUs.length === 0
+          ? 'ทุก Business Unit (All)'
+          : selectedBUs.length === 1
           ? selectedBUs[0]
           : `เลือกแล้ว ${selectedBUs.length} BU`;
 
@@ -3499,45 +3452,27 @@
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               selectedBUs.length > 0
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                ? 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm shadow-emerald-600/25'
                 : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/15'
             }`}
           >
             <span>🏢</span>
-            <span className="max-w-[180px] truncate">{buttonLabel}</span>
-            <span className={`px-1.5 py-0.2 rounded-full text-[10px] tabular-nums ${selectedBUs.length > 0 ? 'bg-white/25 text-white' : 'bg-blue-500/15 text-blue-700 dark:text-blue-300'}`}>
-              {selectedOpenings}
+            <span className="max-w-[180px] truncate">{buttonText}</span>
+            <span
+              className={`px-1.5 py-0.2 rounded-full text-[10px] tabular-nums ${
+                selectedBUs.length > 0 ? 'bg-white/25 text-white' : 'bg-emerald-600/15 text-emerald-800 dark:text-amber-300'
+              }`}
+            >
+              {selectedOpenCount}
             </span>
-            {hasAnyAlert && <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />}
-            <span className="text-[10px] opacity-70">▾</span>
+            {hasSelectedAlert && <span className="w-2 h-2 rounded-full bg-amber-300 animate-pulse" />}
+            <span className="text-[10px] opacity-75">▾</span>
           </button>
 
           {open && (
             <div className="absolute left-0 mt-2 w-80 ios-modal-sheet rounded-2xl p-2.5 z-40 animate-spring space-y-2">
-              <div className="flex items-center justify-between gap-2 px-1">
-                <span className="text-[11px] font-extrabold text-slate-600 dark:text-slate-300">
-                  เลือกได้หลาย Business Unit ({selectedBUs.length === 0 ? 'ทั้งหมด' : `${selectedBUs.length}/${scopedOptions.length}`})
-                </span>
-                <div className="flex items-center gap-2 text-[10px] font-bold">
-                  <button
-                    type="button"
-                    onClick={() => onSetBUs(scopedOptions.map((o) => o.name))}
-                    className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                  >
-                    เลือกทั้งหมด
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSetBUs([])}
-                    className="text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-                  >
-                    ล้างที่เลือก
-                  </button>
-                </div>
-              </div>
-
               <input
                 type="text"
                 value={q}
@@ -3546,15 +3481,36 @@
                 className="w-full px-3 py-1.5 rounded-xl ios-glass-subtle text-xs focus:outline-none"
               />
 
-              {/* Quick Select by HRBP Pills */}
-              {selectedHRBP === 'ALL' && hrbpOptions.length > 0 && (
-                <div className="flex flex-wrap gap-1 px-0.5">
-                  {hrbpOptions.slice(0, 6).map((h) => (
+              <div className="flex items-center justify-between text-[11px] font-bold px-1">
+                <span className="text-slate-500">เลือกได้หลาย BU ({selectedBUs.length}/{scopedOptions.length})</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onSetBUs(filtered.map((o) => o.name))}
+                    className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  >
+                    เลือกทั้งหมด
+                  </button>
+                  {selectedBUs.length > 0 && (
                     <button
                       type="button"
+                      onClick={() => onSetBUs([])}
+                      className="text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                    >
+                      ล้างที่เลือก
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {selectedHRBP === 'ALL' && hrbpOptions.length > 0 && (
+                <div className="flex flex-wrap gap-1 px-1 pb-1 border-b border-slate-500/10">
+                  {hrbpOptions.map((h) => (
+                    <button
                       key={h.name}
+                      type="button"
                       onClick={() => onSetBUs(h.bus)}
-                      className="px-2 py-0.5 rounded-full bg-indigo-500/12 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold cursor-pointer"
+                      className="px-2 py-0.5 rounded-full bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold cursor-pointer"
                       title={`เลือกทุก BU ของ ${h.name}`}
                     >
                       👤 {h.name} ({h.bus.length})
@@ -3570,51 +3526,38 @@
                   filtered.map((o) => {
                     const checked = selectedBUs.includes(o.name);
                     return (
-                      <button
-                        type="button"
+                      <label
                         key={o.name}
-                        onClick={() => onToggleBU(o.name)}
                         className={`w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors ${
-                          checked ? 'bg-blue-500/15 text-blue-800 dark:text-blue-200 font-bold' : 'hover:bg-slate-500/10 font-semibold'
+                          checked ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold' : 'hover:bg-slate-500/10 font-semibold'
                         }`}
                       >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className={`w-4 h-4 rounded-md flex items-center justify-center text-[10px] shrink-0 border transition-colors ${
-                            checked
-                              ? 'bg-blue-600 border-blue-600 text-white'
-                              : 'border-slate-400/50 bg-white/60 dark:bg-slate-800/60 text-transparent'
-                          }`}>
-                            ✓
-                          </span>
-                          <div className="min-w-0">
-                            <div className="truncate flex items-center gap-1.5">
+                        <span className="flex items-center gap-2 min-w-0">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => onToggleBU(o.name)}
+                            className="w-3.5 h-3.5 accent-blue-600 rounded shrink-0 cursor-pointer"
+                          />
+                          <span className="min-w-0">
+                            <span className="flex items-center gap-1.5">
                               {o.hasAlert && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />}
                               <span className="truncate">{o.name}</span>
-                            </div>
+                            </span>
                             {o.hrbp && (
-                              <div className="text-[10px] text-indigo-600 dark:text-indigo-300 font-medium truncate">
+                              <span className="block text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold">
                                 👤 {o.hrbp}
-                              </div>
+                              </span>
                             )}
-                          </div>
-                        </div>
+                          </span>
+                        </span>
                         <span className="tabular-nums shrink-0 text-[11px] px-1.5 py-0.5 rounded-full bg-slate-500/10">
                           {o.openCount}
                         </span>
-                      </button>
+                      </label>
                     );
                   })
                 )}
-              </div>
-
-              <div className="pt-1.5 border-t border-slate-500/10 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="px-3.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 cursor-pointer"
-                >
-                  ตกลง
-                </button>
               </div>
             </div>
           )}
@@ -3624,25 +3567,25 @@
 
     function KpiCard({ label, value, sub, icon, tone = 'blue' }) {
       const toneMap = {
-        slate: { text: 'text-slate-800 dark:text-white', badge: 'bg-slate-500/12', bar: 'from-slate-400 to-slate-600' },
-        blue: { text: 'text-blue-600 dark:text-blue-400', badge: 'bg-blue-500/12', bar: 'from-blue-400 to-indigo-500' },
-        emerald: { text: 'text-emerald-600 dark:text-emerald-400', badge: 'bg-emerald-500/12', bar: 'from-emerald-400 to-teal-500' },
-        amber: { text: 'text-amber-600 dark:text-amber-400', badge: 'bg-amber-500/12', bar: 'from-amber-400 to-orange-500' },
-        rose: { text: 'text-rose-600 dark:text-rose-400', badge: 'bg-rose-500/12', bar: 'from-rose-400 to-pink-500' },
-        violet: { text: 'text-violet-600 dark:text-violet-400', badge: 'bg-violet-500/12', bar: 'from-violet-400 to-purple-500' },
+        slate: { text: 'text-emerald-950 dark:text-amber-50', bar: 'from-emerald-800 to-emerald-600' },
+        blue: { text: 'text-emerald-700 dark:text-emerald-300', bar: 'from-emerald-600 to-teal-500' },
+        emerald: { text: 'text-emerald-600 dark:text-emerald-400', bar: 'from-emerald-500 to-amber-400' },
+        amber: { text: 'text-amber-600 dark:text-amber-300', bar: 'from-amber-400 to-yellow-600' },
+        rose: { text: 'text-rose-600 dark:text-rose-400', bar: 'from-rose-500 to-amber-500' },
+        violet: { text: 'text-amber-700 dark:text-amber-300', bar: 'from-amber-500 to-emerald-600' },
       };
       const t = toneMap[tone] || toneMap.blue;
       return (
-        <div className="ios-glass ios-card-hover rounded-3xl p-4 relative overflow-hidden flex flex-col justify-between">
-          <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${t.bar} opacity-75`} />
-          <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+        <div className="ios-glass ios-card-hover rounded-3xl p-4 flex flex-col justify-between relative overflow-hidden">
+          <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${t.bar} opacity-80`} />
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">
             <span className="truncate">{label}</span>
-            <span className={`w-8 h-8 rounded-2xl ${t.badge} flex items-center justify-center text-sm shrink-0`}>{icon}</span>
+            <span className="text-base">{icon}</span>
           </div>
-          <div className={`text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight mt-2 ${t.text}`}>
+          <div className={`text-2xl sm:text-3xl font-extrabold tabular-nums mt-2 ${t.text}`}>
             {value}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate font-medium">{sub}</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">{sub}</div>
         </div>
       );
     }
@@ -3675,7 +3618,7 @@
 
     function AuditBadge({ status }) {
       const map = {
-        over_budget: { label: '🔴 เกินแผน', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
+        over_budget: { label: '🔴 เปิดเกินแผน', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
         missing_req: { label: '🟡 ยังเปิดไม่ครบ', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
         matched: { label: '🟢 ตรงตามแผน', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
         unmapped: { label: '🟣 ไม่พบในแผน', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300' },
@@ -4113,23 +4056,32 @@
     }
 
     // =========================================================================
-    // 8.2 HRBP ↔ BU MAPPING SETTINGS MODAL
+    // 8.2 HRBP ↔ BU MAPPING SETTINGS MODAL (รองรับแก้ไขชื่อ HRBP, ลบ และเปลี่ยนจับคู่ได้ทันที)
     // =========================================================================
     function HrbpMappingModal({ buOptions, hrbpMap, onSave, onClose }) {
       const [draftMap, setDraftMap] = useState(() => ({ ...hrbpMap }));
+      const [customBus, setCustomBus] = useState([]);
       const [newHrbpName, setNewHrbpName] = useState('');
       const [customBuName, setCustomBuName] = useState('');
       const [search, setSearch] = useState('');
+      const [mapFilter, setMapFilter] = useState('ALL'); // 'ALL' | 'MAPPED' | 'UNMAPPED'
       const [checkedBus, setCheckedBus] = useState([]);
       const [bulkHrbp, setBulkHrbp] = useState('');
       const [extraHrbps, setExtraHrbps] = useState([]);
 
+      // สถานะแก้ไขชื่อ HRBP แบบ Inline
+      const [editingHrbp, setEditingHrbp] = useState(null);
+      const [editingHrbpValue, setEditingHrbpValue] = useState('');
+
+      const dataBuSet = useMemo(() => new Set(buOptions.map((b) => b.name)), [buOptions]);
+
       const allBuNames = useMemo(() => {
         const set = new Set();
         buOptions.forEach((b) => set.add(b.name));
+        customBus.forEach((b) => set.add(b));
         Object.keys(draftMap).forEach((b) => set.add(b));
         return Array.from(set).sort((a, b) => a.localeCompare(b));
-      }, [buOptions, draftMap]);
+      }, [buOptions, customBus, draftMap]);
 
       const hrbpList = useMemo(() => {
         const set = new Set(extraHrbps);
@@ -4140,10 +4092,16 @@
         return Array.from(set).sort((a, b) => a.localeCompare(b));
       }, [draftMap, extraHrbps]);
 
-      const filteredBus = allBuNames.filter((bu) =>
-        bu.toLowerCase().includes(search.toLowerCase()) ||
-        (draftMap[bu] || '').toLowerCase().includes(search.toLowerCase())
-      );
+      const filteredBus = allBuNames.filter((bu) => {
+        const assigned = (draftMap[bu] || '').trim();
+        if (mapFilter === 'MAPPED' && !assigned) return false;
+        if (mapFilter === 'UNMAPPED' && assigned) return false;
+        if (!search.trim()) return true;
+        return (
+          bu.toLowerCase().includes(search.toLowerCase()) ||
+          assigned.toLowerCase().includes(search.toLowerCase())
+        );
+      });
 
       const handleAddHrbpName = (e) => {
         e.preventDefault();
@@ -4154,12 +4112,68 @@
         setNewHrbpName('');
       };
 
+      // แก้ไขชื่อ HRBP แล้วอัปเดตทุก BU ที่ผูกอยู่ให้อัตโนมัติ
+      const handleCommitRenameHrbp = (oldName) => {
+        const nextName = editingHrbpValue.trim();
+        if (!nextName || nextName === oldName) {
+          setEditingHrbp(null);
+          setEditingHrbpValue('');
+          return;
+        }
+        setDraftMap((prev) => {
+          const next = { ...prev };
+          Object.keys(next).forEach((bu) => {
+            if ((next[bu] || '').trim() === oldName) {
+              next[bu] = nextName;
+            }
+          });
+          return next;
+        });
+        setExtraHrbps((prev) => {
+          const replaced = prev.map((h) => (h === oldName ? nextName : h));
+          return Array.from(new Set(replaced.includes(nextName) ? replaced : [...replaced, nextName]));
+        });
+        if (bulkHrbp === oldName) setBulkHrbp(nextName);
+        setEditingHrbp(null);
+        setEditingHrbpValue('');
+      };
+
+      // ลบรายชื่อ HRBP และล้างการจับคู่ของ HRBP คนนั้นออกทั้งหมด
+      const handleRemoveHrbp = (targetName) => {
+        setDraftMap((prev) => {
+          const next = { ...prev };
+          Object.keys(next).forEach((bu) => {
+            if ((next[bu] || '').trim() === targetName) {
+              next[bu] = '';
+            }
+          });
+          return next;
+        });
+        setExtraHrbps((prev) => prev.filter((h) => h !== targetName));
+        if (bulkHrbp === targetName) setBulkHrbp('');
+        if (editingHrbp === targetName) {
+          setEditingHrbp(null);
+          setEditingHrbpValue('');
+        }
+      };
+
       const handleAddCustomBu = (e) => {
         e.preventDefault();
         const bu = customBuName.trim();
         if (!bu) return;
+        setCustomBus((prev) => (prev.includes(bu) ? prev : [...prev, bu]));
         setDraftMap((prev) => ({ ...prev, [bu]: prev[bu] || bulkHrbp || '' }));
         setCustomBuName('');
+      };
+
+      const handleDeleteCustomBu = (bu) => {
+        setCustomBus((prev) => prev.filter((x) => x !== bu));
+        setCheckedBus((prev) => prev.filter((x) => x !== bu));
+        setDraftMap((prev) => {
+          const next = { ...prev };
+          delete next[bu];
+          return next;
+        });
       };
 
       const handleBulkAssign = () => {
@@ -4172,20 +4186,31 @@
         setCheckedBus([]);
       };
 
+      const handleBulkClear = () => {
+        if (checkedBus.length === 0) return;
+        setDraftMap((prev) => {
+          const next = { ...prev };
+          checkedBus.forEach((bu) => { next[bu] = ''; });
+          return next;
+        });
+        setCheckedBus([]);
+      };
+
       const toggleCheck = (bu) => {
         setCheckedBus((prev) => (prev.includes(bu) ? prev.filter((x) => x !== bu) : [...prev, bu]));
       };
 
       const mappedCount = allBuNames.filter((bu) => (draftMap[bu] || '').trim()).length;
+      const unmappedCount = allBuNames.length - mappedCount;
 
       return (
         <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
           <div className="ios-modal-sheet rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold">👥 ตั้งค่าจับคู่ Business Unit ↔ HRBP</h3>
+                <h3 className="text-base font-extrabold">👥 ตั้งค่าและแก้ไขการจับคู่ Business Unit ↔ HRBP</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  กำหนดผู้รับผิดชอบ HRBP ให้แต่ละ BU เพื่อกรองดูข้อมูลเฉพาะพอร์ตที่ดูแลได้ในคลิกเดียว (จับคู่แล้ว {mappedCount}/{allBuNames.length} BU)
+                  เพิ่ม/แก้ไขชื่อ HRBP และเปลี่ยนผู้ดูแลของแต่ละ BU ได้ตลอดเวลา (จับคู่แล้ว {mappedCount}/{allBuNames.length} BU)
                 </p>
               </div>
               <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
@@ -4202,7 +4227,7 @@
                       value={newHrbpName}
                       onChange={(e) => setNewHrbpName(e.target.value)}
                       placeholder="เช่น คุณแอน, คุณบอย HRBP"
-                      className="flex-1 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 focus:outline-none"
+                      className="flex-1 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                     />
                     <button type="submit" className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 cursor-pointer shrink-0">
                       + เพิ่มชื่อ
@@ -4218,7 +4243,7 @@
                       value={customBuName}
                       onChange={(e) => setCustomBuName(e.target.value)}
                       placeholder="เช่น Information Technology"
-                      className="flex-1 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 focus:outline-none"
+                      className="flex-1 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                     />
                     <button type="submit" className="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 cursor-pointer shrink-0">
                       + เพิ่ม BU
@@ -4227,27 +4252,87 @@
                 </form>
               </div>
 
-              {/* HRBP Summary Pills */}
+              {/* Editable HRBP Roster (Rename / Delete) */}
               {hrbpList.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-bold text-slate-500">รายชื่อ HRBP:</span>
-                  {hrbpList.map((h) => {
-                    const count = allBuNames.filter((bu) => (draftMap[bu] || '').trim() === h).length;
-                    return (
-                      <span key={h} className="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]">
-                        👤 {h} ({count} BU)
-                      </span>
-                    );
-                  })}
+                <div className="p-3.5 rounded-2xl ios-glass-subtle space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-extrabold text-slate-700 dark:text-slate-200">
+                      รายชื่อ HRBP ({hrbpList.length} คน) — กด ✏️ เพื่อแก้ไขชื่อ หรือ ✕ เพื่อลบ:
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {hrbpList.map((h) => {
+                      const count = allBuNames.filter((bu) => (draftMap[bu] || '').trim() === h).length;
+                      const isEditing = editingHrbp === h;
+                      if (isEditing) {
+                        return (
+                          <div key={h} className="inline-flex items-center gap-1 p-1 rounded-full bg-indigo-500/15 ring-2 ring-indigo-500/40">
+                            <input
+                              type="text"
+                              autoFocus
+                              value={editingHrbpValue}
+                              onChange={(e) => setEditingHrbpValue(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault();
+                                  handleCommitRenameHrbp(h);
+                                } else if (e.key === 'Escape') {
+                                  setEditingHrbp(null);
+                                  setEditingHrbpValue('');
+                                }
+                              }}
+                              className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-xs font-bold w-36 focus:outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleCommitRenameHrbp(h)}
+                              className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold cursor-pointer"
+                            >
+                              บันทึก
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => { setEditingHrbp(null); setEditingHrbpValue(''); }}
+                              className="px-1.5 py-0.5 rounded-full text-[10px] font-bold text-slate-500 hover:text-rose-500 cursor-pointer"
+                            >
+                              ยกเลิก
+                            </button>
+                          </div>
+                        );
+                      }
+                      return (
+                        <span
+                          key={h}
+                          className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]"
+                        >
+                          <span>👤 {h} ({count} BU)</span>
+                          <button
+                            type="button"
+                            onClick={() => { setEditingHrbp(h); setEditingHrbpValue(h); }}
+                            className="w-5 h-5 rounded-full hover:bg-indigo-500/25 flex items-center justify-center text-[10px] cursor-pointer"
+                            title="แก้ไขชื่อ HRBP (อัปเดตทุก BU ที่ดูแล)"
+                          >
+                            ✏️
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveHrbp(h)}
+                            className="w-5 h-5 rounded-full hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 flex items-center justify-center text-[10px] cursor-pointer"
+                            title="ลบรายชื่อ HRBP นี้"
+                          >
+                            ✕
+                          </button>
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
-              {/* Bulk Assign Bar */}
+              {/* Bulk Assign / Clear Bar */}
               <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-indigo-700 dark:text-indigo-300">
-                    ⚡ กำหนดหลาย BU พร้อมกัน (เลือกอยู่ {checkedBus.length} BU):
-                  </span>
+                <div className="font-bold text-indigo-700 dark:text-indigo-300">
+                  ⚡ แก้ไขหลาย BU พร้อมกัน (เลือกอยู่ {checkedBus.length} BU):
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
@@ -4268,36 +4353,66 @@
                   >
                     กำหนดให้ที่เลือก
                   </button>
+                  <button
+                    type="button"
+                    disabled={checkedBus.length === 0}
+                    onClick={handleBulkClear}
+                    className="px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-500/25 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    ล้างที่เลือก
+                  </button>
                 </div>
               </div>
 
-              {/* BU List Table */}
+              {/* BU List Filter & Editable Rows */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="🔍 ค้นหา BU หรือชื่อ HRBP..."
-                    className="flex-1 px-3.5 py-2 rounded-xl ios-glass-subtle focus:outline-none"
+                    className="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl ios-glass-subtle focus:outline-none"
                   />
+                  <div className="inline-flex p-0.5 rounded-full ios-glass-subtle text-[11px] font-bold">
+                    {[
+                      { id: 'ALL', label: `ทั้งหมด (${allBuNames.length})` },
+                      { id: 'MAPPED', label: `จับคู่แล้ว (${mappedCount})` },
+                      { id: 'UNMAPPED', label: `ยังไม่ระบุ (${unmappedCount})` },
+                    ].map((f) => (
+                      <button
+                        type="button"
+                        key={f.id}
+                        onClick={() => setMapFilter(f.id)}
+                        className={`px-2.5 py-1 rounded-full cursor-pointer transition-all ${
+                          mapFilter === f.id
+                            ? 'bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400'
+                            : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setCheckedBus(checkedBus.length === filteredBus.length ? [] : [...filteredBus])}
-                    className="px-3 py-2 rounded-xl ios-glass-subtle font-bold text-blue-600 dark:text-blue-400 cursor-pointer shrink-0"
+                    onClick={() => setCheckedBus(checkedBus.length === filteredBus.length && filteredBus.length > 0 ? [] : [...filteredBus])}
+                    className="px-3 py-1.5 rounded-xl ios-glass-subtle font-bold text-blue-600 dark:text-blue-400 cursor-pointer shrink-0"
                   >
-                    {checkedBus.length === filteredBus.length && filteredBus.length > 0 ? 'ยกเลิกเลือกทั้งหมด' : 'เลือกทั้งหมด'}
+                    {checkedBus.length === filteredBus.length && filteredBus.length > 0 ? 'ยกเลิกทั้งหมด' : 'เลือกทั้งหมด'}
                   </button>
                 </div>
 
                 <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
                   {filteredBus.length === 0 ? (
                     <div className="py-8 text-center text-slate-500">
-                      ยังไม่มีรายชื่อ Business Unit — อัปโหลดไฟล์ข้อมูลหรือเพิ่มชื่อ BU ล่วงหน้าด้านบนได้เลย
+                      ไม่พบ Business Unit ในเงื่อนไขที่เลือก
                     </div>
                   ) : (
                     filteredBus.map((bu) => {
                       const isChecked = checkedBus.includes(bu);
+                      const isCustomOnly = !dataBuSet.has(bu);
+                      const currentVal = (draftMap[bu] || '').trim();
                       return (
                         <div
                           key={bu}
@@ -4310,26 +4425,57 @@
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => toggleCheck(bu)}
-                              className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                              className="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0"
                             />
-                            <span className="font-bold truncate">🏢 {bu}</span>
+                            <div className="min-w-0 flex items-center gap-1.5">
+                              <span className="font-bold truncate">🏢 {bu}</span>
+                              {isCustomOnly && (
+                                <span className="px-1.5 py-0.2 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[9px] font-bold shrink-0">
+                                  เพิ่มเอง
+                                </span>
+                              )}
+                            </div>
                           </label>
+
                           <div className="flex items-center gap-1.5 w-full sm:w-auto">
-                            <input
-                              list="hrbp-datalist-bulk"
-                              value={draftMap[bu] || ''}
-                              onChange={(e) => setDraftMap((prev) => ({ ...prev, [bu]: e.target.value }))}
-                              placeholder="พิมพ์หรือเลือกชื่อ HRBP..."
-                              className="flex-1 sm:w-52 px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-                            />
-                            {draftMap[bu] && (
+                            {hrbpList.length > 0 ? (
+                              <select
+                                value={currentVal}
+                                onChange={(e) => setDraftMap((prev) => ({ ...prev, [bu]: e.target.value }))}
+                                className="flex-1 sm:w-52 px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
+                              >
+                                <option value="">— ยังไม่ระบุ HRBP —</option>
+                                {hrbpList.map((h) => (
+                                  <option key={h} value={h}>👤 {h}</option>
+                                ))}
+                              </select>
+                            ) : (
+                              <input
+                                type="text"
+                                value={draftMap[bu] || ''}
+                                onChange={(e) => setDraftMap((prev) => ({ ...prev, [bu]: e.target.value }))}
+                                placeholder="พิมพ์ชื่อ HRBP..."
+                                className="flex-1 sm:w-52 px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                              />
+                            )}
+                            {currentVal && (
                               <button
                                 type="button"
                                 onClick={() => setDraftMap((prev) => ({ ...prev, [bu]: '' }))}
                                 className="w-7 h-7 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-500 flex items-center justify-center cursor-pointer"
-                                title="ล้างชื่อ HRBP"
+                                title="ล้างชื่อ HRBP ของ BU นี้"
                               >
                                 ✕
+                              </button>
+                            )}
+                            {isCustomOnly && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteCustomBu(bu)}
+                                className="w-7 h-7 rounded-full hover:bg-rose-500/15 text-rose-500 flex items-center justify-center text-[11px] cursor-pointer"
+                                title="ลบ BU ที่เพิ่มเองนี้"
+                              >
+                                🗑️
                               </button>
                             )}
                           </div>
@@ -4357,7 +4503,7 @@
                 }}
                 className="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white hover:opacity-95 shadow-md shadow-indigo-500/25 cursor-pointer"
               >
-                💾 บันทึกการจับคู่ HRBP
+                💾 บันทึกการเปลี่ยนแปลงทั้งหมด
               </button>
             </div>
           </div>
@@ -4584,7 +4730,7 @@
       return (
         <div className="max-w-4xl mx-auto py-8 sm:py-12 space-y-6 animate-spring">
           <div className="ios-glass rounded-3xl p-6 sm:p-10 text-center">
-            <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 mb-4">
+            <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/25 mb-4">
               <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
