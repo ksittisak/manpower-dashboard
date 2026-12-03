@@ -79,14 +79,97 @@
   </script>
 
   <style>
-    /* Apple iOS Liquid Glass — Emerald & Gold Luxury Design Tokens */
+    /* Apple iOS Liquid Glass — World-Class CPF Emerald & Gold Design System */
     .ambient-daylight {
       background:
-        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 8% 6%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 92% 10%, rgba(217, 155, 38, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(5, 150, 105, 0.10), transparent 46%),
+        linear-gradient(150deg, #f8faf8 0%, #f4f7f3 50%, #fbf9f4 100%);
+    }
+    .ambient-midnight {
+      background:
+        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.22), transparent 44%),
         radial-gradient(circle at 90% 12%, rgba(217, 155, 38, 0.18), transparent 44%),
-        radial-gradient(circle at 52% 94%, rgba(5, 150, 105, 0.14), transparent 48%),
-        radial-gradient(circle at 22% 72%, rgba(245, 196, 81, 0.10), transparent 40%),
-        linear-gradient(145deg, #f6f9f6 0%, #f3f6ef 48%, #faf8f2 100%);
+        radial-gradient(circle at 52% 94%, rgba(5, 150, 105, 0.15), transparent 50%),
+        linear-gradient(150deg, #040e0a 0%, #071913 50%, #04100c 100%);
+    }
+
+    .ios-glass {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(253, 252, 248, 0.72) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(217, 175, 82, 0.22);
+      box-shadow:
+        0 10px 30px -14px rgba(6, 78, 59, 0.08),
+        0 1px 3px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .dark .ios-glass {
+      background: linear-gradient(160deg, rgba(10, 32, 25, 0.80) 0%, rgba(6, 20, 15, 0.68) 100%);
+      border: 1px solid rgba(217, 175, 82, 0.18);
+      box-shadow:
+        0 16px 40px -14px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(245, 208, 120, 0.10);
+    }
+
+    .ios-glass-strong {
+      background: rgba(255, 255, 253, 0.88);
+      backdrop-filter: blur(34px) saturate(200%);
+      -webkit-backdrop-filter: blur(34px) saturate(200%);
+      box-shadow: 0 8px 28px -14px rgba(6, 78, 59, 0.09);
+    }
+    .dark .ios-glass-strong {
+      background: rgba(5, 19, 14, 0.88);
+      box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.62);
+    }
+
+    .ios-glass-subtle {
+      background: rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(217, 175, 82, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .dark .ios-glass-subtle {
+      background: rgba(12, 40, 30, 0.60);
+      border: 1px solid rgba(217, 175, 82, 0.16);
+      box-shadow: inset 0 1px 0 rgba(245, 208, 120, 0.07);
+    }
+
+    .ios-modal-sheet {
+      background: rgba(255, 254, 251, 0.96);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(217, 175, 82, 0.32);
+      box-shadow: 0 28px 70px -16px rgba(6, 78, 59, 0.22);
+    }
+    .dark .ios-modal-sheet {
+      background: rgba(7, 25, 19, 0.95);
+      border: 1px solid rgba(217, 175, 82, 0.22);
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.74);
+    }
+
+    .ios-card-hover {
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .ios-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 175, 82, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(6, 78, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .dark .ios-card-hover:hover {
+      border-color: rgba(217, 175, 82, 0.36);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 208, 120, 0.16);
+    }
+
+    /* Executive Table Polish */
+    .exec-table thead th {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .exec-table tbody tr {
+      transition: background-color 0.15s ease;
     }
     .ambient-midnight {
       background:
@@ -191,7 +274,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSION & SELF-HOSTING SECURITY CONFIG
     // =========================================================================
-    const APP_VERSION = 'v2.9 PPTX Export';
+    const APP_VERSION = 'v3.1 Structure Settings';
     const DEVELOPER_CREDIT = 'HRBP Strategic Function';
     const CPF_LOGO_SOURCES = [
       './Charoen_Pokphand_Foods_logo.svg.png',
@@ -200,15 +283,7 @@
 
     // สำหรับ Deploy บน GitHub Pages / Netlify เพื่อ Embed ใน Google Sites:
     // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางแทนคำว่า null ด้านล่างนี้
-    const EXTERNAL_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAMtdZ2VpAp9hGM8RhCXOkUtcHn5VxCuHI",
-  authDomain: "mapower-recruitment-tracking.firebaseapp.com",
-  projectId: "mapower-recruitment-tracking",
-  storageBucket: "mapower-recruitment-tracking.firebasestorage.app",
-  messagingSenderId: "136926719778",
-  appId: "1:136926719778:web:2b9f1938da9a3b3a80bf7b",
-  measurementId: "G-NLZYFKY7YV"
-};
+    const EXTERNAL_FIREBASE_CONFIG = null;
 
     // เปิดบังคับ Login ด้วย Email/Password เมื่อใช้งานกับ Firebase ของคุณเอง (true = บังคับล็อกอินก่อนดูข้อมูล)
     const REQUIRE_LOGIN = true;
@@ -526,9 +601,15 @@
       const [ownerFilter, setOwnerFilter] = useState('ALL');
       const [sortConfig, setSortConfig] = useState({ key: 'slaRatio', direction: 'desc' });
 
+      // All Job Requisitions BU Audit Tab Controls
+      const [reqAuditBuFilter, setReqAuditBuFilter] = useState('ALL'); // 'ALL' | 'mismatch' | 'unmapped' | 'matched'
+      const [reqAuditStatusFilter, setReqAuditStatusFilter] = useState('ALL'); // 'ALL' | 'ACTIVE' | 'CLOSED'
+      const [reqAuditSearch, setReqAuditSearch] = useState('');
+
       // Modals & Toasts
       const [showSlaModal, setShowSlaModal] = useState(false);
       const [showHrbpModal, setShowHrbpModal] = useState(false);
+      const [showStructureModal, setShowStructureModal] = useState(false);
       const [showPptxModal, setShowPptxModal] = useState(false);
       const [isExportingPptx, setIsExportingPptx] = useState(false);
       const [showReqUploadModal, setShowReqUploadModal] = useState(false);
@@ -814,8 +895,31 @@
       };
 
       // =====================================================================
-      // DERIVED DATA: ENRICHED REQS, AUDIT RECONCILIATION, FILTERS, KPIs
+      // DERIVED DATA: MASTER STRUCTURE LOOKUP, ENRICHED REQS, AUDIT, FILTERS, KPIs
       // =====================================================================
+      // ยึดโครงสร้างที่นำเข้าในแผน Manpower เป็น Master Structure สำหรับ Business Unit
+      const manpowerLookup = useMemo(() => {
+        const byFgCode = new Map();
+        const byFgName = new Map();
+        const masterBuSet = new Set();
+
+        manpower.forEach((m) => {
+          const bu = cleanVal(m.buName) || 'Unassigned BU';
+          masterBuSet.add(bu);
+          const codeKey = cleanVal(m.fgCode).toLowerCase();
+          const nameKey = cleanVal(m.fgName).toLowerCase();
+          if (codeKey && !byFgCode.has(codeKey)) byFgCode.set(codeKey, m);
+          if (nameKey && !byFgName.has(nameKey)) byFgName.set(nameKey, m);
+        });
+
+        return {
+          byFgCode,
+          byFgName,
+          masterBuSet,
+          hasMasterStructure: manpower.length > 0,
+        };
+      }, [manpower]);
+
       const enrichedReqs = useMemo(() => {
         return requisitions.map((r) => {
           const statusLower = String(r.reqStatus || '').toLowerCase();
@@ -839,6 +943,29 @@
           const isOutOfBudget = String(r.reason || '').toLowerCase().includes('outside') ||
             String(r.reason || '').includes('นอกงบ');
 
+          // เทียบ BU ในไฟล์ Job Requisition กับโครงสร้าง Manpower ปัจจุบัน (ยึดโครงสร้างเป็นหลัก)
+          const rawBuName = cleanVal(r.buName) || 'Unassigned BU';
+          const fgCodeKey = cleanVal(r.fgCode).toLowerCase();
+          const fgNameKey = cleanVal(r.fgName).toLowerCase();
+          const mpMatch =
+            (fgCodeKey && manpowerLookup.byFgCode.get(fgCodeKey)) ||
+            (fgNameKey && manpowerLookup.byFgName.get(fgNameKey)) ||
+            null;
+
+          const masterBuName = mpMatch ? (cleanVal(mpMatch.buName) || 'Unassigned BU') : '';
+          const effectiveBuName = mpMatch ? masterBuName : rawBuName;
+
+          let buMatchStatus = 'no_structure';
+          if (manpowerLookup.hasMasterStructure) {
+            if (!mpMatch) {
+              buMatchStatus = 'unmapped';
+            } else if (rawBuName.toLowerCase() === masterBuName.toLowerCase()) {
+              buMatchStatus = 'matched';
+            } else {
+              buMatchStatus = 'mismatch';
+            }
+          }
+
           return {
             ...r,
             _isActive: !isClosed,
@@ -847,21 +974,30 @@
             _slaRatio: slaRatio,
             _traffic: traffic,
             _isOutOfBudget: isOutOfBudget,
+            _rawBuName: rawBuName,
+            _masterBuName: masterBuName,
+            _effectiveBuName: effectiveBuName,
+            _matchedMpId: mpMatch ? mpMatch.id : null,
+            _buMatchStatus: buMatchStatus,
           };
         });
-      }, [requisitions, levelSlas, warningThreshold]);
+      }, [requisitions, levelSlas, warningThreshold, manpowerLookup]);
 
       const allAuditRows = useMemo(() => {
         const map = new Map();
+        const keyByMpId = new Map();
 
         manpower.forEach((m) => {
-          const key = makeAuditKey(m.buName, m.fgName);
+          const buName = cleanVal(m.buName) || 'Unassigned BU';
+          const fgName = cleanVal(m.fgName) || 'Unassigned Function Group';
+          const key = makeAuditKey(buName, fgName);
+          keyByMpId.set(m.id, key);
           map.set(key, {
             key,
             mpId: m.id,
-            buName: m.buName || 'Unassigned BU',
+            buName,
             fgCode: m.fgCode || '',
-            fgName: m.fgName || 'Unassigned Function Group',
+            fgName,
             budget: Number(m.budget) || 0,
             actual: Number(m.actual) || 0,
             pendingJoin: Number(m.pendingJoin) || 0,
@@ -869,6 +1005,7 @@
             inPlan: true,
             activeOpenings: 0,
             outOfBudgetOpenings: 0,
+            buMismatchCount: 0,
             activeReqs: [],
             overdueCount: 0,
           });
@@ -876,12 +1013,15 @@
 
         enrichedReqs.forEach((r) => {
           if (!r._isActive) return;
-          const key = makeAuditKey(r.buName, r.fgName);
+          // ผูก Req เข้ากับหน่วยงานตาม Master Structure ก่อนเสมอ แม้ BU ในไฟล์ Req จะไม่ตรงก็ตาม
+          const matchedKey = r._matchedMpId ? keyByMpId.get(r._matchedMpId) : null;
+          const key = matchedKey || makeAuditKey(r._effectiveBuName, r.fgName);
+
           if (!map.has(key)) {
             map.set(key, {
               key,
               mpId: null,
-              buName: r.buName || 'Unassigned BU',
+              buName: r._effectiveBuName || 'Unassigned BU',
               fgCode: r.fgCode || '',
               fgName: r.fgName || 'Unassigned Function Group',
               budget: 0,
@@ -891,6 +1031,7 @@
               inPlan: false,
               activeOpenings: 0,
               outOfBudgetOpenings: 0,
+              buMismatchCount: 0,
               activeReqs: [],
               overdueCount: 0,
             });
@@ -899,6 +1040,7 @@
           const openings = Number(r.openings) || 1;
           entry.activeOpenings += openings;
           if (r._isOutOfBudget) entry.outOfBudgetOpenings += openings;
+          if (r._buMatchStatus === 'mismatch') entry.buMismatchCount += 1;
           if (r._traffic === 'overdue') entry.overdueCount += 1;
           entry.activeReqs.push(r);
         });
@@ -940,33 +1082,94 @@
         [allAuditRows]
       );
 
+      // สถิติการตรวจสอบ BU ของ Job Requisition ทั้งหมด (เทียบกับโครงสร้าง Manpower)
+      const buAuditStats = useMemo(() => {
+        let matched = 0;
+        let mismatch = 0;
+        let unmapped = 0;
+        let activeTotal = 0;
+        let closedTotal = 0;
+        enrichedReqs.forEach((r) => {
+          if (r._isActive) activeTotal += 1;
+          else closedTotal += 1;
+          if (r._buMatchStatus === 'matched') matched += 1;
+          else if (r._buMatchStatus === 'mismatch') mismatch += 1;
+          else if (r._buMatchStatus === 'unmapped') unmapped += 1;
+        });
+        return {
+          total: enrichedReqs.length,
+          activeTotal,
+          closedTotal,
+          matched,
+          mismatch,
+          unmapped,
+          issueTotal: mismatch + unmapped,
+        };
+      }, [enrichedReqs]);
+
+      // รายการสำหรับแท็บ "5. ตรวจสอบ Req ทั้งหมด (BU Audit)"
+      const allReqsAuditList = useMemo(() => {
+        const q = reqAuditSearch.trim().toLowerCase();
+        return enrichedReqs
+          .filter((r) => {
+            if (reqAuditStatusFilter === 'ACTIVE' && !r._isActive) return false;
+            if (reqAuditStatusFilter === 'CLOSED' && r._isActive) return false;
+            if (reqAuditBuFilter !== 'ALL' && r._buMatchStatus !== reqAuditBuFilter) return false;
+            if (q) {
+              const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r.fgCode} ${r._rawBuName} ${r._masterBuName} ${r.reqStatus} ${r.positionNumber}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => {
+            const rank = { mismatch: 0, unmapped: 1, no_structure: 2, matched: 3 };
+            if (rank[a._buMatchStatus] !== rank[b._buMatchStatus]) {
+              return rank[a._buMatchStatus] - rank[b._buMatchStatus];
+            }
+            if (a._isActive !== b._isActive) return a._isActive ? -1 : 1;
+            return b._aging - a._aging;
+          });
+      }, [enrichedReqs, reqAuditBuFilter, reqAuditStatusFilter, reqAuditSearch]);
+
+      // ยึดรายชื่อ Business Unit จากโครงสร้าง Manpower เป็นหลัก (หากยังไม่ได้นำเข้า Manpower จึง fallback ไปใช้จาก Req)
       const buOptions = useMemo(() => {
         const buMap = new Map();
-        const touch = (bu) => {
-          const name = bu || 'Unassigned BU';
+        const touch = (bu, isMaster = false) => {
+          const name = cleanVal(bu) || 'Unassigned BU';
           if (!buMap.has(name)) {
-            buMap.set(name, { name, openCount: 0, hasAlert: false, hrbp: hrbpMap[name] || '' });
+            buMap.set(name, { name, openCount: 0, hasAlert: false, hrbp: hrbpMap[name] || '', isMaster });
+          } else if (isMaster) {
+            buMap.get(name).isMaster = true;
           }
           return buMap.get(name);
         };
-        Object.keys(hrbpMap || {}).forEach((bu) => touch(bu));
-        manpower.forEach((m) => touch(m.buName));
-        enrichedReqs.forEach((r) => {
-          const entry = touch(r.buName);
-          if (r._isActive) {
-            entry.openCount += Number(r.openings) || 1;
-            if (r._traffic === 'overdue') entry.hasAlert = true;
-          }
-        });
-        allAuditRows.forEach((a) => {
-          if (a.auditStatus === 'over_budget' || a.auditStatus === 'unmapped') {
-            touch(a.buName).hasAlert = true;
-          }
-        });
-        return Array.from(buMap.values()).sort((a, b) => b.openCount - a.openCount || a.name.localeCompare(b.name));
-      }, [manpower, enrichedReqs, allAuditRows, hrbpMap]);
 
-      // รายชื่อ HRBP ทั้งหมดพร้อมจำนวน BU และตำแหน่งเปิดรับที่ดูแล
+        if (manpowerLookup.hasMasterStructure) {
+          manpower.forEach((m) => touch(m.buName, true));
+          Object.keys(hrbpMap || {}).forEach((bu) => touch(bu, true));
+        } else {
+          Object.keys(hrbpMap || {}).forEach((bu) => touch(bu, false));
+          enrichedReqs.forEach((r) => touch(r._effectiveBuName, false));
+        }
+
+        enrichedReqs.forEach((r) => {
+          if (!r._isActive) return;
+          if (manpowerLookup.hasMasterStructure && !buMap.has(r._effectiveBuName)) return;
+          const entry = touch(r._effectiveBuName, manpowerLookup.hasMasterStructure);
+          entry.openCount += Number(r.openings) || 1;
+          if (r._traffic === 'overdue') entry.hasAlert = true;
+        });
+
+        allAuditRows.forEach((a) => {
+          if (manpowerLookup.hasMasterStructure && !buMap.has(a.buName)) return;
+          if (a.auditStatus === 'over_budget' || a.auditStatus === 'unmapped') {
+            touch(a.buName, manpowerLookup.hasMasterStructure).hasAlert = true;
+          }
+        });
+
+        return Array.from(buMap.values()).sort((a, b) => b.openCount - a.openCount || a.name.localeCompare(b.name));
+      }, [manpower, enrichedReqs, allAuditRows, hrbpMap, manpowerLookup]);
+
       const hrbpOptions = useMemo(() => {
         const map = new Map();
         buOptions.forEach((b) => {
@@ -978,7 +1181,7 @@
           entry.openCount += b.openCount;
           if (b.hasAlert) entry.hasAlert = true;
         });
-        return Array.from(map.values()).sort((a, b) => b.openCount - a.openCount || a.name.localeCompare(b.name));
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
       }, [buOptions]);
 
       const unmappedHrbpBuCount = useMemo(
@@ -986,9 +1189,8 @@
         [buOptions]
       );
 
-      // ฟังก์ชันกลางสำหรับตรวจว่า BU ตรงกับตัวกรอง HRBP และ Multi-BU หรือไม่
       const matchesBuScope = (buName) => {
-        const name = buName || 'Unassigned BU';
+        const name = cleanVal(buName) || 'Unassigned BU';
         if (selectedHRBP !== 'ALL') {
           const assigned = (hrbpMap[name] || '').trim();
           if (selectedHRBP === '__UNASSIGNED__') {
@@ -1032,14 +1234,14 @@
       const filteredReqs = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
         const list = enrichedReqs.filter((r) => {
-          if (!matchesBuScope(r.buName)) return false;
+          if (!matchesBuScope(r._effectiveBuName)) return false;
           if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return false;
           if (reqStatusFilter === 'ACTIVE' && !r._isActive) return false;
           if (reqStatusFilter === 'CLOSED' && r._isActive) return false;
           if (meetingMode && r._traffic !== 'overdue' && r._traffic !== 'at_risk') return false;
           if (ownerFilter !== 'ALL' && r.owner !== ownerFilter) return false;
           if (q) {
-            const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r.buName} ${hrbpMap[r.buName] || ''} ${r.divName} ${r.blocker} ${r.remark || ''} ${r.owner} ${r.positionNumber}`.toLowerCase();
+            const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r._effectiveBuName} ${r._rawBuName} ${hrbpMap[r._effectiveBuName] || ''} ${r.divName} ${r.blocker} ${r.remark || ''} ${r.owner} ${r.positionNumber}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1073,7 +1275,7 @@
 
         const scopeActiveReqs = enrichedReqs.filter((r) => {
           if (!r._isActive) return false;
-          if (!matchesBuScope(r.buName)) return false;
+          if (!matchesBuScope(r._effectiveBuName)) return false;
           if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return false;
           return true;
         });
@@ -1096,8 +1298,8 @@
         const unmappedGroups = filteredAuditRows.filter((r) => r.auditStatus === 'unmapped').length;
 
         return {
-          budget, actual, pendingJoin, activeOpenings, vacancyRate, postJoinVacancy,
-          postJoinNetGap, totalOverHeadcount, overHeadcountGroups,
+          budget, actual, pendingJoin, activeOpenings, vacancyRate, postJoinNetGap, postJoinVacancy,
+          totalOverHeadcount, overHeadcountGroups,
           totalApplicants, totalInterviewed, totalOffered, interviewConv, offerConv,
           overdueCount, atRiskCount, hmBottlenecks, recBottlenecks, outOfBudgetCount,
           overBudgetGroups, missingReqGroups, matchedGroups, unmappedGroups,
@@ -1110,15 +1312,7 @@
           if (!matchesBuScope(r.buName)) return;
           if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return;
           if (!map.has(r.buName)) {
-            map.set(r.buName, {
-              buName: r.buName,
-              hrbp: (hrbpMap[r.buName] || '').trim(),
-              budget: 0,
-              actual: 0,
-              pendingJoin: 0,
-              activeOpenings: 0,
-              overdue: 0,
-            });
+            map.set(r.buName, { buName: r.buName, budget: 0, actual: 0, pendingJoin: 0, activeOpenings: 0, overdue: 0 });
           }
           const b = map.get(r.buName);
           b.budget += r.budget;
@@ -1222,7 +1416,7 @@
 
       const topUrgentReqs = useMemo(() => {
         return enrichedReqs
-          .filter((r) => r._isActive && matchesBuScope(r.buName) && (selectedFG === 'ALL' || r.fgName === selectedFG))
+          .filter((r) => r._isActive && matchesBuScope(r._effectiveBuName) && (selectedFG === 'ALL' || r.fgName === selectedFG))
           .sort((a, b) => b._slaRatio - a._slaRatio || b._aging - a._aging)
           .slice(0, 5);
       }, [enrichedReqs, selectedBUs, selectedHRBP, hrbpMap, selectedFG]);
@@ -1547,11 +1741,19 @@
 
       const handleExportFullReport = () => {
         const wb = XLSX.utils.book_new();
+        const buMatchThai = {
+          matched: 'ตรงกับโครงสร้างปัจจุบัน',
+          mismatch: 'BU ในไฟล์ไม่ตรงโครงสร้าง',
+          unmapped: 'ไม่พบหน่วยงานในโครงสร้าง',
+          no_structure: 'ยังไม่มีโครงสร้าง Manpower',
+        };
         const reqData = enrichedReqs.map((r) => ({
           'Job Requisition ID': r.reqId,
           'Business Unit Code': r.buCode,
-          'Business Unit Name': r.buName,
-          'HRBP': hrbpMap[r.buName] || '',
+          'BU ในไฟล์ Req (Raw)': r._rawBuName,
+          'BU โครงสร้างปัจจุบัน (Master)': r._masterBuName || '—',
+          'สถานะเทียบ BU โครงสร้าง': buMatchThai[r._buMatchStatus] || '—',
+          'HRBP': hrbpMap[r._effectiveBuName] || '',
           'Company Code': r.companyCode,
           'Company Name': r.companyName,
           'Date Created (Timestamp)': r.dateCreated,
@@ -2283,6 +2485,141 @@
         }
       };
 
+      // แก้ไขโครงสร้างหน่วยงานรายแถว (BU, FG Code, FG Name, HC, Remark)
+      const handleUpdateStructureRow = async (id, updates) => {
+        try {
+          const target = manpower.find((m) => m.id === id);
+          if (!target) return;
+          const payload = {
+            ...target,
+            buName: cleanVal(updates.buName) || target.buName || 'Unassigned BU',
+            fgCode: cleanVal(updates.fgCode),
+            fgName: cleanVal(updates.fgName) || target.fgName,
+            budget: Math.max(0, parseInt(updates.budget, 10) || 0),
+            actual: Math.max(0, parseInt(updates.actual, 10) || 0),
+            pendingJoin: Math.max(0, parseInt(updates.pendingJoin, 10) || 0),
+            remark: String(updates.remark ?? target.remark ?? '').trim(),
+            updatedBy: getActorLabel(),
+            updatedAt: new Date().toISOString(),
+          };
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.setDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', id), payload);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const next = prev.map((m) => (m.id === id ? payload : m));
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+
+          await recordActivity('Edit Structure', `แก้ไขโครงสร้าง "${payload.fgName}" (${payload.buName})`);
+          addToast(`อัปเดตโครงสร้าง "${payload.fgName}" เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error('Update structure row error:', err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('ไม่สามารถบันทึกการแก้ไขโครงสร้างได้', 'error');
+        }
+      };
+
+      // ย้ายหน่วยงานหลายรายการไปยัง Business Unit ใหม่พร้อมกัน (Bulk Re-org)
+      const handleBulkMoveStructureBU = async (ids, targetBuRaw) => {
+        const targetBu = cleanVal(targetBuRaw);
+        if (!targetBu || !Array.isArray(ids) || ids.length === 0) return;
+        try {
+          const nowIso = new Date().toISOString();
+          const actor = getActorLabel();
+          const idSet = new Set(ids);
+          const targets = manpower.filter((m) => idSet.has(m.id));
+          if (targets.length === 0) return;
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = targets.map((m) => ({
+              type: 'set',
+              ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', m.id),
+              data: { ...m, buName: targetBu, updatedBy: actor, updatedAt: nowIso },
+            }));
+            await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const next = prev.map((m) =>
+                idSet.has(m.id) ? { ...m, buName: targetBu, updatedBy: actor, updatedAt: nowIso } : m
+              );
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+
+          await recordActivity('Move Structure BU', `ย้าย ${targets.length} หน่วยงานไปยัง BU "${targetBu}"`);
+          addToast(`ย้าย ${targets.length} หน่วยงานไปยัง "${targetBu}" เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error('Bulk move BU error:', err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('เกิดข้อผิดพลาดในการย้าย Business Unit', 'error');
+        }
+      };
+
+      // เปลี่ยนชื่อหรือรวม Business Unit ในโครงสร้างหลัก (อัปเดตทุกหน่วยงาน + ย้าย HRBP Mapping ให้อัตโนมัติ)
+      const handleRenameMasterBU = async (oldBuRaw, newBuRaw) => {
+        const oldBu = cleanVal(oldBuRaw);
+        const newBu = cleanVal(newBuRaw);
+        if (!oldBu || !newBu || oldBu === newBu) return;
+
+        try {
+          const nowIso = new Date().toISOString();
+          const actor = getActorLabel();
+          const targets = manpower.filter((m) => (cleanVal(m.buName) || 'Unassigned BU') === oldBu);
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = targets.map((m) => ({
+              type: 'set',
+              ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', m.id),
+              data: { ...m, buName: newBu, updatedBy: actor, updatedAt: nowIso },
+            }));
+            if (ops.length > 0) await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setManpower((prev) => {
+              const next = prev.map((m) =>
+                (cleanVal(m.buName) || 'Unassigned BU') === oldBu
+                  ? { ...m, buName: newBu, updatedBy: actor, updatedAt: nowIso }
+                  : m
+              );
+              writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+              return next;
+            });
+          }
+
+          // ย้ายการจับคู่ HRBP ตามไปด้วย (ถ้า BU ใหม่ยังไม่ได้กำหนด HRBP)
+          if (hrbpMap && hrbpMap[oldBu]) {
+            const nextHrbp = { ...hrbpMap };
+            if (!nextHrbp[newBu]) nextHrbp[newBu] = nextHrbp[oldBu];
+            delete nextHrbp[oldBu];
+            await handleSaveHrbpMap(nextHrbp);
+          }
+
+          // อัปเดตตัวกรอง BU ที่เลือกอยู่ให้สอดคล้อง
+          setSelectedBUs((prev) =>
+            prev.includes(oldBu) ? Array.from(new Set(prev.map((x) => (x === oldBu ? newBu : x)))) : prev
+          );
+
+          await recordActivity('Rename/Merge BU', `เปลี่ยนชื่อ/รวม BU "${oldBu}" → "${newBu}" (${targets.length} หน่วยงาน)`);
+          addToast(`อัปเดต BU "${oldBu}" → "${newBu}" (${targets.length} หน่วยงาน) เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error('Rename BU error:', err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('เกิดข้อผิดพลาดในการเปลี่ยนชื่อ Business Unit', 'error');
+        }
+      };
+
       const handleSaveSlaConfig = async (nextLevelSlas, nextWarningThreshold) => {
         setLevelSlas(nextLevelSlas);
         setWarningThreshold(nextWarningThreshold);
@@ -2385,6 +2722,64 @@
         }
       };
 
+      // ปรับชื่อ BU ในรายการ Job Requisition ที่ไม่ตรงโครงสร้าง ให้ตรงกับ Master Structure
+      const handleSyncMismatchReqBUs = async (targetIds = null) => {
+        const targets = enrichedReqs.filter(
+          (r) =>
+            r._buMatchStatus === 'mismatch' &&
+            r._masterBuName &&
+            (!targetIds || targetIds.includes(r.id))
+        );
+        if (targets.length === 0) {
+          addToast('ไม่มีรายการที่ต้องปรับ BU แล้ว', 'info');
+          return;
+        }
+        try {
+          const nowIso = new Date().toISOString();
+          const actor = getActorLabel();
+          const mapUpdates = new Map(targets.map((t) => [t.id, t._masterBuName]));
+
+          if (isCloudActive) {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            const ops = targets.map((t) => {
+              const rawItem = requisitions.find((x) => x.id === t.id) || t;
+              const cleanPayload = { ...rawItem };
+              Object.keys(cleanPayload).forEach((k) => { if (k.startsWith('_')) delete cleanPayload[k]; });
+              return {
+                type: 'set',
+                ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'requisitions', t.id),
+                data: {
+                  ...cleanPayload,
+                  buName: t._masterBuName,
+                  updatedBy: actor,
+                  updatedAt: nowIso,
+                },
+              };
+            });
+            await commitChunkedOperations(ops);
+            setCloudStatus('synced');
+          } else {
+            setRequisitions((prev) => {
+              const next = prev.map((r) =>
+                mapUpdates.has(r.id)
+                  ? { ...r, buName: mapUpdates.get(r.id), updatedBy: actor, updatedAt: nowIso }
+                  : r
+              );
+              writeLocalJson(LOCAL_STORAGE_KEYS.REQS, next);
+              return next;
+            });
+          }
+
+          await recordActivity('Sync Req BU', `ปรับชื่อ BU ใน Job Requisition ${targets.length} รายการให้ตรงโครงสร้างปัจจุบัน`);
+          addToast(`ปรับ BU ของ Job Requisition ${targets.length} รายการให้ตรงโครงสร้างเรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error('Sync mismatch BU error:', err);
+          if (isCloudActive) setCloudStatus('error');
+          addToast('เกิดข้อผิดพลาดในการปรับ BU', 'error');
+        }
+      };
+
       // =====================================================================
       // AUTH GATE: LOADING OR LOGIN SCREEN (BEFORE RENDERING ANY DATA)
       // =====================================================================
@@ -2475,6 +2870,20 @@
                     </button>
 
                     <div className="inline-flex items-center gap-1 p-1 rounded-full ios-glass-subtle">
+                      <button
+                        onClick={() => setShowStructureModal(true)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/15 transition-all cursor-pointer"
+                        title="ตั้งค่าและแก้ไขโครงสร้างองค์กร (BU & Function Group)"
+                      >
+                        <span>🏛️</span>
+                        <span className="hidden sm:inline">โครงสร้าง</span>
+                        {manpower.length > 0 && (
+                          <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-extrabold">
+                            {manpower.length}
+                          </span>
+                        )}
+                      </button>
+
                       <button
                         onClick={() => setShowHrbpModal(true)}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-800 dark:text-amber-300 hover:bg-amber-500/15 transition-all cursor-pointer"
@@ -2641,12 +3050,23 @@
                           selectedHRBP={selectedHRBP}
                           hrbpOptions={hrbpOptions}
                           totalOpenings={totalActiveOpeningsAll}
+                          isMasterAnchored={manpowerLookup.hasMasterStructure}
                           onToggleBU={toggleBUSelection}
                           onSetBUs={(next) => {
                             setSelectedBUs(next);
                             setSelectedFG('ALL');
                           }}
                         />
+
+                        {manpowerLookup.hasMasterStructure && (
+                          <span
+                            className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold"
+                            title="รายชื่อ BU ยึดจากโครงสร้าง Manpower ที่นำเข้าเป็นหลัก"
+                          >
+                            <span>🏛️</span>
+                            <span>ยึด BU ตามโครงสร้าง</span>
+                          </span>
+                        )}
 
                         <select
                           value={selectedFG}
@@ -2740,25 +3160,32 @@
                         <button
                           type="button"
                           onClick={() => { setSelectedBUs([]); setSelectedFG('ALL'); }}
-                          className="text-[10px] font-bold text-slate-500 hover:text-rose-600 underline ml-1 cursor-pointer"
+                          className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline ml-1 cursor-pointer"
                         >
                           ล้าง BU ที่เลือก
                         </button>
                       </div>
                     )}
 
-                    {/* iOS Floating Segmented Navigation */}
+                    {/* iOS Floating Segmented Navigation (5 Executive Tabs) */}
                     <div className="inline-flex items-center gap-1 p-1 rounded-2xl ios-glass-subtle overflow-x-auto max-w-full">
                       {[
                         { id: 'executive', label: '1. Executive Dashboard', icon: '✨' },
                         {
                           id: 'audit',
-                          label: '2. ตรวจสอบเทียบแผน (Req vs. Manpower)',
+                          label: '2. ตรวจสอบเทียบแผน',
                           icon: '🛡️',
                           badge: kpis.overBudgetGroups + kpis.unmappedGroups,
                         },
                         { id: 'manpower', label: '3. Manpower Snapshot', icon: '📊' },
                         { id: 'tracker', label: '4. Action Tracker', icon: '🎯', badge: kpis.overdueCount },
+                        {
+                          id: 'all_reqs',
+                          label: '5. Job Requisition ทั้งหมด (ตรวจ BU)',
+                          icon: '📑',
+                          badge: buAuditStats.issueTotal,
+                          badgeTone: 'amber',
+                        },
                       ].map((t) => (
                         <button
                           key={t.id}
@@ -2766,7 +3193,7 @@
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                             activeTab === t.id
                               ? 'bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 text-white shadow-md shadow-emerald-700/25'
-                              : 'hover:bg-white/70 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
+                              : 'hover:bg-white/75 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
                           }`}
                         >
                           <span>{t.icon}</span>
@@ -2774,7 +3201,11 @@
                           {t.badge > 0 && (
                             <span
                               className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                                activeTab === t.id ? 'bg-white/25 text-white' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                                activeTab === t.id
+                                  ? 'bg-white/25 text-white'
+                                  : t.badgeTone === 'amber'
+                                  ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                                  : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
                               }`}
                             >
                               {t.badge}
@@ -3548,6 +3979,14 @@
                                         <span className="font-mono font-semibold text-emerald-700 dark:text-amber-300">{r.reqId}</span>
                                         <span>•</span>
                                         <span className="truncate">{r.fgName}</span>
+                                        {r._buMatchStatus === 'mismatch' && (
+                                          <span
+                                            className="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold"
+                                            title={`BU ในไฟล์ Req: ${r._rawBuName} → โครงสร้างปัจจุบัน: ${r._masterBuName}`}
+                                          >
+                                            ⚠️ BU ในไฟล์ไม่ตรง
+                                          </span>
+                                        )}
                                         {r._isOutOfBudget && (
                                           <span className="px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 font-bold">นอกงบ</span>
                                         )}
@@ -3618,6 +4057,244 @@
                                         className="px-2 py-1 rounded-full hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold cursor-pointer"
                                       >
                                         ลบ
+                                      </button>
+                                    </td>
+                                  </tr>
+                                ))
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* TAB 5: ALL JOB REQUISITIONS & BU STRUCTURE AUDIT */}
+                  {activeTab === 'all_reqs' && (
+                    <div className="space-y-5">
+                      {/* Explanation Banner */}
+                      <div className="ios-glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-600">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h2 className="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-amber-100">
+                              📑 ตรวจสอบ Job Requisition ทั้งหมด เทียบกับโครงสร้าง BU ปัจจุบัน
+                            </h2>
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold">
+                              ยึด BU จากโครงสร้าง Manpower เป็นหลัก
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-300">
+                            แสดงรายการ Job Requisition ทุกใบ (ทั้งเปิดรับและปิดแล้ว) โดยจับคู่ผ่าน <strong>Function Group</strong> เพื่อตรวจสอบว่าชื่อ BU ที่ติดมากับไฟล์ Req ตรงกับโครงสร้างปัจจุบันหรือไม่
+                          </p>
+                        </div>
+                        {buAuditStats.mismatch > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => handleSyncMismatchReqBUs()}
+                            className="px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:opacity-95 shadow-md shadow-amber-500/25 cursor-pointer shrink-0"
+                          >
+                            ✨ ปรับ BU ที่ไม่ตรงทั้งหมด ({buAuditStats.mismatch} รายการ) ให้ตรงโครงสร้าง
+                          </button>
+                        )}
+                      </div>
+
+                      {!manpowerLookup.hasMasterStructure && (
+                        <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+                          <div className="font-bold text-amber-900 dark:text-amber-200">
+                            ⚠️ ยังไม่ได้นำเข้าโครงสร้างแผน Manpower — กรุณานำเข้าโครงสร้างก่อนเพื่อให้ระบบตรวจสอบความถูกต้องของ Business Unit อัตโนมัติ
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShowManpowerModal(true)}
+                            className="px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer shrink-0"
+                          >
+                            🏢 นำเข้าโครงสร้าง Manpower
+                          </button>
+                        </div>
+                      )}
+
+                      {/* 4 Clickable Summary Filter Cards */}
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <button
+                          type="button"
+                          onClick={() => setReqAuditBuFilter('ALL')}
+                          className={`p-4 rounded-3xl text-left transition-all cursor-pointer ${
+                            reqAuditBuFilter === 'ALL'
+                              ? 'ring-2 ring-emerald-600/50 bg-emerald-500/10'
+                              : 'ios-glass ios-card-hover'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-slate-600 dark:text-slate-300">📑 Job Requisition ทั้งหมด</div>
+                          <div className="text-2xl font-extrabold tabular-nums mt-1 text-emerald-950 dark:text-amber-50">
+                            {buAuditStats.total}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">
+                            เปิดรับ {buAuditStats.activeTotal} • ปิดแล้ว {buAuditStats.closedTotal}
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setReqAuditBuFilter(reqAuditBuFilter === 'matched' ? 'ALL' : 'matched')}
+                          className={`p-4 rounded-3xl text-left transition-all cursor-pointer ${
+                            reqAuditBuFilter === 'matched'
+                              ? 'ring-2 ring-emerald-500/60 bg-emerald-500/12'
+                              : 'ios-glass ios-card-hover'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">🟢 ตรงกับ BU ปัจจุบัน</div>
+                          <div className="text-2xl font-extrabold tabular-nums mt-1 text-emerald-700 dark:text-emerald-300">
+                            {buAuditStats.matched}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">ชื่อ BU ในไฟล์ตรงกับโครงสร้าง</div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setReqAuditBuFilter(reqAuditBuFilter === 'mismatch' ? 'ALL' : 'mismatch')}
+                          className={`p-4 rounded-3xl text-left transition-all cursor-pointer ${
+                            reqAuditBuFilter === 'mismatch'
+                              ? 'ring-2 ring-amber-500/60 bg-amber-500/12'
+                              : 'ios-glass ios-card-hover'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-amber-700 dark:text-amber-300">🟠 BU ในไฟล์ไม่ตรงโครงสร้าง</div>
+                          <div className="text-2xl font-extrabold tabular-nums mt-1 text-amber-700 dark:text-amber-300">
+                            {buAuditStats.mismatch}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">ระบบจัดกลุ่มตาม BU ปัจจุบันให้แล้ว</div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setReqAuditBuFilter(reqAuditBuFilter === 'unmapped' ? 'ALL' : 'unmapped')}
+                          className={`p-4 rounded-3xl text-left transition-all cursor-pointer ${
+                            reqAuditBuFilter === 'unmapped'
+                              ? 'ring-2 ring-violet-500/60 bg-violet-500/12'
+                              : 'ios-glass ios-card-hover'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-violet-700 dark:text-violet-300">🟣 ไม่พบหน่วยงานในโครงสร้าง</div>
+                          <div className="text-2xl font-extrabold tabular-nums mt-1 text-violet-700 dark:text-violet-300">
+                            {buAuditStats.unmapped}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">ยังไม่มี Function Group นี้ใน Manpower</div>
+                        </button>
+                      </div>
+
+                      {/* All Job Requisitions Table */}
+                      <div className="ios-glass rounded-3xl overflow-hidden">
+                        <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2.5">
+                          <div className="flex flex-wrap items-center gap-2 flex-1">
+                            <input
+                              type="text"
+                              value={reqAuditSearch}
+                              onChange={(e) => setReqAuditSearch(e.target.value)}
+                              placeholder="🔍 ค้นหา Req ID, ตำแหน่ง, Function Group, BU ในไฟล์ หรือ BU ปัจจุบัน..."
+                              className="px-3.5 py-1.5 rounded-full ios-glass-subtle text-xs w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                            />
+                            <div className="inline-flex p-0.5 rounded-full ios-glass-subtle text-[11px] font-bold">
+                              {[
+                                { id: 'ALL', label: `ทุกสถานะ (${buAuditStats.total})` },
+                                { id: 'ACTIVE', label: `เปิดรับ (${buAuditStats.activeTotal})` },
+                                { id: 'CLOSED', label: `ปิดแล้ว (${buAuditStats.closedTotal})` },
+                              ].map((st) => (
+                                <button
+                                  key={st.id}
+                                  type="button"
+                                  onClick={() => setReqAuditStatusFilter(st.id)}
+                                  className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                                    reqAuditStatusFilter === st.id
+                                      ? 'bg-white dark:bg-emerald-950 shadow-sm text-emerald-700 dark:text-amber-300'
+                                      : 'text-slate-600 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {st.label}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                            แสดง {allReqsAuditList.length} จาก {buAuditStats.total} รายการ
+                          </div>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs text-left exec-table">
+                            <thead className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-500/5 border-b border-slate-500/10">
+                              <tr>
+                                <th className="py-3 px-4">Req ID / ตำแหน่ง</th>
+                                <th className="py-3 px-3">Function Group</th>
+                                <th className="py-3 px-3">BU ในไฟล์ Job Req</th>
+                                <th className="py-3 px-3">BU โครงสร้างปัจจุบัน (Master)</th>
+                                <th className="py-3 px-3 text-center">เทียบโครงสร้าง BU</th>
+                                <th className="py-3 px-3 text-center">สถานะใบคำขอ</th>
+                                <th className="py-3 px-4 text-right">จัดการ</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-500/10">
+                              {allReqsAuditList.length === 0 ? (
+                                <tr>
+                                  <td colSpan="7" className="py-10 text-center text-slate-500">
+                                    ไม่พบรายการ Job Requisition ในเงื่อนไขที่เลือก
+                                  </td>
+                                </tr>
+                              ) : (
+                                allReqsAuditList.map((r) => (
+                                  <tr key={r.id} className="hover:bg-white/50 dark:hover:bg-white/5">
+                                    <td className="py-3 px-4 max-w-[230px]">
+                                      <div className="font-bold truncate">{r.jobTitle}</div>
+                                      <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                                        {r.reqId} • เปิด {r.dateCreated || '—'} ({r._aging} วัน)
+                                      </div>
+                                    </td>
+                                    <td className="py-3 px-3 max-w-[200px]">
+                                      <div className="font-semibold truncate">{r.fgName}</div>
+                                      {r.fgCode && <div className="text-[10px] font-mono text-slate-400">{r.fgCode}</div>}
+                                    </td>
+                                    <td className="py-3 px-3 max-w-[180px]">
+                                      <span className={`text-xs truncate block ${r._buMatchStatus === 'mismatch' ? 'line-through text-rose-600/80 dark:text-rose-400/80 font-semibold' : 'text-slate-600 dark:text-slate-300'}`}>
+                                        {r._rawBuName}
+                                      </span>
+                                    </td>
+                                    <td className="py-3 px-3 max-w-[190px]">
+                                      {r._masterBuName ? (
+                                        <span className="font-bold text-emerald-800 dark:text-emerald-300 truncate block">
+                                          🏛️ {r._masterBuName}
+                                        </span>
+                                      ) : (
+                                        <span className="text-slate-400 italic">ไม่พบในโครงสร้าง</span>
+                                      )}
+                                    </td>
+                                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                                      <BuMatchBadge status={r._buMatchStatus} />
+                                    </td>
+                                    <td className="py-3 px-3 text-center whitespace-nowrap">
+                                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                        r._isActive
+                                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                          : 'bg-slate-500/15 text-slate-600 dark:text-slate-400'
+                                      }`}>
+                                        {r.reqStatus || (r._isActive ? 'Active' : 'Closed')}
+                                      </span>
+                                    </td>
+                                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                                      {r._buMatchStatus === 'mismatch' && (
+                                        <button
+                                          type="button"
+                                          onClick={() => handleSyncMismatchReqBUs([r.id])}
+                                          className="px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold mr-1 cursor-pointer"
+                                          title="อัปเดต BU ของรายการนี้ให้ตรงกับโครงสร้างปัจจุบัน"
+                                        >
+                                          ปรับ BU
+                                        </button>
+                                      )}
+                                      <button
+                                        type="button"
+                                        onClick={() => setEditingReq(r)}
+                                        className="px-2.5 py-1 rounded-full ios-glass-subtle hover:bg-emerald-500/15 text-emerald-700 dark:text-amber-300 font-bold cursor-pointer"
+                                      >
+                                        ดู/แก้ไข
                                       </button>
                                     </td>
                                   </tr>
@@ -3715,6 +4392,18 @@
               hrbpMap={hrbpMap}
               onSave={handleSaveHrbpMap}
               onClose={() => setShowHrbpModal(false)}
+            />
+          )}
+
+          {showStructureModal && (
+            <StructureSettingsModal
+              manpower={manpower}
+              onUpdateRow={handleUpdateStructureRow}
+              onBulkMoveBU={handleBulkMoveStructureBU}
+              onRenameBU={handleRenameMasterBU}
+              onAddRow={handleAddManpowerRow}
+              onDeleteRow={handleDeleteManpowerRow}
+              onClose={() => setShowStructureModal(false)}
             />
           )}
 
@@ -4053,7 +4742,7 @@
       );
     }
 
-    function MultiBUDropdown({ options, selectedBUs, selectedHRBP, hrbpOptions, totalOpenings, onToggleBU, onSetBUs }) {
+    function MultiBUDropdown({ options, selectedBUs, selectedHRBP, hrbpOptions, totalOpenings, isMasterAnchored, onToggleBU, onSetBUs }) {
       const [open, setOpen] = useState(false);
       const [q, setQ] = useState('');
       const boxRef = useRef(null);
@@ -4130,7 +4819,9 @@
               />
 
               <div className="flex items-center justify-between text-[11px] font-bold px-1">
-                <span className="text-slate-500">เลือกได้หลาย BU ({selectedBUs.length}/{scopedOptions.length})</span>
+                <span className="text-slate-500">
+                  {isMasterAnchored ? '🏛️ BU ตามโครงสร้าง' : 'เลือกได้หลาย BU'} ({selectedBUs.length}/{scopedOptions.length})
+                </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -4275,6 +4966,17 @@
       return <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.cls}`}>{item.label}</span>;
     }
 
+    function BuMatchBadge({ status }) {
+      const map = {
+        matched: { label: '🟢 ตรงกับ BU ปัจจุบัน', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+        mismatch: { label: '🟠 BU ไม่ตรงโครงสร้าง', cls: 'bg-amber-500/18 text-amber-800 dark:text-amber-300 border border-amber-500/30' },
+        unmapped: { label: '🟣 ไม่พบในโครงสร้าง', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300' },
+        no_structure: { label: '⚪ ยังไม่มีโครงสร้าง', cls: 'bg-slate-500/15 text-slate-600 dark:text-slate-300' },
+      };
+      const item = map[status] || map.no_structure;
+      return <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.cls}`}>{item.label}</span>;
+    }
+
     function AuditFilterCard({ active, onClick, label, count, color }) {
       const ringMap = {
         rose: 'ring-rose-500/50 bg-rose-500/10',
@@ -4290,7 +4992,9 @@
           }`}
         >
           <div className="text-xs font-bold">{label}</div>
-          <div className="text-2xl font-extrabold tabular-nums mt-1">{count} <span className="text-xs font-semibold text-slate-500">หน่วยงาน</span></div>
+          <div className="text-2xl font-extrabold tabular-nums mt-1">
+            {count} <span className="text-xs font-semibold text-slate-500">หน่วยงาน</span>
+          </div>
         </button>
       );
     }
@@ -5160,6 +5864,495 @@
                 className="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white hover:opacity-95 shadow-md shadow-indigo-500/25 cursor-pointer"
               >
                 💾 บันทึกการเปลี่ยนแปลงทั้งหมด
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8.3 ORGANIZATION STRUCTURE SETTINGS MODAL (แก้ไขโครงสร้าง BU & Function Group)
+    // =========================================================================
+    function StructureSettingsModal({ manpower, onUpdateRow, onBulkMoveBU, onRenameBU, onAddRow, onDeleteRow, onClose }) {
+      const [tab, setTab] = useState('units'); // 'units' | 'bus'
+      const [search, setSearch] = useState('');
+      const [filterBu, setFilterBu] = useState('ALL');
+      const [checkedIds, setCheckedIds] = useState([]);
+      const [bulkTargetBu, setBulkTargetBu] = useState('');
+
+      // Inline Edit Unit State
+      const [editingId, setEditingId] = useState(null);
+      const [editDraft, setEditDraft] = useState(null);
+
+      // Quick Add Unit State
+      const [showAddForm, setShowAddForm] = useState(false);
+      const [newUnit, setNewUnit] = useState({ buName: '', fgCode: '', fgName: '', budget: 0, actual: 0, pendingJoin: 0, remark: '' });
+
+      // Rename / Merge BU State
+      const [renamingBu, setRenamingBu] = useState(null);
+      const [renameBuValue, setRenameBuValue] = useState('');
+
+      const masterBuSummary = useMemo(() => {
+        const map = new Map();
+        manpower.forEach((m) => {
+          const bu = cleanVal(m.buName) || 'Unassigned BU';
+          if (!map.has(bu)) map.set(bu, { name: bu, unitCount: 0, budget: 0, actual: 0 });
+          const entry = map.get(bu);
+          entry.unitCount += 1;
+          entry.budget += Number(m.budget) || 0;
+          entry.actual += Number(m.actual) || 0;
+        });
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      }, [manpower]);
+
+      const masterBuNames = useMemo(() => masterBuSummary.map((b) => b.name), [masterBuSummary]);
+
+      const filteredUnits = useMemo(() => {
+        const q = search.trim().toLowerCase();
+        return manpower
+          .filter((m) => {
+            const bu = cleanVal(m.buName) || 'Unassigned BU';
+            if (filterBu !== 'ALL' && bu !== filterBu) return false;
+            if (q) {
+              const hay = `${bu} ${m.fgName} ${m.fgCode || ''} ${m.remark || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (a.buName || '').localeCompare(b.buName || '') || (a.fgName || '').localeCompare(b.fgName || ''));
+      }, [manpower, filterBu, search]);
+
+      const toggleCheck = (id) => {
+        setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+      };
+
+      const startEdit = (m) => {
+        setEditingId(m.id);
+        setEditDraft({
+          buName: m.buName || '',
+          fgCode: m.fgCode || '',
+          fgName: m.fgName || '',
+          budget: m.budget || 0,
+          actual: m.actual || 0,
+          pendingJoin: m.pendingJoin || 0,
+          remark: m.remark || '',
+        });
+      };
+
+      const handleCommitEdit = async () => {
+        if (!editingId || !editDraft || !editDraft.fgName.trim()) return;
+        await onUpdateRow(editingId, editDraft);
+        setEditingId(null);
+        setEditDraft(null);
+      };
+
+      const handleCreateUnit = async (e) => {
+        e.preventDefault();
+        if (!newUnit.fgName.trim()) return;
+        await onAddRow({
+          buName: newUnit.buName.trim() || 'Unassigned BU',
+          fgCode: newUnit.fgCode.trim(),
+          fgName: newUnit.fgName.trim(),
+          budget: Math.max(0, parseInt(newUnit.budget, 10) || 0),
+          actual: Math.max(0, parseInt(newUnit.actual, 10) || 0),
+          pendingJoin: Math.max(0, parseInt(newUnit.pendingJoin, 10) || 0),
+          remark: newUnit.remark.trim(),
+        });
+        setNewUnit({ buName: newUnit.buName, fgCode: '', fgName: '', budget: 0, actual: 0, pendingJoin: 0, remark: '' });
+        setShowAddForm(false);
+      };
+
+      const handleDoBulkMove = async () => {
+        if (checkedIds.length === 0 || !bulkTargetBu.trim()) return;
+        await onBulkMoveBU(checkedIds, bulkTargetBu.trim());
+        setCheckedIds([]);
+        setBulkTargetBu('');
+      };
+
+      const handleDoRenameBu = async (oldName) => {
+        const nextName = renameBuValue.trim();
+        if (!nextName || nextName === oldName) {
+          setRenamingBu(null);
+          setRenameBuValue('');
+          return;
+        }
+        await onRenameBU(oldName, nextName);
+        setRenamingBu(null);
+        setRenameBuValue('');
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
+            {/* Header */}
+            <div className="p-5 border-b border-slate-500/15 flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-extrabold text-emerald-950 dark:text-amber-100">
+                  🏛️ ตั้งค่าและแก้ไขโครงสร้างองค์กร (Organization Structure Settings)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  โครงสร้างนี้คือ <strong>Master Structure</strong> ที่ใช้เป็นหลักสำหรับ Business Unit ทั้งระบบ ({masterBuSummary.length} BU • {manpower.length} หน่วยงาน)
+                </p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer shrink-0">✕</button>
+            </div>
+
+            {/* Sub-Tab Switcher */}
+            <div className="px-5 pt-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex p-1 rounded-full ios-glass-subtle text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setTab('units')}
+                  className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
+                    tab === 'units'
+                      ? 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  🏢 แก้ไขหน่วยงาน / ย้าย BU ({manpower.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab('bus')}
+                  className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
+                    tab === 'bus'
+                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  🏷️ เปลี่ยนชื่อ / รวม Business Unit ({masterBuSummary.length})
+                </button>
+              </div>
+
+              {tab === 'units' && (
+                <button
+                  type="button"
+                  onClick={() => setShowAddForm((s) => !s)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
+                >
+                  {showAddForm ? '✕ ปิดฟอร์มเพิ่มหน่วยงาน' : '+ เพิ่มหน่วยงานในโครงสร้าง'}
+                </button>
+              )}
+            </div>
+
+            {/* Content */}
+            <div className="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+              {tab === 'units' ? (
+                <>
+                  {/* Quick Add Form */}
+                  {showAddForm && (
+                    <form onSubmit={handleCreateUnit} className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 grid grid-cols-1 sm:grid-cols-6 gap-2.5 animate-spring">
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">Business Unit Name *</label>
+                        <input
+                          list="master-bu-datalist"
+                          required
+                          value={newUnit.buName}
+                          onChange={(e) => setNewUnit((p) => ({ ...p, buName: e.target.value }))}
+                          placeholder="เลือกหรือพิมพ์ชื่อ BU"
+                          className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 focus:outline-none"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">Function Group Name *</label>
+                        <input
+                          required
+                          value={newUnit.fgName}
+                          onChange={(e) => setNewUnit((p) => ({ ...p, fgName: e.target.value }))}
+                          placeholder="ชื่อหน่วยงาน"
+                          className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 focus:outline-none"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">Function Group Code</label>
+                        <input
+                          value={newUnit.fgCode}
+                          onChange={(e) => setNewUnit((p) => ({ ...p, fgCode: e.target.value }))}
+                          placeholder="เช่น 40000721"
+                          className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 focus:outline-none"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">Budget HC</label>
+                        <input type="number" min="0" value={newUnit.budget} onChange={(e) => setNewUnit((p) => ({ ...p, budget: e.target.value }))} className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70" />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">Actual HC</label>
+                        <input type="number" min="0" value={newUnit.actual} onChange={(e) => setNewUnit((p) => ({ ...p, actual: e.target.value }))} className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70" />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="text-[10px] font-bold block mb-0.5">รอเริ่มงาน (Pending Join)</label>
+                        <input type="number" min="0" value={newUnit.pendingJoin} onChange={(e) => setNewUnit((p) => ({ ...p, pendingJoin: e.target.value }))} className="w-full px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70" />
+                      </div>
+                      <div className="sm:col-span-6 flex justify-end gap-2 pt-1">
+                        <button type="button" onClick={() => setShowAddForm(false)} className="px-3.5 py-1.5 rounded-full ios-glass-subtle font-semibold cursor-pointer">ยกเลิก</button>
+                        <button type="submit" className="px-4 py-1.5 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 cursor-pointer">บันทึกหน่วยงานใหม่</button>
+                      </div>
+                    </form>
+                  )}
+
+                  {/* Datalist of Master BUs */}
+                  <datalist id="master-bu-datalist">
+                    {masterBuNames.map((b) => <option key={b} value={b} />)}
+                  </datalist>
+
+                  {/* Bulk Move BU Bar */}
+                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-bold text-amber-900 dark:text-amber-200">
+                      ⚡ ย้ายหน่วยงานข้าม BU พร้อมกัน (เลือกอยู่ {checkedIds.length} หน่วยงาน):
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        list="master-bu-datalist"
+                        value={bulkTargetBu}
+                        onChange={(e) => setBulkTargetBu(e.target.value)}
+                        placeholder="เลือกหรือพิมพ์ชื่อ BU ปลายทาง..."
+                        className="px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/70 text-xs w-56 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        disabled={checkedIds.length === 0 || !bulkTargetBu.trim()}
+                        onClick={handleDoBulkMove}
+                        className="px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-bold hover:bg-amber-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        ย้ายไป BU นี้
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Filter Bar */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="text"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="🔍 ค้นหาชื่อหน่วยงาน, รหัส FG Code หรือชื่อ BU..."
+                      className="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl ios-glass-subtle focus:outline-none"
+                    />
+                    <select
+                      value={filterBu}
+                      onChange={(e) => setFilterBu(e.target.value)}
+                      className="px-3 py-2 rounded-xl ios-glass-subtle font-semibold max-w-[220px] truncate cursor-pointer"
+                    >
+                      <option value="ALL">ทุก Business Unit ({masterBuNames.length})</option>
+                      {masterBuNames.map((b) => <option key={b} value={b}>{b}</option>)}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCheckedIds(
+                          checkedIds.length === filteredUnits.length && filteredUnits.length > 0
+                            ? []
+                            : filteredUnits.map((u) => u.id)
+                        )
+                      }
+                      className="px-3 py-2 rounded-xl ios-glass-subtle font-bold text-emerald-700 dark:text-amber-300 cursor-pointer shrink-0"
+                    >
+                      {checkedIds.length === filteredUnits.length && filteredUnits.length > 0 ? 'ยกเลิกทั้งหมด' : 'เลือกทั้งหมด'}
+                    </button>
+                  </div>
+
+                  {/* Units List */}
+                  <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                    {filteredUnits.length === 0 ? (
+                      <div className="py-10 text-center text-slate-500">ไม่พบหน่วยงานในโครงสร้าง</div>
+                    ) : (
+                      filteredUnits.map((m) => {
+                        const isEditing = editingId === m.id;
+                        const isChecked = checkedIds.includes(m.id);
+
+                        if (isEditing && editDraft) {
+                          return (
+                            <div key={m.id} className="p-3.5 rounded-2xl bg-emerald-500/12 ring-2 ring-emerald-500/40 space-y-2.5">
+                              <div className="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                                <div className="sm:col-span-2">
+                                  <label className="text-[10px] font-bold block mb-0.5">Business Unit</label>
+                                  <input
+                                    list="master-bu-datalist"
+                                    value={editDraft.buName}
+                                    onChange={(e) => setEditDraft((p) => ({ ...p, buName: e.target.value }))}
+                                    className="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 font-bold"
+                                  />
+                                </div>
+                                <div className="sm:col-span-3">
+                                  <label className="text-[10px] font-bold block mb-0.5">Function Group Name</label>
+                                  <input
+                                    value={editDraft.fgName}
+                                    onChange={(e) => setEditDraft((p) => ({ ...p, fgName: e.target.value }))}
+                                    className="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 font-bold"
+                                  />
+                                </div>
+                                <div className="sm:col-span-1">
+                                  <label className="text-[10px] font-bold block mb-0.5">FG Code</label>
+                                  <input
+                                    value={editDraft.fgCode}
+                                    onChange={(e) => setEditDraft((p) => ({ ...p, fgCode: e.target.value }))}
+                                    className="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 font-mono"
+                                  />
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-end gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => { setEditingId(null); setEditDraft(null); }}
+                                  className="px-3 py-1 rounded-full ios-glass-subtle font-semibold cursor-pointer"
+                                >
+                                  ยกเลิก
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={handleCommitEdit}
+                                  className="px-4 py-1 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 cursor-pointer"
+                                >
+                                  💾 บันทึก
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div
+                            key={m.id}
+                            className={`p-3 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 transition-colors ${
+                              isChecked ? 'bg-amber-500/12 ring-1 ring-amber-500/35' : 'ios-glass-subtle'
+                            }`}
+                          >
+                            <label className="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => toggleCheck(m.id)}
+                                className="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0"
+                              />
+                              <div className="min-w-0">
+                                <div className="font-bold flex flex-wrap items-center gap-1.5">
+                                  <span className="truncate">{m.fgName}</span>
+                                  {m.fgCode && (
+                                    <span className="px-1.5 py-0.2 rounded bg-slate-500/10 font-mono text-[10px] text-slate-500">
+                                      {m.fgCode}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-[11px] text-emerald-700 dark:text-amber-300 font-semibold mt-0.5">
+                                  🏛️ {m.buName || 'Unassigned BU'}
+                                  <span className="text-slate-400 font-normal ml-2">
+                                    • Budget {m.budget} / Actual {m.actual} / รอเริ่มงาน {m.pendingJoin}
+                                  </span>
+                                </div>
+                              </div>
+                            </label>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => startEdit(m)}
+                                className="px-2.5 py-1 rounded-full ios-glass-subtle hover:bg-emerald-500/15 text-emerald-700 dark:text-amber-300 font-bold cursor-pointer"
+                              >
+                                ✏️ แก้ไข
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onDeleteRow(m.id)}
+                                className="px-2 py-1 rounded-full hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold cursor-pointer"
+                                title="ลบหน่วยงานนี้ออกจากโครงสร้าง"
+                              >
+                                ลบ
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </>
+              ) : (
+                /* TAB 2: RENAME / MERGE MASTER BUSINESS UNITS */
+                <div className="space-y-3">
+                  <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                    💡 <strong>เคล็ดลับการปรับโครงสร้าง (Re-org):</strong> หากต้องการ<strong>เปลี่ยนชื่อ BU</strong> หรือ<strong>รวม 2 BU เข้าด้วยกัน</strong> ให้กดปุ่ม <strong>✏️ เปลี่ยนชื่อ / รวม BU</strong> แล้วพิมพ์ชื่อ BU ใหม่ (หรือพิมพ์ให้ตรงกับชื่อ BU ที่ต้องการรวม) ระบบจะย้ายทุกหน่วยงานและการจับคู่ HRBP ให้อัตโนมัติทันที
+                  </div>
+
+                  <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                    {masterBuSummary.length === 0 ? (
+                      <div className="py-10 text-center text-slate-500">ยังไม่มี Business Unit ในโครงสร้าง</div>
+                    ) : (
+                      masterBuSummary.map((b) => {
+                        const isRenaming = renamingBu === b.name;
+                        return (
+                          <div key={b.name} className="p-3.5 rounded-2xl ios-glass-subtle flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              {isRenaming ? (
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <input
+                                    list="master-bu-datalist"
+                                    autoFocus
+                                    value={renameBuValue}
+                                    onChange={(e) => setRenameBuValue(e.target.value)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter') {
+                                        e.preventDefault();
+                                        handleDoRenameBu(b.name);
+                                      } else if (e.key === 'Escape') {
+                                        setRenamingBu(null);
+                                        setRenameBuValue('');
+                                      }
+                                    }}
+                                    placeholder="พิมพ์ชื่อ BU ใหม่ หรือเลือก BU ที่ต้องการรวม..."
+                                    className="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 font-bold ring-2 ring-amber-500/50 focus:outline-none"
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDoRenameBu(b.name)}
+                                    className="px-3.5 py-1.5 rounded-full bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer"
+                                  >
+                                    💾 ยืนยัน
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => { setRenamingBu(null); setRenameBuValue(''); }}
+                                    className="px-3 py-1.5 rounded-full ios-glass-subtle font-semibold cursor-pointer"
+                                  >
+                                    ยกเลิก
+                                  </button>
+                                </div>
+                              ) : (
+                                <>
+                                  <div className="font-extrabold text-sm truncate">🏛️ {b.name}</div>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                    มี <strong>{b.unitCount}</strong> หน่วยงาน • Budget HC รวม <strong>{b.budget}</strong> • Actual HC รวม <strong>{b.actual}</strong>
+                                  </div>
+                                </>
+                              )}
+                            </div>
+
+                            {!isRenaming && (
+                              <button
+                                type="button"
+                                onClick={() => { setRenamingBu(b.name); setRenameBuValue(b.name); }}
+                                className="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold cursor-pointer shrink-0"
+                              >
+                                ✏️ เปลี่ยนชื่อ / รวม BU
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-slate-500/15 flex justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 to-amber-600 text-white hover:opacity-95 cursor-pointer"
+              >
+                เสร็จสิ้น
               </button>
             </div>
           </div>
