@@ -202,7 +202,6 @@
   measurementId: "G-NLZYFKY7YV"
 };
 
-
     // เปิดบังคับ Login ด้วย Email/Password เมื่อใช้งานกับ Firebase ของคุณเอง (true = บังคับล็อกอินก่อนดูข้อมูล)
     const REQUIRE_LOGIN = true;
 
@@ -1093,10 +1092,8 @@
       const buComparison = useMemo(() => {
         const map = new Map();
         allAuditRows.forEach((r) => {
-          if (selectedHRBP !== 'ALL') {
-            const assigned = (hrbpMap[r.buName] || '').trim();
-            if (selectedHRBP === '__UNASSIGNED__' ? Boolean(assigned) : assigned !== selectedHRBP) return;
-          }
+          if (!matchesBuScope(r.buName)) return;
+          if (selectedFG !== 'ALL' && r.fgName !== selectedFG) return;
           if (!map.has(r.buName)) {
             map.set(r.buName, {
               buName: r.buName,
@@ -1116,19 +1113,41 @@
           b.overdue += r.overdueCount;
         });
         return Array.from(map.values()).sort((a, b) => b.activeOpenings - a.activeOpenings);
-      }, [allAuditRows, selectedHRBP, hrbpMap]);
+      }, [allAuditRows, selectedBUs, selectedHRBP, hrbpMap, selectedFG]);
+
+      const mpSummary = useMemo(() => {
+        const rows = filteredAuditRows.filter((r) => r.inPlan);
+        const budget = rows.reduce((s, r) => s + r.budget, 0);
+        const actual = rows.reduce((s, r) => s + r.actual, 0);
+        const pendingJoin = rows.reduce((s, r) => s + r.pendingJoin, 0);
+        const activeOpenings = rows.reduce((s, r) => s + r.activeOpenings, 0);
+        const overHeadcount = rows.reduce((s, r) => s + r.overHeadcount, 0);
+        const netGap = budget - actual - pendingJoin;
+        const fillPct = budget > 0 ? Math.round(((actual + pendingJoin) / budget) * 100) : 0;
+        const vacancyRate = budget > 0 ? Math.round((Math.max(0, netGap) / budget) * 1000) / 10 : 0;
+        return {
+          count: rows.length,
+          budget,
+          actual,
+          pendingJoin,
+          activeOpenings,
+          overHeadcount,
+          netGap,
+          fillPct,
+          vacancyRate,
+        };
+      }, [filteredAuditRows]);
 
       const smartInsights = useMemo(() => {
         const insights = [];
         if (kpis.totalOverHeadcount > 0) {
           insights.push({
-            icon: '🚨',
-            title: 'แจ้งเตือนคนเกินแผนกำลังคน (Over-Headcount Alert)',
-            body: `พบ ${kpis.overHeadcountGroups} หน่วยงานที่มี Actual + Pending Join เกิน Budget รวมทั้งหมด +${kpis.totalOverHeadcount} คน (ไม่ได้ตัดเป็น 0 เพื่อให้เห็นยอดเกินจริง)`,
+            icon: '⚠️',
+            title: 'แจ้งเตือนกำลังคนเกินแผน (Over-Headcount Alert)',
+            body: `พบ ${kpis.overHeadcountGroups} หน่วยงานที่มีกำลังคนจริง/รอเริ่มงานเกินแผน Budget รวมทั้งหมด +${kpis.totalOverHeadcount} คน`,
             tone: 'rose',
           });
         }
-
         const highestRiskGroup = [...filteredAuditRows].sort((a, b) => b.overdueCount - a.overdueCount || b.activeOpenings - a.activeOpenings)[0];
         if (highestRiskGroup && highestRiskGroup.activeOpenings > 0) {
           insights.push({
@@ -2303,12 +2322,32 @@
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <div className="lg:col-span-7 ios-glass rounded-3xl p-5 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
-                            <span className="text-[11px] text-slate-500">คลิกเลือกได้หลาย BU พร้อมกัน</span>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
+                              {selectedBUs.length > 0 && (
+                                <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
+                                  กรองอยู่ {buComparison.length} BU
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {selectedBUs.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => { setSelectedBUs([]); setSelectedFG('ALL'); }}
+                                  className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                                >
+                                  แสดงทุก BU
+                                </button>
+                              )}
+                              <span className="text-[11px] text-slate-500">คลิกเพื่อเลือก/เอาออก</span>
+                            </div>
                           </div>
                           <div className="space-y-2.5">
-                            {buComparison.map((b) => {
+                            {buComparison.length === 0 ? (
+                              <div className="py-8 text-center text-xs text-slate-500">ไม่พบข้อมูล Business Unit ในตัวกรองที่เลือก</div>
+                            ) : buComparison.map((b) => {
                               const maxOpen = Math.max(1, ...buComparison.map((x) => x.activeOpenings));
                               const pct = Math.round((b.activeOpenings / maxOpen) * 100);
                               const active = selectedBUs.includes(b.buName);
@@ -2317,14 +2356,11 @@
                                   key={b.buName}
                                   onClick={() => toggleBUSelection(b.buName)}
                                   className={`w-full text-left p-3 rounded-2xl transition-all cursor-pointer ${
-                                    active ? 'bg-blue-500/15 ring-2 ring-blue-500/50 shadow-sm' : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10'
+                                    active ? 'bg-blue-500/15 ring-2 ring-blue-500/40' : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/10'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between text-xs font-bold mb-1.5 gap-2">
-                                    <div className="flex items-center gap-2 min-w-0">
-                                      <span className={`w-4 h-4 rounded-md flex items-center justify-center text-[10px] shrink-0 ${active ? 'bg-blue-600 text-white' : 'bg-slate-400/20 text-transparent'}`}>
-                                        ✓
-                                      </span>
+                                    <div className="flex items-center gap-1.5 min-w-0">
                                       <span className="truncate">{b.buName}</span>
                                       {b.hrbp && (
                                         <span className="px-2 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold shrink-0">
@@ -2622,132 +2658,6 @@
                     </div>
                   )}
 
-                  {/* TAB 3: MANPOWER SNAPSHOT */}
-                  {activeTab === 'manpower' && (
-                    <div className="ios-glass rounded-3xl overflow-hidden">
-                      <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <h2 className="text-sm font-extrabold">📊 Manpower Snapshot รายหน่วยงาน (พิมพ์แก้ไขตัวเลขได้ทันที)</h2>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            การแก้ไขตัวเลข Budget / Actual / Pending Join จะบันทึกและคำนวณ Vacancy Rate อัตโนมัติ
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setShowManpowerModal(true)}
-                          className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
-                        >
-                          + เพิ่ม / อัปโหลดแผนกำลังคน
-                        </button>
-                      </div>
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-xs text-left">
-                          <thead className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-500/5 border-b border-slate-500/10">
-                            <tr>
-                              <th className="py-3 px-4">หน่วยงาน (Function Group)</th>
-                              <th className="py-3 px-3 text-center">Budget HC</th>
-                              <th className="py-3 px-3 text-center">Actual HC</th>
-                              <th className="py-3 px-3 text-center">Pending Join</th>
-                              <th className="py-3 px-3 text-center">Active Open Req</th>
-                              <th className="py-3 px-3 text-center">Vacancy (%)</th>
-                              <th className="py-3 px-4">ความคืบหน้ากำลังคน</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-500/10">
-                            {filteredAuditRows.filter((r) => r.inPlan).length === 0 ? (
-                              <tr>
-                                <td colSpan="7" className="py-10 text-center text-slate-500">
-                                  ยังไม่มีแผนกำลังคนในขอบเขตที่เลือก — กดปุ่ม "Upload / Setup Manpower" เพื่อเพิ่มข้อมูล
-                                </td>
-                              </tr>
-                            ) : (
-                              filteredAuditRows.filter((r) => r.inPlan).map((row) => {
-                                const fillPct = row.budget > 0 ? Math.round(((row.actual + row.pendingJoin) / row.budget) * 100) : 0;
-                                const isOver = row.overHeadcount > 0;
-                                return (
-                                  <tr key={row.key} className="hover:bg-white/40 dark:hover:bg-white/5">
-                                    <td className="py-3 px-4">
-                                      <button
-                                        onClick={() => { setSelectedFG(row.fgName); setActiveTab('tracker'); }}
-                                        className="font-bold text-left hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
-                                      >
-                                        {row.fgName}
-                                      </button>
-                                      <div className="text-[10px] text-slate-500 flex items-center gap-1.5 flex-wrap">
-                                        <span>{row.buName}</span>
-                                        {hrbpMap[row.buName] && (
-                                          <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">
-                                            👤 {hrbpMap[row.buName]}
-                                          </span>
-                                        )}
-                                      </div>
-                                    </td>
-                                    <td className="py-2.5 px-3 text-center">
-                                      <input
-                                        type="number"
-                                        min="0"
-                                        value={row.budget}
-                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'budget', e.target.value)}
-                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                                      />
-                                    </td>
-                                    <td className="py-2.5 px-3 text-center">
-                                      <input
-                                        type="number"
-                                        min="0"
-                                        value={row.actual}
-                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'actual', e.target.value)}
-                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                                      />
-                                    </td>
-                                    <td className="py-2.5 px-3 text-center">
-                                      <input
-                                        type="number"
-                                        min="0"
-                                        value={row.pendingJoin}
-                                        onChange={(e) => handleUpdateManpowerField(row.mpId, 'pendingJoin', e.target.value)}
-                                        className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
-                                      />
-                                    </td>
-                                    <td className="py-3 px-3 text-center font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
-                                      {row.activeOpenings}
-                                    </td>
-                                    <td className="py-3 px-3 text-center font-bold tabular-nums">
-                                      {isOver ? (
-                                        <div className="inline-flex items-center gap-1.5">
-                                          <span className="text-slate-500 dark:text-slate-400">0%</span>
-                                          <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">
-                                            เกิน +{row.overHeadcount}
-                                          </span>
-                                        </div>
-                                      ) : (
-                                        <span className={row.vacancyRate > 15 ? 'text-rose-600' : row.vacancyRate > 5 ? 'text-amber-600' : 'text-emerald-600'}>
-                                          {row.vacancyRate}%
-                                        </span>
-                                      )}
-                                    </td>
-                                    <td className="py-3 px-4 min-w-[140px]">
-                                      <div className="flex items-center gap-2">
-                                        <div className="flex-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
-                                          <div
-                                            className={`h-full rounded-full ${fillPct > 100 ? 'bg-rose-500' : fillPct >= 95 ? 'bg-emerald-500' : fillPct >= 80 ? 'bg-blue-500' : 'bg-amber-500'}`}
-                                            style={{ width: `${Math.min(100, fillPct)}%` }}
-                                          />
-                                        </div>
-                                        <span className={`text-[10px] font-bold tabular-nums w-10 text-right ${fillPct > 100 ? 'text-rose-600 dark:text-rose-400' : ''}`}>
-                                          {fillPct}%
-                                        </span>
-                                      </div>
-                                    </td>
-                                  </tr>
-                                );
-                              })
-                            )}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-
                   {/* TAB 4: ACTION TRACKER */}
                   {activeTab === 'tracker' && (
                     <div className="space-y-4">
@@ -2840,6 +2750,11 @@
                                         <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">{r.reqId}</span>
                                         <span>•</span>
                                         <span className="truncate">{r.fgName}</span>
+                                        {hrbpMap[r.buName] && (
+                                          <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">
+                                            👤 {hrbpMap[r.buName]}
+                                          </span>
+                                        )}
                                         {r._isOutOfBudget && (
                                           <span className="px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 font-bold">นอกงบ</span>
                                         )}
