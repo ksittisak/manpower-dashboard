@@ -36,6 +36,9 @@
   <!-- SheetJS (xlsx) CDN -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
+  <!-- PptxGenJS CDN for PowerPoint (.pptx) Report Generation -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
   <!-- Cloud Database & Auth SDK (ESM Bridge for Real-Time Multi-User Sync + Email/Password Login) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -188,7 +191,12 @@
     // =========================================================================
     // 1. CONSTANTS, VERSION & SELF-HOSTING SECURITY CONFIG
     // =========================================================================
-    const APP_VERSION = 'v2.6 Emerald Gold';
+    const APP_VERSION = 'v2.9 PPTX Export';
+    const DEVELOPER_CREDIT = 'HRBP Strategic Function';
+    const CPF_LOGO_SOURCES = [
+      './Charoen_Pokphand_Foods_logo.svg.png',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/CPF_Logo.svg',
+    ];
 
     // สำหรับ Deploy บน GitHub Pages / Netlify เพื่อ Embed ใน Google Sites:
     // ให้นำค่า firebaseConfig จากโปรเจกต์ของคุณมาวางแทนคำว่า null ด้านล่างนี้
@@ -441,6 +449,7 @@
           offered: Math.max(0, parseInt(pickField(r, ['offered', 'offer', 'offers']), 10) || 0),
           owner: cleanVal(pickField(r, ['owner', 'blocker owner', 'ผู้รับผิดชอบ'])) || 'Recruiter',
           blocker: cleanVal(pickField(r, ['blocker', 'blocker / next action', 'next action', 'คอขวด'])),
+          remark: cleanVal(pickField(r, ['remark note', 'remark', 'note', 'notes', 'หมายเหตุ'])),
           customSla: parsedCustomSla,
         });
       });
@@ -458,7 +467,8 @@
         const fgCode = cleanVal(pickField(r, ['function group code', 'fg code']));
         const budget = Math.max(0, parseInt(pickField(r, ['budget hc', 'budgeted hc', 'budget', 'plan', 'แผนกำลังคน']), 10) || 0);
         const actual = Math.max(0, parseInt(pickField(r, ['actual hc', 'actual', 'onboard', 'กำลังคนจริง']), 10) || 0);
-        const pendingJoin = Math.max(0, parseInt(pickField(r, ['pending join', 'offer accepted', 'รอเริ่มงาน']), 10) || 0);
+        const pendingJoin = Math.max(0, parseInt(pickField(r, ['pending join (รอเริ่มงาน)', 'รอเริ่มงาน (pending join)', 'pending join', 'offer accepted', 'รอเริ่มงาน', 'พนักงานที่กำลังมาเริ่มงาน', 'กำลังมาเริ่มงาน']), 10) || 0);
+        const remark = cleanVal(pickField(r, ['remark note', 'remark', 'note', 'notes', 'หมายเหตุ']));
         results.push({
           id: sanitizeDocId(`mp_${buName}_${fgName}`),
           buName,
@@ -467,6 +477,7 @@
           budget,
           actual,
           pendingJoin,
+          remark,
         });
       });
       return results;
@@ -518,6 +529,8 @@
       // Modals & Toasts
       const [showSlaModal, setShowSlaModal] = useState(false);
       const [showHrbpModal, setShowHrbpModal] = useState(false);
+      const [showPptxModal, setShowPptxModal] = useState(false);
+      const [isExportingPptx, setIsExportingPptx] = useState(false);
       const [showReqUploadModal, setShowReqUploadModal] = useState(false);
       const [showManpowerModal, setShowManpowerModal] = useState(false);
       const [showClearModal, setShowClearModal] = useState(false);
@@ -852,6 +865,7 @@
             budget: Number(m.budget) || 0,
             actual: Number(m.actual) || 0,
             pendingJoin: Number(m.pendingJoin) || 0,
+            remark: m.remark || '',
             inPlan: true,
             activeOpenings: 0,
             outOfBudgetOpenings: 0,
@@ -873,6 +887,7 @@
               budget: 0,
               actual: 0,
               pendingJoin: 0,
+              remark: '',
               inPlan: false,
               activeOpenings: 0,
               outOfBudgetOpenings: 0,
@@ -1024,7 +1039,7 @@
           if (meetingMode && r._traffic !== 'overdue' && r._traffic !== 'at_risk') return false;
           if (ownerFilter !== 'ALL' && r.owner !== ownerFilter) return false;
           if (q) {
-            const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r.buName} ${hrbpMap[r.buName] || ''} ${r.divName} ${r.blocker} ${r.owner} ${r.positionNumber}`.toLowerCase();
+            const hay = `${r.reqId} ${r.jobTitle} ${r.fgName} ${r.buName} ${hrbpMap[r.buName] || ''} ${r.divName} ${r.blocker} ${r.remark || ''} ${r.owner} ${r.positionNumber}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1193,11 +1208,11 @@
 
         insights.push({
           icon: '📈',
-          title: 'คาดการณ์ Vacancy หลังผู้สมัครเริ่มงานครบ',
+          title: 'คาดการณ์ Vacancy หลังพนักงานรอเริ่มงานเข้าทำงานครบ',
           body: kpis.budget > 0
             ? kpis.postJoinNetGap < 0
-              ? `ปัจจุบัน Actual ${kpis.actual}/${kpis.budget} คน และมี Pending Join ${kpis.pendingJoin} คน รวมแล้วเกินแผนสุทธิ +${Math.abs(kpis.postJoinNetGap)} คน`
-              : `ปัจจุบัน Actual ${kpis.actual}/${kpis.budget} คน และมี Pending Join ${kpis.pendingJoin} คน เมื่อเริ่มงานครบจะเหลือช่องว่างตามแผน ${kpis.postJoinVacancy}%`
+              ? `ปัจจุบัน Actual ${kpis.actual}/${kpis.budget} คน และมีพนักงานรอเริ่มงาน (Pending Join) ${kpis.pendingJoin} คน รวมแล้วเกินแผนสุทธิ +${Math.abs(kpis.postJoinNetGap)} คน`
+              : `ปัจจุบัน Actual ${kpis.actual}/${kpis.budget} คน และมีพนักงานรอเริ่มงาน (Pending Join) ${kpis.pendingJoin} คน เมื่อเข้าเริ่มงานครบจะเหลือช่องว่างตามแผน ${kpis.postJoinVacancy}%`
             : 'อัปโหลดหรือตั้งค่าแผนกำลังคน (Budget HC) เพื่อคำนวณ Vacancy Rate อัตโนมัติ',
           tone: kpis.postJoinNetGap < 0 ? 'rose' : 'emerald',
         });
@@ -1260,6 +1275,7 @@
                     interviewed: item.interviewed || prev.interviewed || 0,
                     offered: item.offered || prev.offered || 0,
                     blocker: item.blocker || prev.blocker || '',
+                    remark: item.remark || prev.remark || '',
                     customSla: item.customSla !== null ? item.customSla : (prev.customSla ?? null),
                     updatedBy: actor,
                     updatedAt: nowIso,
@@ -1362,6 +1378,7 @@
 
             const nowIso = new Date().toISOString();
             const actor = getActorLabel();
+            const existingMpById = new Map(manpower.map((x) => [x.id, x]));
 
             if (isCloudActive) {
               const fb = window.__FB__;
@@ -1372,10 +1389,11 @@
               }
               parsedMp.forEach((m) => {
                 const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
+                const prev = mode === 'merge' ? existingMpById.get(mpId) : null;
                 ops.push({
                   type: 'set',
                   ref: fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', mpId),
-                  data: { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso },
+                  data: { ...m, id: mpId, remark: m.remark || prev?.remark || '', updatedBy: actor, updatedAt: nowIso },
                 });
               });
               await commitChunkedOperations(ops);
@@ -1385,7 +1403,8 @@
                 const nextMap = new Map(mode === 'replace' ? [] : prev.map((x) => [x.id, x]));
                 parsedMp.forEach((m) => {
                   const mpId = sanitizeDocId(`mp_${m.buName}_${m.fgName}`);
-                  nextMap.set(mpId, { ...m, id: mpId, updatedBy: actor, updatedAt: nowIso });
+                  const old = mode === 'merge' ? nextMap.get(mpId) : null;
+                  nextMap.set(mpId, { ...m, id: mpId, remark: m.remark || old?.remark || '', updatedBy: actor, updatedAt: nowIso });
                 });
                 const nextList = Array.from(nextMap.values());
                 writeLocalJson(LOCAL_STORAGE_KEYS.MP, nextList);
@@ -1424,6 +1443,7 @@
             budget: u.activeOpenings,
             actual: 0,
             pendingJoin: 0,
+            remark: '',
             updatedBy: actor,
             updatedAt: nowIso,
           }));
@@ -1466,6 +1486,7 @@
             budget: auditRow.activeOpenings,
             actual: 0,
             pendingJoin: 0,
+            remark: '',
             updatedBy: getActorLabel(),
             updatedAt: new Date().toISOString(),
           };
@@ -1501,11 +1522,11 @@
           'Immediate Organisation', 'Job Grade Code', 'Job Start Date',
           'Number of Openings', 'Position Number', 'Reason for hiring (เหตุผลที่ขอว่าจ้าง)',
           'Requisition Status', 'Replacement for whom',
-          'Job Title', 'Job Level', 'Stage', 'Applicants', 'Interviewed', 'Offered', 'Owner', 'Blocker', 'Custom SLA',
+          'Job Title', 'Job Level', 'Stage', 'Applicants', 'Interviewed', 'Offered', 'Owner', 'Blocker', 'Remark Note', 'Custom SLA',
         ]];
         const mpHeaders = [[
           'Business Unit Name', 'Function Group Code', 'Function Group Name',
-          'Budget HC', 'Actual HC', 'Pending Join',
+          'Budget HC', 'Actual HC', 'Pending Join (รอเริ่มงาน)', 'Remark Note',
         ]];
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(reqHeaders), 'Job Requisition');
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mpHeaders), 'Manpower');
@@ -1517,7 +1538,7 @@
         const wb = XLSX.utils.book_new();
         const mpHeaders = [[
           'Business Unit Name', 'Function Group Code', 'Function Group Name',
-          'Budget HC', 'Actual HC', 'Pending Join',
+          'Budget HC', 'Actual HC', 'Pending Join (รอเริ่มงาน)', 'Remark Note',
         ]];
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mpHeaders), 'Manpower');
         XLSX.writeFile(wb, 'Template_Manpower_Plan.xlsx');
@@ -1557,6 +1578,7 @@
           'Offered': r.offered,
           'Owner': r.owner,
           'Blocker': r.blocker,
+          'Remark Note': r.remark || '',
           'Custom SLA': r.customSla ?? '',
         }));
 
@@ -1567,7 +1589,8 @@
           'Function Group Name': m.fgName,
           'Budget HC': m.budget,
           'Actual HC': m.actual,
-          'Pending Join': m.pendingJoin,
+          'Pending Join (รอเริ่มงาน)': m.pendingJoin,
+          'Remark Note': m.remark || '',
         }));
 
         const auditData = allAuditRows.map((a) => ({
@@ -1576,13 +1599,14 @@
           'Function Group Name': a.fgName,
           'Budget HC': a.budget,
           'Actual HC': a.actual,
-          'Pending Join': a.pendingJoin,
-          'Net Gap (Budget - Actual - Pending)': a.inPlan ? a.netGap : 'N/A',
+          'Pending Join (รอเริ่มงาน)': a.pendingJoin,
+          'Net Gap (Budget - Actual - Pending Join)': a.inPlan ? a.netGap : 'N/A',
           'Over-Headcount': a.inPlan ? a.overHeadcount : 0,
           'Active Open Reqs': a.activeOpenings,
           'Total Variance': a.inPlan ? a.variance : a.activeOpenings,
           'Audit Status': a.auditStatus,
           'Out-of-Budget Reqs': a.outOfBudgetOpenings,
+          'Remark Note': a.remark || '',
         }));
 
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(reqData), 'Job Requisition');
@@ -1590,6 +1614,469 @@
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(auditData), 'Audit_Req_vs_Manpower');
         XLSX.writeFile(wb, `Manpower_Recruitment_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
         addToast('ส่งออกรายงาน Excel 3 ชีตเรียบร้อยแล้ว');
+      };
+
+      const getCurrentScopeLabel = () => {
+        const parts = [];
+        if (selectedHRBP !== 'ALL') {
+          parts.push(selectedHRBP === '__UNASSIGNED__' ? 'HRBP: ยังไม่ระบุ' : `HRBP: ${selectedHRBP}`);
+        }
+        if (selectedBUs.length === 1) {
+          parts.push(`BU: ${selectedBUs[0]}`);
+        } else if (selectedBUs.length > 1) {
+          parts.push(`BU: ${selectedBUs.slice(0, 2).join(', ')}${selectedBUs.length > 2 ? ` (+${selectedBUs.length - 2})` : ''}`);
+        }
+        if (selectedFG !== 'ALL') {
+          parts.push(`หน่วยงาน: ${selectedFG}`);
+        }
+        return parts.length > 0 ? parts.join(' | ') : 'ทุกหน่วยงาน (All Business Units)';
+      };
+
+      const handleExportPowerPoint = async ({
+        includeExec = true,
+        includeManpower = true,
+        includeTracker = true,
+        onlyRiskReqs = false,
+      } = {}) => {
+        if (!window.PptxGenJS) {
+          addToast('ไลบรารีสร้าง PowerPoint ยังโหลดไม่เสร็จ กรุณารอสักครู่แล้วลองใหม่', 'error');
+          return;
+        }
+        setIsExportingPptx(true);
+        try {
+          const pptx = new window.PptxGenJS();
+          pptx.layout = 'LAYOUT_16x9';
+          pptx.author = DEVELOPER_CREDIT;
+          pptx.company = 'CPF';
+          pptx.title = `Manpower & Recruitment Report - ${getCurrentScopeLabel()}`;
+
+          const C = {
+            emeraldDark: '064E3B',
+            emerald: '047857',
+            emeraldLight: 'ECFDF5',
+            gold: 'B45309',
+            goldSoft: 'FEF3C7',
+            goldLine: 'D9AF52',
+            bg: 'F6F9F6',
+            white: 'FFFFFF',
+            textDark: '0F172A',
+            textMuted: '64748B',
+            rose: 'BE123C',
+            roseBg: 'FFE4E6',
+            amber: 'B45309',
+            amberBg: 'FEF3C7',
+            violet: '6D28D9',
+            violetBg: 'EDE9FE',
+            border: 'E2E8F0',
+          };
+          const FONT = 'Tahoma';
+          const scopeLabel = getCurrentScopeLabel();
+          const reportDate = new Date().toLocaleDateString('th-TH', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          });
+
+          const addSlideChrome = (slide, title, subtitle) => {
+            slide.background = { color: C.bg };
+            // Top Emerald Header Bar
+            slide.addShape(pptx.ShapeType.rect, {
+              x: 0, y: 0, w: 10, h: 0.78,
+              fill: { color: C.emeraldDark },
+              line: { color: C.emeraldDark, pt: 0 },
+            });
+            // Gold Accent Line
+            slide.addShape(pptx.ShapeType.rect, {
+              x: 0, y: 0.78, w: 10, h: 0.05,
+              fill: { color: C.goldLine },
+              line: { color: C.goldLine, pt: 0 },
+            });
+            slide.addText(title, {
+              x: 0.4, y: 0.1, w: 6.8, h: 0.36,
+              fontSize: 16, bold: true, color: C.white, fontFace: FONT,
+            });
+            slide.addText(subtitle, {
+              x: 0.4, y: 0.44, w: 7.2, h: 0.28,
+              fontSize: 9.5, color: 'D1FAE5', fontFace: FONT,
+            });
+            slide.addText(`วันที่ ${reportDate}`, {
+              x: 7.7, y: 0.14, w: 1.9, h: 0.25,
+              fontSize: 9, bold: true, color: 'FDE68A', align: 'right', fontFace: FONT,
+            });
+            slide.addText(APP_VERSION, {
+              x: 7.7, y: 0.40, w: 1.9, h: 0.24,
+              fontSize: 8.5, color: 'A7F3D0', align: 'right', fontFace: FONT,
+            });
+            // Footer
+            slide.addText(`CPF Manpower & Recruitment Command Center  |  ขอบเขต: ${scopeLabel}`, {
+              x: 0.4, y: 5.32, w: 6.4, h: 0.24,
+              fontSize: 8, color: C.textMuted, fontFace: FONT,
+            });
+            slide.addText(`Developed by ${DEVELOPER_CREDIT}`, {
+              x: 6.9, y: 5.32, w: 2.7, h: 0.24,
+              fontSize: 8, bold: true, color: C.emerald, align: 'right', fontFace: FONT,
+            });
+          };
+
+          // -----------------------------------------------------------------
+          // SLIDE 1: EXECUTIVE SUMMARY, KPIs, SMART INSIGHTS & FUNNEL
+          // -----------------------------------------------------------------
+          if (includeExec) {
+            const s1 = pptx.addSlide();
+            addSlideChrome(
+              s1,
+              'Executive Summary: Manpower & Recruitment',
+              `ขอบเขตรายงาน: ${scopeLabel}`
+            );
+
+            // 5 KPI Cards
+            const kpiCards = [
+              {
+                label: 'Budgeted HC',
+                val: String(kpis.budget),
+                sub: 'แผนกำลังคนอนุมัติ',
+                accent: C.emeraldDark,
+              },
+              {
+                label: 'Actual HC',
+                val: String(kpis.actual),
+                sub: kpis.totalOverHeadcount > 0 ? `เกินแผน +${kpis.totalOverHeadcount} คน` : 'ปฏิบัติงานจริง',
+                accent: kpis.totalOverHeadcount > 0 ? C.rose : C.emerald,
+              },
+              {
+                label: 'รอเริ่มงาน (Pending)',
+                val: String(kpis.pendingJoin),
+                sub: 'พนักงานกำลังมาเริ่มงาน',
+                accent: '059669',
+              },
+              {
+                label: 'Active Open Req',
+                val: String(kpis.activeOpenings),
+                sub: `เกิน SLA ${kpis.overdueCount} รายการ`,
+                accent: C.gold,
+              },
+              {
+                label: 'Vacancy Rate',
+                val: `${kpis.vacancyRate}%`,
+                sub: kpis.postJoinNetGap < 0
+                  ? `หลังเริ่มงาน เกิน +${Math.abs(kpis.postJoinNetGap)}`
+                  : `หลังเริ่มงาน ~${kpis.postJoinVacancy}%`,
+                accent: kpis.vacancyRate > 15 || kpis.postJoinNetGap < 0 ? C.rose : C.gold,
+              },
+            ];
+
+            kpiCards.forEach((c, idx) => {
+              const x = 0.4 + idx * 1.88;
+              s1.addShape(pptx.ShapeType.roundRect, {
+                x, y: 1.0, w: 1.76, h: 1.08,
+                rectRadius: 0.08,
+                fill: { color: C.white },
+                line: { color: C.goldLine, pt: 0.75 },
+              });
+              s1.addShape(pptx.ShapeType.rect, {
+                x: x + 0.08, y: 1.04, w: 1.6, h: 0.05,
+                fill: { color: c.accent },
+                line: { color: c.accent, pt: 0 },
+              });
+              s1.addText(c.label, {
+                x: x + 0.1, y: 1.14, w: 1.56, h: 0.24,
+                fontSize: 8.5, bold: true, color: C.textMuted, fontFace: FONT,
+              });
+              s1.addText(c.val, {
+                x: x + 0.1, y: 1.38, w: 1.56, h: 0.4,
+                fontSize: 20, bold: true, color: c.accent, fontFace: FONT,
+              });
+              s1.addText(c.sub, {
+                x: x + 0.1, y: 1.8, w: 1.56, h: 0.22,
+                fontSize: 7.5, color: C.textMuted, fontFace: FONT,
+              });
+            });
+
+            // Left Panel: Smart Executive Insights
+            s1.addShape(pptx.ShapeType.roundRect, {
+              x: 0.4, y: 2.24, w: 5.5, h: 2.94,
+              rectRadius: 0.08,
+              fill: { color: C.white },
+              line: { color: C.border, pt: 0.75 },
+            });
+            s1.addText('ประเด็นวิเคราะห์สำคัญ (Smart Executive Insights)', {
+              x: 0.56, y: 2.34, w: 5.2, h: 0.28,
+              fontSize: 11, bold: true, color: C.emeraldDark, fontFace: FONT,
+            });
+
+            smartInsights.slice(0, 4).forEach((ins, idx) => {
+              const iy = 2.68 + idx * 0.6;
+              const isAlert = ins.tone === 'rose';
+              s1.addShape(pptx.ShapeType.roundRect, {
+                x: 0.56, y: iy, w: 5.18, h: 0.52,
+                rectRadius: 0.06,
+                fill: { color: isAlert ? C.roseBg : C.emeraldLight },
+                line: { color: isAlert ? 'FDA4AF' : 'A7F3D0', pt: 0.5 },
+              });
+              s1.addText(`${ins.title}`, {
+                x: 0.68, y: iy + 0.04, w: 4.94, h: 0.2,
+                fontSize: 8.5, bold: true, color: isAlert ? C.rose : C.emeraldDark, fontFace: FONT,
+              });
+              s1.addText(ins.body, {
+                x: 0.68, y: iy + 0.24, w: 4.94, h: 0.25,
+                fontSize: 7.8, color: C.textDark, fontFace: FONT,
+              });
+            });
+
+            // Right Panel: Funnel & Audit Summary
+            s1.addShape(pptx.ShapeType.roundRect, {
+              x: 6.08, y: 2.24, w: 3.52, h: 2.94,
+              rectRadius: 0.08,
+              fill: { color: C.white },
+              line: { color: C.border, pt: 0.75 },
+            });
+            s1.addText('Recruitment Funnel & สถานะคอขวด', {
+              x: 6.24, y: 2.34, w: 3.2, h: 0.28,
+              fontSize: 11, bold: true, color: C.emeraldDark, fontFace: FONT,
+            });
+
+            const funnelItems = [
+              { label: 'ใบสมัครทั้งหมด (Applicants)', val: kpis.totalApplicants, pct: 100, color: C.emerald },
+              { label: `สัมภาษณ์แล้ว (${kpis.interviewConv}%)`, val: kpis.totalInterviewed, pct: kpis.totalApplicants > 0 ? Math.max(8, kpis.interviewConv) : 0, color: C.gold },
+              { label: `Offer แล้ว (${kpis.offerConv}%)`, val: kpis.totalOffered, pct: kpis.totalApplicants > 0 ? Math.max(8, Math.round((kpis.totalOffered / kpis.totalApplicants) * 100)) : 0, color: '059669' },
+            ];
+            funnelItems.forEach((f, i) => {
+              const fy = 2.7 + i * 0.44;
+              s1.addText(f.label, {
+                x: 6.24, y: fy, w: 2.4, h: 0.2,
+                fontSize: 8.5, bold: true, color: C.textDark, fontFace: FONT,
+              });
+              s1.addText(String(f.val), {
+                x: 8.65, y: fy, w: 0.75, h: 0.2,
+                fontSize: 9, bold: true, color: f.color, align: 'right', fontFace: FONT,
+              });
+              s1.addShape(pptx.ShapeType.roundRect, {
+                x: 6.24, y: fy + 0.21, w: 3.16, h: 0.14,
+                rectRadius: 0.05,
+                fill: { color: 'E2E8F0' },
+                line: { color: 'E2E8F0', pt: 0 },
+              });
+              if (f.pct > 0) {
+                s1.addShape(pptx.ShapeType.roundRect, {
+                  x: 6.24, y: fy + 0.21, w: Math.max(0.18, (3.16 * Math.min(100, f.pct)) / 100), h: 0.14,
+                  rectRadius: 0.05,
+                  fill: { color: f.color },
+                  line: { color: f.color, pt: 0 },
+                });
+              }
+            });
+
+            // Bottleneck & Audit mini boxes
+            const miniStats = [
+              { label: 'ค้างที่ Hiring Manager', val: `${kpis.hmBottlenecks} Req`, bg: C.roseBg, col: C.rose, x: 6.24, y: 4.12 },
+              { label: 'ค้างที่ Recruiter', val: `${kpis.recBottlenecks} Req`, bg: C.amberBg, col: C.amber, x: 7.88, y: 4.12 },
+              { label: 'หน่วยงานเกินแผน', val: `${kpis.overBudgetGroups} หน่วย`, bg: C.roseBg, col: C.rose, x: 6.24, y: 4.64 },
+              { label: 'ยังไม่เปิด Req ครบ', val: `${kpis.missingReqGroups} หน่วย`, bg: C.emeraldLight, col: C.emeraldDark, x: 7.88, y: 4.64 },
+            ];
+            miniStats.forEach((m) => {
+              s1.addShape(pptx.ShapeType.roundRect, {
+                x: m.x, y: m.y, w: 1.52, h: 0.44,
+                rectRadius: 0.06,
+                fill: { color: m.bg },
+                line: { color: m.bg, pt: 0 },
+              });
+              s1.addText(m.label, {
+                x: m.x + 0.08, y: m.y + 0.04, w: 1.36, h: 0.16,
+                fontSize: 7.2, bold: true, color: C.textMuted, fontFace: FONT,
+              });
+              s1.addText(m.val, {
+                x: m.x + 0.08, y: m.y + 0.20, w: 1.36, h: 0.2,
+                fontSize: 10.5, bold: true, color: m.col, fontFace: FONT,
+              });
+            });
+          }
+
+          // -----------------------------------------------------------------
+          // SLIDE 2+: MANPOWER SNAPSHOT & AUDIT (PAGINATED)
+          // -----------------------------------------------------------------
+          if (includeManpower) {
+            const rowsToExport = filteredAuditRows;
+            const PAGE_SIZE = 10;
+            const totalPages = Math.max(1, Math.ceil(rowsToExport.length / PAGE_SIZE));
+
+            const auditStatusText = {
+              over_budget: { text: 'เกินแผน', color: C.rose, fill: C.roseBg },
+              missing_req: { text: 'เปิดไม่ครบ', color: C.amber, fill: C.amberBg },
+              matched: { text: 'ตรงตามแผน', color: C.emeraldDark, fill: C.emeraldLight },
+              unmapped: { text: 'ไม่อยู่ในแผน', color: C.violet, fill: C.violetBg },
+            };
+
+            for (let p = 0; p < totalPages; p++) {
+              const slide = pptx.addSlide();
+              addSlideChrome(
+                slide,
+                `Manpower Snapshot & Audit เทียบแผน${totalPages > 1 ? ` (${p + 1}/${totalPages})` : ''}`,
+                `ขอบเขต: ${scopeLabel}  •  รวม ${rowsToExport.length} หน่วยงาน`
+              );
+
+              const chunk = rowsToExport.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
+              const tableRows = [
+                [
+                  { text: 'Function Group / BU', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'left' } },
+                  { text: 'Budget', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Actual', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'รอเริ่มงาน', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Net Gap', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Open Req', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'สถานะ', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Remark Note', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'left' } },
+                ],
+              ];
+
+              chunk.forEach((row, idx) => {
+                const bg = idx % 2 === 0 ? C.white : 'F8FAFC';
+                const st = auditStatusText[row.auditStatus] || auditStatusText.matched;
+                tableRows.push([
+                  { text: `${row.fgName}\n(${row.buName})`, options: { fill: { color: bg }, color: C.textDark, fontSize: 7.5 } },
+                  { text: row.inPlan ? String(row.budget) : '—', options: { fill: { color: bg }, align: 'center', bold: true } },
+                  { text: row.inPlan ? String(row.actual) : '—', options: { fill: { color: bg }, align: 'center' } },
+                  { text: row.inPlan ? String(row.pendingJoin) : '—', options: { fill: { color: bg }, align: 'center', color: C.emerald } },
+                  {
+                    text: !row.inPlan ? '—' : row.netGap < 0 ? `${row.netGap} (เกิน)` : String(row.netGap),
+                    options: { fill: { color: bg }, align: 'center', bold: true, color: row.netGap < 0 ? C.rose : C.textDark },
+                  },
+                  { text: String(row.activeOpenings), options: { fill: { color: bg }, align: 'center', bold: true, color: C.emeraldDark } },
+                  { text: st.text, options: { fill: { color: st.fill }, color: st.color, align: 'center', bold: true } },
+                  { text: row.remark || '—', options: { fill: { color: bg }, color: C.textMuted, fontSize: 7.5 } },
+                ]);
+              });
+
+              // Add Total Row on last page
+              if (p === totalPages - 1 && mpSummary.count > 0) {
+                tableRows.push([
+                  { text: `รวมทั้งหมดในแผน (${mpSummary.count} หน่วยงาน)`, options: { bold: true, fill: { color: C.goldSoft }, color: C.emeraldDark } },
+                  { text: String(mpSummary.budget), options: { bold: true, fill: { color: C.goldSoft }, align: 'center' } },
+                  { text: String(mpSummary.actual), options: { bold: true, fill: { color: C.goldSoft }, align: 'center' } },
+                  { text: String(mpSummary.pendingJoin), options: { bold: true, fill: { color: C.goldSoft }, align: 'center', color: C.emerald } },
+                  { text: String(mpSummary.netGap), options: { bold: true, fill: { color: C.goldSoft }, align: 'center', color: mpSummary.netGap < 0 ? C.rose : C.emeraldDark } },
+                  { text: String(mpSummary.activeOpenings), options: { bold: true, fill: { color: C.goldSoft }, align: 'center', color: C.emeraldDark } },
+                  { text: `Fill ${mpSummary.fillPct}%`, options: { bold: true, fill: { color: C.goldSoft }, align: 'center', color: C.gold } },
+                  { text: mpSummary.overHeadcount > 0 ? `เกินแผนสะสม +${mpSummary.overHeadcount} คน` : '—', options: { bold: true, fill: { color: C.goldSoft }, color: mpSummary.overHeadcount > 0 ? C.rose : C.textMuted, fontSize: 7.5 } },
+                ]);
+              }
+
+              slide.addTable(tableRows, {
+                x: 0.35, y: 0.96, w: 9.3,
+                colW: [2.45, 0.65, 0.65, 0.72, 0.75, 0.72, 0.96, 2.4],
+                fontSize: 8,
+                fontFace: FONT,
+                border: { pt: 0.5, color: C.border },
+                valign: 'middle',
+                margin: [3, 4, 3, 4],
+              });
+            }
+          }
+
+          // -----------------------------------------------------------------
+          // SLIDE 3+: RECRUITMENT ACTION TRACKER (PAGINATED)
+          // -----------------------------------------------------------------
+          if (includeTracker) {
+            const trackerList = onlyRiskReqs
+              ? filteredReqs.filter((r) => r._traffic === 'overdue' || r._traffic === 'at_risk')
+              : filteredReqs;
+            const PAGE_SIZE = 9;
+            const totalPages = Math.max(1, Math.ceil(trackerList.length / PAGE_SIZE));
+
+            const trafficText = {
+              overdue: { text: 'เกินเป้า', color: C.rose, fill: C.roseBg },
+              at_risk: { text: 'เฝ้าระวัง', color: C.amber, fill: C.amberBg },
+              on_track: { text: 'ตามแผน', color: C.emeraldDark, fill: C.emeraldLight },
+              closed: { text: 'ปิดแล้ว', color: C.textMuted, fill: 'F1F5F9' },
+            };
+
+            for (let p = 0; p < totalPages; p++) {
+              const slide = pptx.addSlide();
+              addSlideChrome(
+                slide,
+                `Recruitment Action Tracker${onlyRiskReqs ? ' (เฉพาะจุดเสี่ยง)' : ''}${totalPages > 1 ? ` (${p + 1}/${totalPages})` : ''}`,
+                `ขอบเขต: ${scopeLabel}  •  รวม ${trackerList.length} ตำแหน่ง`
+              );
+
+              if (trackerList.length === 0) {
+                slide.addShape(pptx.ShapeType.roundRect, {
+                  x: 1.5, y: 2.1, w: 7.0, h: 1.4,
+                  rectRadius: 0.1,
+                  fill: { color: C.white },
+                  line: { color: C.goldLine, pt: 1 },
+                });
+                slide.addText('ไม่พบรายการตำแหน่งงานในเงื่อนไขที่เลือก', {
+                  x: 1.5, y: 2.55, w: 7.0, h: 0.5,
+                  fontSize: 13, bold: true, color: C.emeraldDark, align: 'center', fontFace: FONT,
+                });
+                break;
+              }
+
+              const chunk = trackerList.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
+              const tableRows = [
+                [
+                  { text: 'Req ID / ตำแหน่ง', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'left' } },
+                  { text: 'Function Group', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'left' } },
+                  { text: 'ขั้นตอน', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'สมัคร/สัมภาษณ์/Offer', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Aging / SLA', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'สถานะ', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'center' } },
+                  { text: 'Owner & คอขวด / Remark', options: { bold: true, color: C.white, fill: { color: C.emeraldDark }, align: 'left' } },
+                ],
+              ];
+
+              chunk.forEach((r, idx) => {
+                const bg = idx % 2 === 0 ? C.white : 'F8FAFC';
+                const tr = trafficText[r._traffic] || trafficText.on_track;
+                const stageLabel = r.stage === 'Pending Join' ? 'รอเริ่มงาน' : r.stage;
+                const noteText = [
+                  r.owner ? `[${r.owner}]` : '',
+                  r.blocker || '',
+                  r.remark ? `หมายเหตุ: ${r.remark}` : '',
+                ].filter(Boolean).join(' ');
+
+                tableRows.push([
+                  { text: `${r.jobTitle}\n(${r.reqId})`, options: { fill: { color: bg }, color: C.textDark, fontSize: 7.5, bold: true } },
+                  { text: r.fgName || '—', options: { fill: { color: bg }, color: C.textMuted, fontSize: 7.5 } },
+                  { text: stageLabel, options: { fill: { color: bg }, align: 'center', fontSize: 7.5 } },
+                  { text: `${r.applicants} / ${r.interviewed} / ${r.offered}`, options: { fill: { color: bg }, align: 'center', bold: true, color: C.emeraldDark } },
+                  { text: `${r._aging} / ${r._effectiveSla} วัน`, options: { fill: { color: bg }, align: 'center', bold: true } },
+                  { text: tr.text, options: { fill: { color: tr.fill }, color: tr.color, align: 'center', bold: true } },
+                  { text: noteText || '—', options: { fill: { color: bg }, color: C.textDark, fontSize: 7.3 } },
+                ]);
+              });
+
+              slide.addTable(tableRows, {
+                x: 0.35, y: 0.96, w: 9.3,
+                colW: [2.05, 1.45, 0.85, 1.05, 0.85, 0.78, 2.27],
+                fontSize: 8,
+                fontFace: FONT,
+                border: { pt: 0.5, color: C.border },
+                valign: 'middle',
+                margin: [3, 4, 3, 4],
+              });
+            }
+          }
+
+          const safeScope = sanitizeDocId(
+            selectedFG !== 'ALL'
+              ? selectedFG
+              : selectedBUs.length === 1
+              ? selectedBUs[0]
+              : selectedHRBP !== 'ALL'
+              ? `HRBP_${selectedHRBP}`
+              : 'All_BU'
+          ).slice(0, 40);
+
+          const fileName = `Manpower_Report_${safeScope}_${new Date().toISOString().slice(0, 10)}.pptx`;
+          await pptx.writeFile({ fileName });
+          setShowPptxModal(false);
+          addToast(`สร้างไฟล์ PowerPoint (${fileName}) เรียบร้อยแล้ว`);
+        } catch (err) {
+          console.error('PPTX export error:', err);
+          addToast('เกิดข้อผิดพลาดในการสร้างไฟล์ PowerPoint', 'error');
+        } finally {
+          setIsExportingPptx(false);
+        }
       };
 
       const handleClearAllData = async () => {
@@ -1712,12 +2199,45 @@
         }
       };
 
+      const handleUpdateManpowerRemarkLocal = (id, text) => {
+        setManpower((prev) => {
+          const next = prev.map((m) => (m.id === id ? { ...m, remark: text } : m));
+          if (!isCloudActive) writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+          return next;
+        });
+      };
+
+      const handleCommitManpowerRemark = async (id, text) => {
+        const cleanText = String(text || '').trim();
+        setManpower((prev) => {
+          const next = prev.map((m) => (m.id === id ? { ...m, remark: cleanText } : m));
+          if (!isCloudActive) writeLocalJson(LOCAL_STORAGE_KEYS.MP, next);
+          return next;
+        });
+        if (isCloudActive) {
+          try {
+            setCloudStatus('saving');
+            const fb = window.__FB__;
+            await fb.updateDoc(fb.doc(db, 'artifacts', appId, 'public', 'data', 'manpower', id), {
+              remark: cleanText,
+              updatedBy: getActorLabel(),
+              updatedAt: new Date().toISOString(),
+            });
+            setCloudStatus('synced');
+          } catch (err) {
+            console.error('Update manpower remark error:', err);
+            setCloudStatus('error');
+          }
+        }
+      };
+
       const handleAddManpowerRow = async (newRow) => {
         try {
           const mpId = sanitizeDocId(`mp_${newRow.buName}_${newRow.fgName}`);
           const payload = {
             ...newRow,
             id: mpId,
+            remark: newRow.remark || '',
             updatedBy: getActorLabel(),
             updatedAt: new Date().toISOString(),
           };
@@ -1912,11 +2432,7 @@
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Brand + Cloud Sync Status */}
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 ring-1 ring-amber-300/40 shrink-0">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
+                    <CpfBrandLogo size="md" />
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight bg-gradient-to-r from-emerald-950 via-emerald-800 to-amber-700 dark:from-amber-200 dark:via-emerald-100 dark:to-amber-300 bg-clip-text text-transparent">
@@ -1927,7 +2443,11 @@
                         </span>
                         <CloudStatusPill status={cloudStatus} />
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{lastUpdated}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex flex-wrap items-center gap-1.5">
+                        <span className="font-bold text-emerald-800 dark:text-amber-300">Developed by {DEVELOPER_CREDIT}</span>
+                        <span className="opacity-40">•</span>
+                        <span>{lastUpdated}</span>
+                      </p>
                     </div>
                   </div>
 
@@ -2012,6 +2532,16 @@
                       >
                         <span>📤</span>
                         <span className="hidden lg:inline">Excel</span>
+                      </button>
+
+                      <button
+                        onClick={() => setShowPptxModal(true)}
+                        disabled={isCompletelyEmpty}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/15 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
+                        title="ส่งออกรายงาน PowerPoint (.pptx) ตามหน่วยงานที่เลือก"
+                      >
+                        <span>📽️</span>
+                        <span className="hidden lg:inline">PPTX</span>
                       </button>
 
                       {!isCompletelyEmpty && (
@@ -2281,7 +2811,7 @@
                           icon="👥"
                           tone={kpis.totalOverHeadcount > 0 ? 'rose' : 'blue'}
                         />
-                        <KpiCard label="Pending Join" value={kpis.pendingJoin} sub="Offer Accepted รอเริ่มงาน" icon="🤝" tone="emerald" />
+                        <KpiCard label="รอเริ่มงาน (Pending Join)" value={kpis.pendingJoin} sub="พนักงานที่กำลังมาเริ่มงาน" icon="🤝" tone="emerald" />
                         <KpiCard label="Active Open Req" value={kpis.activeOpenings} sub={`เกิน SLA ${kpis.overdueCount} รายการ`} icon="🔥" tone="amber" />
                         <KpiCard
                           label="Vacancy Rate"
@@ -2519,7 +3049,7 @@
                           <div>
                             <h2 className="text-sm font-extrabold">🛡️ ตารางตรวจสอบ Job Requisition เทียบแผน Manpower</h2>
                             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                              Net Gap = Budget - Actual - Pending Join (ค่าติดลบคือคนเกินแผน • คลิกที่แถวเพื่อดูรายการ Req ด้านใน)
+                              Net Gap = Budget - Actual - พนักงานรอเริ่มงาน (Pending Join) • ค่าติดลบคือคนเกินแผน • คลิกที่แถวเพื่อดูรายการ Req และหมายเหตุด้านใน
                             </p>
                           </div>
                           {kpis.unmappedGroups > 0 && (
@@ -2538,7 +3068,10 @@
                                 <th className="py-3 px-4">Business Unit / Function Group</th>
                                 <th className="py-3 px-3 text-center">Budget</th>
                                 <th className="py-3 px-3 text-center">Actual</th>
-                                <th className="py-3 px-3 text-center">Pending</th>
+                                <th className="py-3 px-3 text-center" title="พนักงานที่ตอบรับงานแล้วและกำลังจะมาเริ่มงาน">
+                                  <div>รอเริ่มงาน</div>
+                                  <div className="text-[9px] font-medium opacity-75">(Pending Join)</div>
+                                </th>
                                 <th className="py-3 px-3 text-center">ที่ว่างตามแผน (Net Gap)</th>
                                 <th className="py-3 px-3 text-center">เปิด Req จริง</th>
                                 <th className="py-3 px-3 text-center">ส่วนต่างรวม (Variance)</th>
@@ -2563,6 +3096,14 @@
                                           <div className="font-bold flex items-center gap-1.5">
                                             <span className="text-[10px] text-slate-400">{isExpanded ? '▼' : '▶'}</span>
                                             <span>{row.fgName}</span>
+                                            {row.remark && (
+                                              <span
+                                                className="px-1.5 py-0.2 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold"
+                                                title={`หมายเหตุ: ${row.remark}`}
+                                              >
+                                                📝 Note
+                                              </span>
+                                            )}
                                           </div>
                                           <div className="text-[10px] text-slate-500 pl-4">
                                             {row.buName}
@@ -2611,7 +3152,12 @@
                                       </tr>
                                       {isExpanded && (
                                         <tr className="bg-slate-500/5">
-                                          <td colSpan="8" className="p-4">
+                                          <td colSpan="8" className="p-4 space-y-3">
+                                            {row.remark && (
+                                              <div className="p-2.5 rounded-xl bg-amber-500/12 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+                                                <span className="font-extrabold">📝 Remark Note (หมายเหตุหน่วยงาน):</span> {row.remark}
+                                              </div>
+                                            )}
                                             {row.activeReqs.length === 0 ? (
                                               <div className="text-xs text-slate-500">ไม่มีใบคำขอ Job Requisition ที่เปิดอยู่ในหน่วยงานนี้</div>
                                             ) : (
@@ -2672,9 +3218,9 @@
                           tone={mpSummary.overHeadcount > 0 ? 'rose' : 'blue'}
                         />
                         <KpiCard
-                          label="Pending Join รวม"
+                          label="รอเริ่มงานรวม (Pending Join)"
                           value={mpSummary.pendingJoin}
-                          sub="Offer Accepted รอเริ่มงาน"
+                          sub="พนักงานที่กำลังมาเริ่มงาน"
                           icon="🤝"
                           tone="emerald"
                         />
@@ -2701,9 +3247,9 @@
                       <div className="ios-glass rounded-3xl overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <h2 className="text-sm font-extrabold">📊 Manpower Snapshot รายหน่วยงาน (พิมพ์แก้ไขตัวเลขได้ทันที)</h2>
+                            <h2 className="text-sm font-extrabold">📊 Manpower Snapshot รายหน่วยงาน (พิมพ์แก้ไขตัวเลขและหมายเหตุได้ทันที)</h2>
                             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                              การแก้ไขตัวเลข Budget / Actual / Pending Join จะบันทึกและคำนวณ Net Gap, Vacancy Rate และยอดรวมอัตโนมัติ
+                              แก้ไข Budget / Actual / พนักงานรอเริ่มงาน (Pending Join) และ Remark Note ได้โดยตรง (คลิกนอกช่องหรือกด Enter เพื่อบันทึกหมายเหตุ)
                             </p>
                           </div>
                           <button
@@ -2721,17 +3267,21 @@
                                 <th className="py-3 px-4">หน่วยงาน (Function Group)</th>
                                 <th className="py-3 px-3 text-center">Budget HC</th>
                                 <th className="py-3 px-3 text-center">Actual HC</th>
-                                <th className="py-3 px-3 text-center">Pending Join</th>
+                                <th className="py-3 px-3 text-center" title="พนักงานที่ตอบรับงานแล้วและกำลังจะมาเริ่มงาน">
+                                  <div>รอเริ่มงาน</div>
+                                  <div className="text-[9px] font-medium opacity-75">(Pending Join)</div>
+                                </th>
                                 <th className="py-3 px-3 text-center">Net Gap</th>
                                 <th className="py-3 px-3 text-center">Active Open Req</th>
                                 <th className="py-3 px-3 text-center">Vacancy (%)</th>
                                 <th className="py-3 px-4">ความคืบหน้ากำลังคน</th>
+                                <th className="py-3 px-4 min-w-[200px]">📝 Remark Note (หมายเหตุ)</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-500/10">
                               {filteredAuditRows.filter((r) => r.inPlan).length === 0 ? (
                                 <tr>
-                                  <td colSpan="8" className="py-10 text-center text-slate-500">
+                                  <td colSpan="9" className="py-10 text-center text-slate-500">
                                     ยังไม่มีแผนกำลังคนในขอบเขตที่เลือก — กดปุ่ม &quot;Upload / Setup Manpower&quot; เพื่อเพิ่มข้อมูล
                                   </td>
                                 </tr>
@@ -2776,6 +3326,7 @@
                                           type="number"
                                           min="0"
                                           value={row.pendingJoin}
+                                          title="จำนวนพนักงานที่กำลังมาเริ่มงาน"
                                           onChange={(e) => handleUpdateManpowerField(row.mpId, 'pendingJoin', e.target.value)}
                                           className="w-16 px-2 py-1 rounded-lg ios-glass-subtle text-center font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                                         />
@@ -2808,7 +3359,7 @@
                                           </span>
                                         )}
                                       </td>
-                                      <td className="py-3 px-4 min-w-[150px]">
+                                      <td className="py-3 px-4 min-w-[140px]">
                                         <div className="flex items-center gap-2">
                                           <div className="flex-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/60 overflow-hidden">
                                             <div
@@ -2822,6 +3373,20 @@
                                             {rawFillPct}%
                                           </span>
                                         </div>
+                                      </td>
+                                      <td className="py-2.5 px-4 min-w-[200px]">
+                                        <input
+                                          type="text"
+                                          value={row.remark || ''}
+                                          onChange={(e) => handleUpdateManpowerRemarkLocal(row.mpId, e.target.value)}
+                                          onBlur={(e) => handleCommitManpowerRemark(row.mpId, e.target.value)}
+                                          onKeyDown={(e) => {
+                                            if (e.key === 'Enter') e.currentTarget.blur();
+                                          }}
+                                          placeholder="เพิ่ม Remark Note..."
+                                          title={row.remark || 'พิมพ์หมายเหตุแล้วกด Enter หรือคลิกออกเพื่อบันทึก'}
+                                          className="w-full px-2.5 py-1 rounded-lg ios-glass-subtle text-[11px] focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                                        />
                                       </td>
                                     </tr>
                                   );
@@ -2877,6 +3442,9 @@
                                         {mpSummary.fillPct}%
                                       </span>
                                     </div>
+                                  </td>
+                                  <td className="py-3 px-4 text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                                    —
                                   </td>
                                 </tr>
                               </tfoot>
@@ -2935,6 +3503,7 @@
                                 offered: 0,
                                 owner: 'Recruiter',
                                 blocker: '',
+                                remark: '',
                                 customSla: null,
                               })
                             }
@@ -2985,8 +3554,12 @@
                                       </div>
                                     </td>
                                     <td className="py-3 px-3 whitespace-nowrap">
-                                      <span className="px-2.5 py-1 rounded-full ios-glass-subtle font-semibold text-[11px]">
-                                        {r.stage}
+                                      <span className={`px-2.5 py-1 rounded-full font-semibold text-[11px] ${
+                                        r.stage === 'Pending Join'
+                                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                          : 'ios-glass-subtle'
+                                      }`}>
+                                        {r.stage === 'Pending Join' ? 'รอเริ่มงาน (Pending Join)' : r.stage}
                                       </span>
                                     </td>
                                     <td className="py-3 px-3 text-center whitespace-nowrap">
@@ -3027,6 +3600,11 @@
                                       <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                         {r.blocker || '—'}
                                       </div>
+                                      {r.remark && (
+                                        <div className="text-[10px] text-amber-700 dark:text-amber-300 truncate mt-0.5" title={r.remark}>
+                                          📝 {r.remark}
+                                        </div>
+                                      )}
                                     </td>
                                     <td className="py-3 px-3 text-right whitespace-nowrap">
                                       <button
@@ -3054,6 +3632,20 @@
                 </div>
               )}
             </main>
+
+            {/* ==================== FOOTER (BRAND & DEVELOPER CREDIT) ==================== */}
+            <footer className="mt-auto border-t border-amber-500/20 dark:border-amber-400/15 ios-glass-subtle">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <div className="flex items-center gap-2">
+                  <CpfBrandLogo size="sm" />
+                  <span className="font-bold text-emerald-950 dark:text-amber-100">Manpower & Recruitment Command Center</span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold">{APP_VERSION}</span>
+                </div>
+                <div className="font-semibold">
+                  พัฒนาและดูแลระบบโดย <span className="font-extrabold text-emerald-800 dark:text-amber-300">{DEVELOPER_CREDIT}</span>
+                </div>
+              </div>
+            </footer>
           </div>
 
           {/* ==================== MODALS ==================== */}
@@ -3123,6 +3715,18 @@
               hrbpMap={hrbpMap}
               onSave={handleSaveHrbpMap}
               onClose={() => setShowHrbpModal(false)}
+            />
+          )}
+
+          {showPptxModal && (
+            <PptxExportModal
+              scopeLabel={getCurrentScopeLabel()}
+              auditCount={filteredAuditRows.length}
+              reqCount={filteredReqs.length}
+              riskReqCount={filteredReqs.filter((r) => r._traffic === 'overdue' || r._traffic === 'at_risk').length}
+              isExporting={isExportingPptx}
+              onExport={handleExportPowerPoint}
+              onClose={() => setShowPptxModal(false)}
             />
           )}
 
@@ -3212,8 +3816,8 @@
 
           <div className="relative z-10 w-full max-w-md ios-modal-sheet rounded-3xl p-7 sm:p-8 animate-spring space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 text-2xl">
-                🔐
+              <div className="flex justify-center">
+                <CpfBrandLogo size="lg" />
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[10px] font-extrabold">
                 <span>CONFIDENTIAL ACCESS</span>
@@ -3282,6 +3886,9 @@
             <div className="pt-3 border-t border-slate-500/15 text-center text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               🛡️ ระบบนี้จำกัดเฉพาะผู้ได้รับสิทธิ์เท่านั้น (ไม่มีการสมัครสมาชิกด้วยตนเอง)<br />
               หากยังไม่มีบัญชีหรือลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบ HR ของคุณ
+              <div className="mt-2 pt-2 border-t border-amber-500/15 font-bold text-emerald-800 dark:text-amber-300">
+                Developed by {DEVELOPER_CREDIT}
+              </div>
             </div>
           </div>
         </div>
@@ -3289,8 +3896,49 @@
     }
 
     // =========================================================================
-    // 5. SUB-COMPONENTS (CLOUD BADGE, HRBP & MULTI-BU DROPDOWNS, CARDS, BADGES)
+    // 5. SUB-COMPONENTS (CPF LOGO, CLOUD BADGE, HRBP & MULTI-BU DROPDOWNS, CARDS, BADGES)
     // =========================================================================
+    function CpfBrandLogo({ size = 'md' }) {
+      const [srcIdx, setSrcIdx] = useState(0);
+      const sizeCls = {
+        sm: 'w-7 h-7 rounded-lg p-0.5',
+        md: 'w-11 h-11 rounded-2xl p-1',
+        lg: 'w-16 h-16 rounded-2xl p-1.5',
+      }[size] || 'w-11 h-11 rounded-2xl p-1';
+
+      const handleError = () => {
+        setSrcIdx((prev) => prev + 1);
+      };
+
+      return (
+        <div
+          className={`${sizeCls} bg-white shadow-md shadow-emerald-900/15 ring-1 ring-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden`}
+          title="Charoen Pokphand Foods — HRBP Strategic Function"
+        >
+          {srcIdx < CPF_LOGO_SOURCES.length ? (
+            <img
+              src={CPF_LOGO_SOURCES[srcIdx]}
+              alt="CPF Logo"
+              onError={handleError}
+              className="w-full h-full object-contain"
+            />
+          ) : (
+            <svg viewBox="0 0 120 120" className="w-full h-full" aria-label="CPF Logo">
+              <rect x="4" y="4" width="112" height="112" rx="14" fill="#ffffff" stroke="#a68a53" strokeWidth="4.5" />
+              <path d="M60 22 C49 36 49 48 60 59 C71 48 71 36 60 22 Z" fill="#009640" stroke="#a68a53" strokeWidth="1.8" />
+              <path d="M60 59 C43 58 31 45 36 27 C45 34 52 44 60 59 Z" fill="#009640" stroke="#a68a53" strokeWidth="1.8" />
+              <path d="M60 59 C77 58 89 45 84 27 C75 34 68 44 60 59 Z" fill="#009640" stroke="#a68a53" strokeWidth="1.8" />
+              <path d="M60 36 L65 44 L60 52 L55 44 Z" fill="#ffffff" />
+              <rect x="56" y="56" width="8" height="16" rx="2" fill="#009640" />
+              <path d="M26 24 C18 46 28 68 54 78" fill="none" stroke="#009640" strokeWidth="3.5" strokeLinecap="round" />
+              <path d="M94 24 C102 46 92 68 66 78" fill="none" stroke="#009640" strokeWidth="3.5" strokeLinecap="round" />
+              <text x="60" y="106" textAnchor="middle" fill="#183a8f" fontFamily="Arial Black, sans-serif" fontWeight="900" fontSize="29" letterSpacing="1.5">CPF</text>
+            </svg>
+          )}
+        </div>
+      );
+    }
+
     function CloudStatusPill({ status }) {
       const cfg = {
         synced: { dot: 'bg-emerald-500', text: 'Cloud Synced', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
@@ -3748,6 +4396,7 @@
       const [budget, setBudget] = useState(0);
       const [actual, setActual] = useState(0);
       const [pendingJoin, setPendingJoin] = useState(0);
+      const [remark, setRemark] = useState('');
 
       const handleAddRow = (e) => {
         e.preventDefault();
@@ -3759,12 +4408,14 @@
           budget: Math.max(0, Number(budget) || 0),
           actual: Math.max(0, Number(actual) || 0),
           pendingJoin: Math.max(0, Number(pendingJoin) || 0),
+          remark: remark.trim(),
         });
         setFgCode('');
         setFgName('');
         setBudget(0);
         setActual(0);
         setPendingJoin(0);
+        setRemark('');
       };
 
       return (
@@ -3845,7 +4496,7 @@
                     <div className="text-3xl mb-2">📋</div>
                     <div className="text-sm font-bold">คลิกเลือกไฟล์แผน Manpower หรือลากมาวางที่นี่</div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                      คอลัมน์ที่รองรับ: Business Unit Name, Function Group Name, Budget HC, Actual HC, Pending Join
+                      คอลัมน์ที่รองรับ: Business Unit Name, Function Group Name, Budget HC, Actual HC, Pending Join (รอเริ่มงาน), Remark Note
                     </div>
                   </div>
 
@@ -3891,8 +4542,12 @@
                       <input type="number" min="0" value={actual} onChange={(e) => setActual(e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
                     </div>
                     <div className="col-span-2">
-                      <label className="text-[10px] font-bold block mb-0.5">Pending Join</label>
-                      <input type="number" min="0" value={pendingJoin} onChange={(e) => setPendingJoin(e.target.value)} className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
+                      <label className="text-[10px] font-bold block mb-0.5">รอเริ่มงาน (Pending Join)</label>
+                      <input type="number" min="0" value={pendingJoin} onChange={(e) => setPendingJoin(e.target.value)} placeholder="กำลังมาเริ่มงาน" className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs" />
+                    </div>
+                    <div className="col-span-2 sm:col-span-6">
+                      <label className="text-[10px] font-bold block mb-0.5">📝 Remark Note (หมายเหตุ)</label>
+                      <input type="text" value={remark} onChange={(e) => setRemark(e.target.value)} placeholder="เช่น พนักงานใหม่เริ่มงาน 15 ม.ค. 2 คน / รอโอนย้าย" className="w-full px-3 py-1.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs focus:outline-none" />
                     </div>
                     <div className="col-span-2 sm:col-span-6 flex justify-end">
                       <button type="submit" className="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">
@@ -3909,7 +4564,8 @@
                         <div key={m.id} className="p-3 rounded-2xl ios-glass-subtle flex items-center justify-between gap-2 text-xs">
                           <div>
                             <div className="font-bold">{m.fgName}</div>
-                            <div className="text-[10px] text-slate-500">{m.buName} • Budget {m.budget} / Actual {m.actual} / Pending {m.pendingJoin}</div>
+                            <div className="text-[10px] text-slate-500">{m.buName} • Budget {m.budget} / Actual {m.actual} / รอเริ่มงาน (Pending Join) {m.pendingJoin}</div>
+                            {m.remark && <div className="text-[10px] text-amber-700 dark:text-amber-300 mt-0.5">📝 {m.remark}</div>}
                           </div>
                           <button onClick={() => onDeleteRow(m.id)} className="px-2 py-1 rounded-full text-rose-600 hover:bg-rose-500/15 font-bold cursor-pointer">
                             ลบ
@@ -4610,6 +5266,117 @@
     }
 
     // =========================================================================
+    // 8.6 POWERPOINT (.PPTX) EXPORT MODAL
+    // =========================================================================
+    function PptxExportModal({ scopeLabel, auditCount, reqCount, riskReqCount, isExporting, onExport, onClose }) {
+      const [includeExec, setIncludeExec] = useState(true);
+      const [includeManpower, setIncludeManpower] = useState(true);
+      const [includeTracker, setIncludeTracker] = useState(true);
+      const [onlyRiskReqs, setOnlyRiskReqs] = useState(false);
+
+      const nothingSelected = !includeExec && !includeManpower && !includeTracker;
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="ios-modal-sheet rounded-3xl max-w-lg w-full p-6 animate-spring space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-extrabold">📽️ ส่งออกรายงาน PowerPoint (.pptx)</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">สร้างสไลด์ 16:9 โทนสีเขียว-ทอง อัตโนมัติตามตัวกรองที่เลือกอยู่</p>
+              </div>
+              <button onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
+            </div>
+
+            {/* Active Scope Preview */}
+            <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
+              <div className="font-extrabold text-emerald-800 dark:text-emerald-300">🎯 ขอบเขตข้อมูลที่จะนำไปสร้างสไลด์:</div>
+              <div className="font-bold text-slate-800 dark:text-slate-100">{scopeLabel}</div>
+              <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                ครอบคลุม <strong>{auditCount}</strong> หน่วยงาน และ <strong>{reqCount}</strong> ตำแหน่งงาน (จุดเสี่ยง 🔴+🟡 จำนวน {riskReqCount} ตำแหน่ง)
+              </div>
+            </div>
+
+            {/* Slide Selection Checkboxes */}
+            <div className="space-y-2 text-xs">
+              <div className="font-extrabold text-slate-700 dark:text-slate-200">เลือกสไลด์ที่ต้องการในไฟล์นำเสนอ:</div>
+
+              <label className="flex items-start gap-2.5 p-3 rounded-2xl ios-glass-subtle cursor-pointer hover:bg-white/75 dark:hover:bg-white/10">
+                <input
+                  type="checkbox"
+                  checked={includeExec}
+                  onChange={(e) => setIncludeExec(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer"
+                />
+                <div>
+                  <div className="font-bold">1. Executive Summary & Smart Insights</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">การ์ด KPI 5 ตัว, วิเคราะห์จุดเสี่ยงอัตโนมัติ และ Recruitment Funnel</div>
+                </div>
+              </label>
+
+              <label className="flex items-start gap-2.5 p-3 rounded-2xl ios-glass-subtle cursor-pointer hover:bg-white/75 dark:hover:bg-white/10">
+                <input
+                  type="checkbox"
+                  checked={includeManpower}
+                  onChange={(e) => setIncludeManpower(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer"
+                />
+                <div>
+                  <div className="font-bold">2. Manpower Snapshot & Audit เทียบแผน ({auditCount} หน่วยงาน)</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">ตาราง Budget / Actual / รอเริ่มงาน / Net Gap / Remark Note และแถวสรุปรวม (แบ่งหน้าอัตโนมัติ)</div>
+                </div>
+              </label>
+
+              <div className="p-3 rounded-2xl ios-glass-subtle space-y-2">
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeTracker}
+                    onChange={(e) => setIncludeTracker(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer"
+                  />
+                  <div>
+                    <div className="font-bold">3. Recruitment Action Tracker ({onlyRiskReqs ? riskReqCount : reqCount} ตำแหน่ง)</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">ตารางติดตามสถานะผู้สมัคร, Aging/SLA, คอขวด และ Remark Note</div>
+                  </div>
+                </label>
+
+                {includeTracker && (
+                  <label className="flex items-center gap-2 pl-6 pt-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={onlyRiskReqs}
+                      onChange={(e) => setOnlyRiskReqs(e.target.checked)}
+                      className="w-3.5 h-3.5 accent-rose-600 cursor-pointer"
+                    />
+                    <span>แสดงเฉพาะตำแหน่งจุดเสี่ยง (🔴 เกินเป้า + 🟡 เฝ้าระวัง) สำหรับใช้ประชุมผู้บริหาร</span>
+                  </label>
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-500/15">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer"
+              >
+                ยกเลิก
+              </button>
+              <button
+                type="button"
+                disabled={nothingSelected || isExporting}
+                onClick={() => onExport({ includeExec, includeManpower, includeTracker, onlyRiskReqs })}
+                className="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 text-white hover:opacity-95 shadow-md shadow-emerald-700/25 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              >
+                {isExporting ? '⏳ กำลังสร้างสไลด์...' : '📥 ดาวน์โหลด PowerPoint (.pptx)'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
     // 9. ADD / EDIT JOB REQUISITION MODAL
     // =========================================================================
     function ReqEditModal({ req, levelSlas, onSave, onClose }) {
@@ -4667,7 +5434,11 @@
               <div>
                 <label className="font-bold block mb-1">ขั้นตอนปัจจุบัน (Stage)</label>
                 <select value={form.stage || 'Sourcing'} onChange={(e) => setField('stage', e.target.value)} className="w-full px-3 py-2 rounded-xl ios-glass-subtle">
-                  {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
+                  {STAGES.map((s) => (
+                    <option key={s} value={s}>
+                      {s === 'Pending Join' ? 'รอเริ่มงาน (Pending Join — กำลังมาเริ่มงาน)' : s}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
@@ -4709,11 +5480,16 @@
                 <label className="font-bold block mb-1">คอขวด (Blocker) & Next Action</label>
                 <textarea rows="2" value={form.blocker || ''} onChange={(e) => setField('blocker', e.target.value)} placeholder="เช่น รอ Hiring Manager ส่งผลสัมภาษณ์รอบ 2 ภายในวันศุกร์" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
               </div>
+
+              <div className="sm:col-span-2">
+                <label className="font-bold block mb-1">📝 Remark Note (หมายเหตุเพิ่มเติม)</label>
+                <textarea rows="2" value={form.remark || ''} onChange={(e) => setField('remark', e.target.value)} placeholder="เช่น ผู้สมัครขอเลื่อนวันเริ่มงานเป็นต้นเดือนหน้า / หมายเหตุจากการประชุม" className="w-full px-3 py-2 rounded-xl ios-glass-subtle" />
+              </div>
             </div>
 
             <div className="p-4 border-t border-slate-500/15 flex justify-end gap-2">
               <button type="button" onClick={onClose} className="px-4 py-2 rounded-full text-xs font-semibold ios-glass-subtle cursor-pointer">ยกเลิก</button>
-              <button type="submit" className="px-5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">บันทึกข้อมูล</button>
+              <button type="submit" className="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 to-amber-600 text-white hover:opacity-95 cursor-pointer">บันทึกข้อมูล</button>
             </div>
           </form>
         </div>
@@ -4730,10 +5506,11 @@
       return (
         <div className="max-w-4xl mx-auto py-8 sm:py-12 space-y-6 animate-spring">
           <div className="ios-glass rounded-3xl p-6 sm:p-10 text-center">
-            <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/25 mb-4">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
+            <div className="flex justify-center mb-4">
+              <CpfBrandLogo size="lg" />
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[11px] font-extrabold mb-2">
+              Developed by {DEVELOPER_CREDIT}
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-2">
               เริ่มต้นใช้งานร่วมกันทั้งทีม (Secure Cloud)
@@ -4753,7 +5530,7 @@
                   if (e.dataTransfer.files?.[0]) onUploadReq(e.dataTransfer.files[0]);
                 }}
                 className={`p-6 rounded-2xl border-2 border-dashed transition-all cursor-pointer ${
-                  draggingReq ? 'border-blue-500 bg-blue-500/10' : 'border-slate-400/40 hover:border-blue-500 ios-glass-subtle'
+                  draggingReq ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-400/40 hover:border-emerald-500 ios-glass-subtle'
                 }`}
               >
                 <input
@@ -4774,7 +5551,7 @@
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); onDownloadFullTemplate(); }}
-                  className="mt-3 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  className="mt-3 text-xs font-bold text-emerald-700 dark:text-amber-300 hover:underline cursor-pointer"
                 >
                   📥 ดาวน์โหลดเทมเพลตเปล่า (.xlsx)
                 </button>
@@ -4782,17 +5559,17 @@
 
               <div
                 onClick={onOpenManpowerModal}
-                className="p-6 rounded-2xl border-2 border-dashed border-slate-400/40 hover:border-emerald-500 ios-glass-subtle transition-all cursor-pointer"
+                className="p-6 rounded-2xl border-2 border-dashed border-slate-400/40 hover:border-amber-500 ios-glass-subtle transition-all cursor-pointer"
               >
                 <div className="text-2xl mb-2">🏢</div>
                 <div className="text-sm font-extrabold">2. Upload / Setup Manpower</div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  นำเข้าแผนกำลังคน (Budget / Actual / Pending Join) เพื่อตรวจสอบเทียบกับตำแหน่งที่เปิดรับ
+                  นำเข้าแผนกำลังคน (Budget / Actual / รอเริ่มงาน Pending Join) เพื่อตรวจสอบเทียบกับตำแหน่งที่เปิดรับ
                 </p>
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); onDownloadManpowerTemplate(); }}
-                  className="mt-3 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                  className="mt-3 text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                 >
                   📥 ดาวน์โหลดเทมเพลต Manpower (.xlsx)
                 </button>
