@@ -82,121 +82,250 @@
   </script>
 
   <style>
-    /* Apple iOS Liquid Glass — World-Class CPF Emerald & Gold Design System */
+    /* =====================================================================
+       Apple Liquid Glass — CPF Emerald & Gold Design System (v3.4)
+       ===================================================================== */
+    :root { color-scheme: light; }
+    .dark { color-scheme: dark; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ---------- Ambient Backgrounds (ให้กระจกมีสีให้ "หักเห") ---------- */
     .ambient-daylight {
       background:
-        radial-gradient(circle at 8% 6%, rgba(16, 185, 129, 0.14), transparent 38%),
-        radial-gradient(circle at 92% 10%, rgba(217, 155, 38, 0.15), transparent 40%),
-        radial-gradient(circle at 50% 96%, rgba(5, 150, 105, 0.10), transparent 46%),
-        linear-gradient(150deg, #f8faf8 0%, #f4f7f3 50%, #fbf9f4 100%);
-    }
-    /* Executive Table Polish */
-    .exec-table thead th {
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-    .exec-table tbody tr {
-      transition: background-color 0.15s ease;
+        radial-gradient(56rem 38rem at -5% -10%, rgba(16, 185, 129, 0.30), transparent 60%),
+        radial-gradient(50rem 34rem at 105% -5%, rgba(245, 178, 54, 0.28), transparent 60%),
+        radial-gradient(60rem 40rem at 50% 115%, rgba(20, 184, 166, 0.22), transparent 62%),
+        linear-gradient(160deg, #edf6f1 0%, #f6f3e9 55%, #edf5f1 100%);
+      background-attachment: fixed;
     }
     .ambient-midnight {
       background:
-        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.24), transparent 45%),
-        radial-gradient(circle at 90% 12%, rgba(217, 155, 38, 0.20), transparent 45%),
-        radial-gradient(circle at 52% 94%, rgba(5, 150, 105, 0.18), transparent 50%),
-        linear-gradient(145deg, #04100c 0%, #071b14 50%, #05120d 100%);
+        radial-gradient(56rem 38rem at -5% -10%, rgba(16, 185, 129, 0.30), transparent 60%),
+        radial-gradient(50rem 34rem at 105% -5%, rgba(217, 155, 38, 0.22), transparent 60%),
+        radial-gradient(60rem 40rem at 50% 115%, rgba(13, 148, 136, 0.22), transparent 62%),
+        linear-gradient(160deg, #03100b 0%, #061a13 55%, #04120d 100%);
+      background-attachment: fixed;
     }
 
+    /* ---------- Liquid Glass Surfaces ---------- */
     .ios-glass {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(252, 250, 244, 0.62) 100%);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(217, 175, 82, 0.28);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.14) 38%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.18) 100%),
+        rgba(255, 255, 255, 0.40);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow:
-        0 12px 32px -12px rgba(6, 78, 59, 0.10),
-        0 2px 6px -2px rgba(15, 23, 42, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -18px 30px -22px rgba(6, 78, 59, 0.12),
+        0 12px 32px -16px rgba(6, 78, 59, 0.24),
+        0 2px 8px -3px rgba(15, 23, 42, 0.08);
     }
     .dark .ios-glass {
-      background: linear-gradient(155deg, rgba(10, 34, 26, 0.76) 0%, rgba(6, 22, 17, 0.64) 100%);
-      border: 1px solid rgba(217, 175, 82, 0.22);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.05) 100%),
+        rgba(9, 30, 23, 0.46);
+      border-color: rgba(255, 255, 255, 0.12);
       box-shadow:
-        0 16px 40px -14px rgba(0, 0, 0, 0.56),
-        inset 0 1px 0 rgba(245, 208, 120, 0.10);
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+        0 18px 44px -18px rgba(0, 0, 0, 0.65);
     }
 
     .ios-glass-strong {
-      background: rgba(255, 254, 250, 0.84);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
-      box-shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.09);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0.20) 100%),
+        rgba(255, 255, 255, 0.52);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
+      backdrop-filter: blur(30px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 14px 40px -18px rgba(6, 78, 59, 0.30),
+        0 3px 10px -4px rgba(15, 23, 42, 0.10);
     }
     .dark .ios-glass-strong {
-      background: rgba(5, 20, 15, 0.86);
-      box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.62);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.05) 100%),
+        rgba(6, 22, 17, 0.62);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 44px -16px rgba(0, 0, 0, 0.7);
     }
 
     .ios-glass-subtle {
-      background: rgba(255, 255, 255, 0.64);
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      border: 1px solid rgba(217, 175, 82, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.46);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      backdrop-filter: blur(14px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.60);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .dark .ios-glass-subtle {
-      background: rgba(12, 42, 32, 0.58);
-      border: 1px solid rgba(217, 175, 82, 0.18);
-      box-shadow: inset 0 1px 0 rgba(245, 208, 120, 0.07);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .ios-modal-sheet {
-      background: rgba(255, 254, 250, 0.94);
-      backdrop-filter: blur(36px) saturate(210%);
-      -webkit-backdrop-filter: blur(36px) saturate(210%);
-      border: 1px solid rgba(217, 175, 82, 0.35);
-      box-shadow: 0 28px 70px -16px rgba(6, 78, 59, 0.24);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.30) 60%),
+        rgba(250, 252, 249, 0.70);
+      -webkit-backdrop-filter: blur(40px) saturate(210%);
+      backdrop-filter: blur(40px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 30px 80px -24px rgba(6, 78, 59, 0.40),
+        0 6px 18px -8px rgba(15, 23, 42, 0.15);
     }
     .dark .ios-modal-sheet {
-      background: rgba(7, 26, 20, 0.94);
-      border: 1px solid rgba(217, 175, 82, 0.24);
-      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.74);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 60%),
+        rgba(6, 24, 18, 0.82);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 80px -20px rgba(0, 0, 0, 0.8);
     }
 
     .ios-card-hover {
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.28s ease, background-color 0.2s ease;
     }
     .ios-card-hover:hover {
-      transform: translateY(-2px);
-      border-color: rgba(217, 175, 82, 0.45);
-      box-shadow: 0 18px 36px -14px rgba(6, 78, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 22px 44px -18px rgba(6, 78, 59, 0.32),
+        0 4px 12px -6px rgba(15, 23, 42, 0.10);
     }
     .dark .ios-card-hover:hover {
-      border-color: rgba(217, 175, 82, 0.36);
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 208, 120, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 50px -18px rgba(0, 0, 0, 0.75);
     }
 
+    /* ---------- Liquid Glass Controls ---------- */
+    .lg-press { transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.3), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+    .lg-press:active:not(:disabled) { transform: scale(0.96); }
+
+    .lg-pill {
+      background: rgba(255, 255, 255, 0.50);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px -3px rgba(6, 78, 59, 0.18);
+      border-radius: 9999px;
+    }
+    .lg-pill:hover { background: rgba(255, 255, 255, 0.72); }
+    .dark .lg-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .dark .lg-pill:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .lg-icon-btn { width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; }
+    .lg-icon-btn:not(.hidden) { display: inline-flex; }
+    @media (min-width: 768px) { .lg-icon-btn.md\:hidden { display: none; } }
+
+    /* เมนู Dropdown: กระจกทึบขึ้นเพื่ออ่านง่าย ไม่ให้เนื้อหาด้านหลังรบกวน */
+    .lg-menu {
+      background: linear-gradient(160deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.62) 100%), rgba(248, 251, 248, 0.86) !important;
+      -webkit-backdrop-filter: blur(44px) saturate(220%) !important;
+      backdrop-filter: blur(44px) saturate(220%) !important;
+    }
+    .dark .lg-menu {
+      background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%), rgba(5, 20, 15, 0.92) !important;
+    }
+
+    .lg-primary {
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 52%),
+        linear-gradient(135deg, #059669 0%, #065f46 55%, #b7791f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 20px -8px rgba(4, 120, 87, 0.6);
+      border-radius: 9999px;
+    }
+    .lg-primary:hover { filter: brightness(1.06) saturate(1.05); }
+
+    .lg-segment {
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+      border-radius: 9999px;
+    }
+    .dark .lg-segment { background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.08); }
+    .lg-seg-active {
+      background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.82) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 4px 12px -4px rgba(6, 78, 59, 0.35), 0 0 0 0.5px rgba(6, 78, 59, 0.08);
+      color: #065f46;
+    }
+    .dark .lg-seg-active {
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.12) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 14px -4px rgba(0, 0, 0, 0.6);
+      color: #fde68a;
+    }
+
+    .lg-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    .dark .lg-kbd { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.12); }
+
+    /* ---------- Overlay / Bottom Sheet (มือถือแสดงแบบ Sheet เลื่อนขึ้นจากด้านล่าง) ---------- */
+    .glass-overlay {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 20, 15, 0.28);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      backdrop-filter: blur(6px) saturate(120%);
+      animation: fadeIn 0.18s ease-out;
+    }
+    @media (max-width: 639px) {
+      .glass-overlay { align-items: flex-end; padding: 0; }
+      .glass-overlay > .ios-modal-sheet {
+        width: 100%; max-width: 100% !important;
+        border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
+        max-height: 92vh !important;
+        animation: sheetUp 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    /* ---------- Tables ---------- */
+    .exec-table thead th { font-weight: 700; letter-spacing: 0.01em; }
+    .exec-table tbody tr { transition: background-color 0.15s ease; }
+    table thead th { white-space: nowrap; }
+
+    /* ---------- Motion ---------- */
     @keyframes orbFloat {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(18px, -14px) scale(1.05); }
+      50% { transform: translate(22px, -16px) scale(1.06); }
     }
-    .orb-float { animation: orbFloat 14s ease-in-out infinite; }
-    .orb-float-slow { animation: orbFloat 20s ease-in-out infinite reverse; }
+    .orb-float { animation: orbFloat 16s ease-in-out infinite; }
+    .orb-float-slow { animation: orbFloat 22s ease-in-out infinite reverse; }
 
     @keyframes springPop {
-      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.97) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-spring { animation: springPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-spring { animation: springPop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb-float, .orb-float-slow, .animate-spring { animation: none !important; }
-      .ios-card-hover:hover { transform: none; }
+      .orb-float, .orb-float-slow, .animate-spring, .glass-overlay, .glass-overlay > .ios-modal-sheet { animation: none !important; }
+      .ios-card-hover:hover, .lg-press:active:not(:disabled) { transform: none; }
     }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
 
     /* Custom Slim Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(180, 140, 60, 0.38); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(16, 120, 85, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 95, 70, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 95, 70, 0.55); }
   </style>
 </head>
 <body class="min-h-screen selection:bg-emerald-500/20 selection:text-emerald-800">
@@ -208,7 +337,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSION & SELF-HOSTING SECURITY CONFIG
     // =========================================================================
-    const APP_VERSION = 'v3.3 Import Batches';
+    const APP_VERSION = 'v3.4 Liquid Glass';
     const DEVELOPER_CREDIT = 'HRBP Strategic Function';
     // โลโก้ CPF ฝังในไฟล์ (Base64) — แสดงได้ทันทีไม่ต้องพึ่งไฟล์ภายนอก (ใช้กับหัวเว็บ, หน้า Login, Favicon และสไลด์ PowerPoint)
     const CPF_LOGO_DATA_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFECAYAAABBI3d1AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAACAAElEQVR42uxdd3hkVd1+b5ue3jabZNN2syXbey8su/ReLIiKioKAoiKKfghWiohKEUUQRaSXpS0s23tv2ZJsNr33Ou3274+ZnLmTTJJJMpNNNvd9Hh4yyeyUe895z6++P0CHDh06dOjQoUOHjqGAuhBveubM2wbGjhRFFZIohTbqt0GHDh19QaUVnqYM9bIN1bm5twoXHVGeOvB6EiW673Q52q/kna0TeWdrtMvRyqmKrN99HTp0DIywaAZma4xotMS0GS0xRSZL9CcwGF+esfir9aOOKM8fezvB2dH+686WypvbGksSdFLUoUNHOMkzOiGrMSI29R2TzfbI5PlfbRrRRHlu3+tT7PbGvzdW5a0UeSel30IdOnQMJ1jOqMalTM+LjpvwzZyFt54YUUR5/tjbCW2NVRsaK04ulSVBv1s6dOi4oGBYIxLTZ++xRk24fuqiG5svOFGe3vWvX9eWH/2F297C6rdHhw4dIwlmW5yUmD73tzNXfus3F4QoG85st1XXnd1SfX7vIlVV9TuiQ4eOEQoKSRlzT0ZmTloxZcp1ncNGlIX735xaU3H8cGdLhVW/CTp06BgNiIpP70yYsHD+1EU3Fg7039ID/QdnDr6xorJk/wmdJHXo0DGa0N5UHlFTvPtU4bH3VobVoiw4+Mb8qsK9+132Zj0eqUOHjlEJkzVGTp28fMXURV/dH3KizD/4Zk5N8cFTzvY6Q0iiBhQF1mABy5lA0Yx+93To0BEQqqJAEl2QBCdClQ+xRo8X0qcum5E9Ozg3PCiiPHPmbUNzwYm69obSmMGzeCzGZcxD7PipiIpLhyUyUSdIHTp0DIAwZTg7G9HRXI7mmnzUlx2Fyz74yp+YpEktpgnXjps/f74YEqI88sVf9tQWH1w2mA+TkDoDWbOuQnzqDFCUXoOuQ4eOEBGnqqK5+gyKT36Cxsq8Qb3G+IlLts9b94NLhkyUZ/a/dlfpyY0vDNTkjYhNxfTldyBu/FT9jurQoSOsaKktwKndr6CzpXJA/46iaGTOuvKO3CW3/XvQRFm6/RVTef2Zls7WavNA3nzCtEswfdk3QDOcfgd16NAxbK75+WMbcP7o+wOKZUbEprpS5q6JmTTpSr635/RZHtSuuv43EJKkaAazVn8XM1d+RydJHTp0DCsomkHO/Jswa81dA8p/dLZUmR1VlX1alL0SZfGRt6MaKk9dF7wJS2HO2u8jbcpq/Y7p0KHjgiE1ZwXmXnofKCr4MvHGyrxbCgo+jBgwUXZ2tvyDd7YFTcvTlnwN47OX6HdJhw4dFxzJWQuRu+zrQT/f7WhhXHX1zw2YKFtqC68L/kMtQubMK/S7o0OHjhGDjOnrB2S8tdedv2VARHn2wP9ud7TXmoJ5cc5ow/QVd+h3RYeOEQKRt+sXwYvpK+6AwRwZ1HM7W6vM+QdevyloonS01t0f7AeZvOAmGIP8IDp06BgGohRcOLnjReiTBQCDyYaceTcG/XxHe8MDQROlva1mWjAvajRHIW3KGn1lAqgrPawvTB0jApaIBHQ0leHo5r9CF9IGJkxdA6MlOqjn2ttqZgZFlGcOvD3N3hac2502ZRUY1jDmb0Tpqc9Rfnar3pKpY8QgKXM+6kqPYP9Hv4Pg7hzT14JmOKRNWRUcUbZWW4qPvzupX6KUBceXgeCKNVMmLRvTN0BVFZze82+c2fsq4lOn67tTx4hBcuYCAEBbQxH2ffgbuOxNY/p6pExcFvSedtrtt/ZLlKJgnxuU222JRkRs6pi98LLE48imP6Ps9BcAgITUmfru1DFiEBGbBmtUcpeVhD3v/wodTeVj+HqkwmSNDeq5kuCY1y9RSrxjYjAvFpM0CcMwFnxEQnDbcfCTx1BfdpQcGpFxafru1DGiMC7Tt995Zxv2f/xbtNQWjNnrETNuUnD7m7fn9E+UgisoKbWxak062uuw5/2H0VLnk7FLSJ0xZg8NHSOZKBf4e4u8Ewc+eQx1pYfH5PWwRY8P0qJ0x/RLlLIsBpWdCTaLdDGhraEI+zY8CmdHvd/v9fikjhFpQSVN7OFuKrKIo1/8FRX528fc9TBZg5PTVWTR1C9RKrIUFFGynGlMXeS6sqPY/9HvwLs6uv2F8lqUOnSMNFBIyvClHBTv/1VVQd7Ol1CSt3FMXQ2WC07fR5Z6Gos9iFJV5aB8yIE0nI921BQfwNEv/kJq0qpohfwtMn7CmLSuwwVVkeFor9cvRBjc7xpawXZjl5i3irP7XkPhkffGzrERdPmeQvdLlDp6kuTxrc+TYvKDnIR9Bp9y/PjsxfpFCiEKDr6FQxufgCS69YsRAsSPnwbO6BmYmqrQeM3EY6PRt34Lj7yH/ANv6BeqH+hE2QeqCnfj+Jbn/EjycZsLS0SOuDa6YlLoUF92FMUnP4WjvQ5n9r6qX5AQWVGJE2aTx8tEFi9Y3HjX5NOoLT7xMc4dfke/WDpRDhx1pYdxcvs/oKoeN/soJ+MJqwupMoM02XPZohOzYIlM1C9WCODsbMSJ7X9HV7NDZcEO1BTt1y9MCKBtDFkteA75/5gFvGX2tTeeP/qBTpY6UQ4MTdVncGzLc4QkD3MSfmdzQqSAFYJvpHnKxKX6xQoBVEXG8S3PQeQdfr/P2/lPONpq9Qs0RCSkziBx9CyJQYbsidW9ZuLxjsmfLItPfKJfMJ0o+0dbQzGOfP4nKLInjnOEk/CY1QXJe7Eu4T1ESVEUkrMX6RcsBDiz91W01p8HADgoFaWM54CSRDeObX0OiiLpF2mI7rf2UL+E941pedXM+7nh+QfeGJOlQzpRDgCdrdV+iYQTrIzHbG6I3jqAuSKLeNVzyWKTpwTdEqWjd9QU70fZmc0eyxLAMxY3/mBzwUF5XPD2xlIUHHhTv1BDROrkFeTndQILk6ZB4j9mAR8Sy1LFqV0vo670iH7RdKLsCd7ZhkMbn4Dg9oienmFl/D7CBUEjELKO97nd4yfqSZyhwt5Wi7wd/ySPPzKK2GeQUEcreM7is3JK8j5Dfflx/YINAZFx6WR0tE2lsEazlgHgZTOPrd5suKoqOLbl2THd7qgTZQDIkoAjm56Gq9OjsHKKlfGIzQm3hiSjVAoLvdluhjXq2e4hQpFFHNvyDLHez7Ey/q0hxz0GEZ9rav5ObPsbuT86BofMGb5xLdfwBr+mWxXAcxYeRzmZ3J8jm56Gs6NBv3A6UQKqquL4lmfRWl8EADjPyvitzQW+W9n91W4OXWdwas5yUps2Ar7BqLzup3b/i6jZdNIqnrC6IHX7Lv80u1HmjVeKvAPHt/2NJNhGE1rrCkkM9kIiKWMeLJFJAIA0mcYc0d+qlKDiMasThayHLAW3HUc2/RmyxOtEOdYvwNn9r6HOqwJUySh41OaCi/LfsBaVwtW8r6spY/r6EbMB83a+NOqueWXBTlQW7CQ0/2eLG410T8IXKOAJm4tY9i21BaOuk0TkHTi29Tkc/eKv4J1tF/SzUBSFzBmXkcc3aZI6XeAp4Pc2N5ooz4HU0VyOE9teGLUHsk6UIUBV4W6U5n0GAGiiPCTZQfVcEFfyBthUj4kZnzodEbEXXlJNElw4vvV5VORvR/nZLaPmmne2VOL0nn+Tx++aBBzmes9qV9EK/m71WTRFxzagqfrMqPm+eTtfgquzCW5HC45ufuaCjwtJm7IanNEGAJgpspgp9Wzra6EU/DbCd0DVlhxC0bGPdKIci+horsCpXf8CALTTKv4vwoUGuqdbZwCFazUn76Q514+Iz39673/g7GwEAJzZ+18SOhjJkES3t2feQ3ynWQn/M/Xv1m01iNhmEH2hkq3PBxAnGXkoP7sVtSUHfQRUW4Cz+/93QT8Ty5kwcfY15PHXncaAAoEljII/23hiR5478i5a6s7pRDmWoCoyjm99HrLEQwHwhNWFaiZw7OsqN4cYxbOUYpImIS5l2gX//LUlh1B1bhd5rMgijm3+64ifjZK345+wewvI2ykVf7S6IQcp4/mCxU3ESHhnG05s+xtUdeS6g50tVTi777++Nef9f+mpz/3I80IgY8Z6UoA+WWZwicAFfN4+TsSGrky4IuP4lufHbA/+mCTK4hOfoLOlEgDwP7OAU2xgdyhKofAlty82OXnBLRf8swuuDpze/S/fYy/RuOzNOLb52RGb7Cg7/QVqivcT0njK6kYLHTzRub3xyq5yrcbKPJScHJldJIoseg9iT23iXk7CW5oOmJPb/wF7W80F+3wMa8SUhV8ij+9wGkloqTtetbhR5N0fLnsTCg6+pRPlWICrswnnj30AAChiZb+uhO74htsIq3cBJabPGRECvXk7/0nczkJWxs9sTkIeTdWnUXTswxF3zdsaS/xczjdMPE5wA++2KWMUvKQpISo49PaIDDmc2fsqOpo9Gf0GWsGzFjdeN/u+syS6cWzzsxd0lGzalJWIHeeZeBClUrjbGVhfVoKnCaDL8i8/8wXam8p0orzYUXj0fciSh1r+buHRm/01W2JwqTc2SdEMpi3+6gX/7JXndpEMvUABf7Z6Tvt/WnwbrvDIe2iuPjtirrfIO3Dsi7+SltATnIQ3zYMniM+MIvYYtO7gsz16xC90WKT87FYAgEx5LGcHrfawojuay3FGk9QaflCYsfLboBnPGl8psFjDB3bBSxkFHxk990xVVRQcHHudUmOKKO1ttSS2t9cg4RwT2OW2KhTuc/iavCbOuRa2mJQLawnbm/ykx1418SRm97lRwA6Dpqti63MXvBQFXif75Pa/k6RTC63iKat7yIUmz1l41Hm/u7OzESd3vDhivJW8nb5OozeMPPI1YZ12SsWTVhexzioKdqD6/N5h+3zdE2ARsWmYstA3mfV7LiMSlcAu+NsmAQ7aF/bQzozSifIiQ8nJT6CqClQAb/XiclMAfug0IdErchwRk4JJc6/vtuDaIfL2YSacFyEJTgCezqGPTP5W2fPdkh1a9aMLdr3zPiMWsEwBf7S60U4NPQHj8BJOl/NeV3qY9ItfsCNBkXF8q08B6RQr450AlvMZVsZ/NWvv9J5X4Ha0DMtnLDjwOgqPvOcnMpI580oSUrKqFH7iMAckBTul4gODoNlLn+pEeTFCcHeS0/sYK5GOj+64muewxNuxQDMc5qy9l7gngIrKc7uw6+2faX4XfpSd3oym6tMeq4VS8Rerq4dV5kl2uElHUXPNWZw/8v4Fu96t9UV+ytmvmQScZkOnAnSeVfBviy8De3bfayQueKFCOl1WViet4k9WV69hnfdNAolXirzTaxGHP4MflZCFwiPvYfc7D5FOIYqiMHvN3TCYPLWV0yQGX3cZA4c9TCJJHtaXHYXL3tzPnrNDGAVlXDpRalCRv50Ez7/QSOFrMVGmcYfLF9TOXXo7IuPTPS5eRz0OfPwYTm7/O4zWGDCscVg+t7Oz0Y9wXjLzaOglW1zGyPiH2Uce549tQHPN8McrRd6OY5ri6sOchPdMoW+D+8go4pCXcDwlUs9ckPKV5uqzKDq2wXuUAn+1uNHcR0a/6zldCkmNlXkoP7M17J8zOmmih8hbq7Fvw6M4vec/kEQ3TNYYzFx1J7pGLt/kNhCBXy06KBW7OV+Ip6ZoX5/v11Bx3C8UoRPlBUYwc4qrCnd7Fgml4pChp2UTo1D4pd0Czru+k7MXIT33UqiKjOITn2Dn2z8nVl10QvawfbdTu14mBdpHOKlXku/CZqO2OFvB8a1/G+b6ShUntr0Al90jYNFAK/izxR0We0kF8BeLG01eUrK31eL07leG3VM5vu15UtP5qVHAwSAy+k20in+afYfH2f3/C/tQtai4dDCswbs2VJSd3oSdbz+IltoCjMtcgIlzfIXo9zlNmCT1pIc9mr1T3R9Rlp9AXdlRktzSifICovr8Xhz94i9wO1p7fU5bYwnsrdUAgOOcjO7L2AAKv3SYEe8NZFujkjBr1Z1wtNViz/u/Qv6B1/2EAaITh4coqwp3o7Eyj7jcz1uCs5ZesPKo9IYW3I4WvxEL4UbxiU+JJJoE4EmbG510+N67k1bxR02CpKpwt18xfrgPhZPb/07WXhmj4BVL8Bn9rUaRkKos8Ti5/YWwxpUpmkFUQpbf71ydTdj/8e9ReupzTF74JSSmz/HsCRX4pcOC2G7JnROcRCzhjqbyXt1vVZHRWJVHwiIXsm50zBNlc00+Tu54Eaqqor78aO8WZ8kh8vMRzt8iowD8wGHCZG/PK2uwYMHlD6Cp+gx2v/dLtDeV9nRhhoEoBXcnzu57jTx+1SwQy6k/uKHiSaubxJMayo+jxNvTHk601BWi4JCvIPnfZr7XyoJQ4iwr43VNcuvU7lfIwRhOlJ7aRA4FngKetPrrlwaD56xuoi/QUlcY9iRJjNf97jrIukjtzN5XcXL73zFr9fdIhUecQuE3dgsiNGQpAX4eWWPlyYDv01p/niS2ZInH8S3Pj2ql+lFLlPa2GhzZ9GdSn1dfdqzX53YtZhXAMc5/497hMmKV0DXegca8dfehpuQgjmz6C4l3tWoIimGNiBiGUqGz+14jLnMBK+NT48BqD8sYGS9r4pUFB95EW2NJWIldG5fcx4k9MvPhxDsmHie8pTiyxOPo5mfCWtDd3lTmFzt+0ewmVvxA0Eap+JvVd5/OHX43rC64Nmy0xShiu4b0qgp348TW5zFn7T0kuZMu0/i1wwyLpnPngCYp11IbuP+7vuJ4t+tVivNHP9CJcjghiW4c/uwpvxKdpuozAQP5bkcLaVcsYmW/8pQvu424QdOiOGXhl1BZsBOFh98lruoRTvJzeaMTswcwSH1waKzMIzFVCcBzg4zxbTSKOODdCIoi4djmZyEJrtA7oKqK41v/RspcamkFz1j5YRXmUgH8yeYih1pnSyXO7P1P2Nbfsc3PkkN6j0HsN3bcF/ZyEnYZfEmp03vCF2e1xaaSn1MVGk9bXXjRwhMt0MaqUzi959+Ys/ZesJwnsTlJYvCw3QSD94ae1RgbbQ1FAe9GbfGhHr8tObkRvKtdJ8rhwtn9r8HRXuf3O0UW0VR1queJ3VBMfj6tOfGv4Tnc5tJoTOauQ23pYdQUHyC/22AU8BubCxmaoHaXnH64IEs8Tu16mTx+zyygnBl83OoZTbLD2VGPU5o+8VCh+PhHxAUToOIJzcyb4UQbpeJpzaFSkb89LAXdp/f8G452j7hHA63iOfPQM/r/tLj9Crpri8MjnGGLGkcSOpMkBpwKfGwU8JjNTcIGrXWFyD/4Bmau/i4pg5susXjEboFJ9VznWm/Nrr2tDiLv7OZ2F8HZ4bGKS1iZyOjJEo/i4x/rRDkcaKktQMXZbcSK2GzwneQNFT3jJe2NvhhjqddlWMtzuFPT25oyaRnaGkvI6ShBxfMWHi9bPFbRTMmnBB2fkhvW71d07EPSyVLNKHjLOLRN2Emp+JPVTWr6qs/vDWmyo6W2AOeOvEsev2ThUcxcuEL3E5yEtzWF3qd2vRzSkbfa6+dpUXQRghsqyWsL0c/s+29YSp0omkF0oidOaVRBYvOHOAm/0WhQdjSVo/j4R5i16k7iQc2UGPzeG7MsIFalirbGYr/30A4m22EQ8T+zz7soP7tlhHSNXeREee6wb1N+YBLwmsUXPg8UWNbG5UoZBUtFDj9w+toTk7MWwdXZSCxPgQJ+F+HG596YoEWlMM27mBjWGNZEjrOjHsXeYL4KT7eNSA39dU+zkt+we49FVDfk1+VdHTi25VkSl9xpkPDZEFzQUOENI48z3nilJLpxdMszxE0eChzt9X7W/usm/xbFoeIzo0iUetyOFm8IKPTQekUzZZ8RcJKV8XCEj/jbm8pQUbAdsy+5m1iWORKDJ+wWNFJKQK+tKwzWhYOcjGJGwUFDl1UpjMrZ4aOKKJtr8kkBdSet4k2TgBZKIXOgXfZmEo/sblFKABIUGg84TORLJ6XP9VhF3o4KgQJ+Z3XiqCZYPVdkyKychNTpYe3IObP3VbKhdxvEXuXfBoM3Tf7kcWzL0OZlq6qKE1ufJ6UxVbSC5yyuEbFOZAp4yubLJnc0leOMRhtyMFAUCce2PEusvDxOwjshTlYpAP5m9oUOSk9vCku3kZYolwj+8fYCVsZvrS5SMdFck4+mqlNYcPlPSJNFmkzjBt7XcKG12EXegQ6vulATpaDG66L/z8RrQiLbSDuuTpRhQNnpL8jPHxoEMttGW/LToLEq3Y5WkjkWKRUP2k2koDwuZRoiYlOJiKoCT3nH8W5Z8UWaAUxJGfPD9t3qy4+T7LybAv5l5kO+CZ+yutBJ5mWX4Nyhtwf9euePfYBGb0yYp4DHbS64qZGzVpooBX/WCHCUn9kypLhfwcG30O71Tjq6xUJDifOsgs+6lHoUGad2vxJygeLY5ClEuDdDZpAp+9PAGVbGHy2+NtnKgp2wt9Vg8dUPgTNaAIDsIwBwdPiy9O1NpaQW9BTnszrLGIVUnEiiGxUFO3SiDAcEVwfquyTGoGKjyUeOxzWWl7Zcwam5gWaVIkPfoxOzkTXzSj8X4CWLu0dHBQsK80Vf6VCStxg31FBkEWf3+ZSB3jIJfbbADZo8aBXPakpRSk5+SgraB/Q61Wf8+shfsLiHlHAKF45wEt7XCubu/KffmggWjZUnUXJyIwmJ/NXqDsv96cJ/zQKpzmitK0RliEmFomikTFxKHq/RDM7rwgGDhNc04Zr8/a+DZjgsueZhUjpE9pmmnKmjuYL8XNytt3+DJgZbMcq6dUYNUVaf30tcxQMGiVhGnlNYJuUNbZqxoPYAcbio+AzMvuT7OLXrX+Tk+8Io4uMAsbVZEkOUn2OSJsJgjgzLdys++SmpnaumFb8FFWrs5yRs1GgLntj+9wHNn+GdbTi+9Xly7bYYRWw1iCN23fxXE0eUBCeOasp6gv2+2imEnxgF0l8eLtgpFa+YtQLFb4XcVU3JWUZ+XimyAefmvGPisc/rrXlCD8/BGj0Oi67+BRlQBnjUtLpCElqi7C48c5KViStub6sdFXOeRh1R1mq6a7Z025g8BZSxXokxVwexGpzdiDI2eQqWXPt/KDzyLqn5q2AUvGgOnF3UCpkmZy8Oy/finW1+quT/tPIId//Cy2YeFYxPku1kkC2O3bUuyxgZfzeP7BkqsrdjpquNsr2xxK9QvO/vq+L4tr+Rg6SUUfBvy/AU0W8zioTgBVcHzh8PrXJ9VHwmaZyIUygs7Dbju8t6fs7Kk9G1jvZanDv0DqLiM7Do6p8TN9zjvTUAADq1RNltWJ8KT9tmF4av1XSMEKXg6iCyUHZKRV6AJEeBplWute6898b6iDJxwmwsuupnaG8qQ03RfuLCP2F1EWkyLSwqhcVdcms0i5RJy8Ly3c4deZf0kR/iJL9EUtiuJwX8UdNu11BxAqWnNvX777Tq6S5KxeNWd8BrN9LQRKt+whylpzYFJaRSfOJjNFV5hFDcUPGkbeAtioOFCpDyNAAozfscrs6mkL5H2pTV5Oeb3IaAz+mkVPxV0zxQenoTOlsqEZ2QhUVXPQTWYCFhLlWR0eltHW2lVbQHCE9sN4jkterKjmC0zAsfFURZX3GCuHqHDVLAyX3nWN/p1eqth+xyZ8dnL8GCy38CmmZxeo+vW+Ndk0Asq+5YJrIweu9hYvpsGEwRoXexWqtRWbDT49rA0xs9XChjFPxHYx3lH3gDHU29Z1gbq04RKTEAeMHM9zq5ciTiMCfhAxKvVHFyx4ukXjUQWuuLcO7wO+Txi1afovxw4RwjY7fXe1Jk0a+PPlRE2ZXJnioxyJUCd5yd4CTs9pb3qIqM096Op+jEbCy66mdgORMcHfWwt9WSsEZpLz3+jbSKYq+hwzvb0NZYqhNlyCwCr7wZABzppWSmUCu531QGQIWjvQ7p09ZizqX3gqIZlOdvI+VD9bSC9/oo79CO8EzNWRmW71Vw8E1Sg/iFURhUr/BQ8LFRwBGtnuOWZ/1UkrrgdrTixFaflNhGo4DtRhGjDf81C8SdFXmHZ2ql0nM9SYITxzX1obs5ya+xYTjxqlkgtbTV5/f5NVAMFZzRitSc5f1alfBat11VJs3VZ9Fckw/AM8J54VU/h+Dq8BMi6Su5d1hTWdJQcUInylChpbaA/HyqF9e0jlbIgnK01cLtaEPGjPWYsfJboCgKiiz6xwItPKkV644siUGu6DldDaYIJKbPDv13qjtHxiS4oeIN8/BvxK4MbhvVpedY4zeXp8uCOLblWRKnK2JlvBRGy9eoenqQwwEJql+8sq2hCPkBBmXl7XyZWJv1tILnrRcuDltPK/iEkLTqZ+WGAlmzrgJFea73fJFFhhz42rdQCj7VHI7nj/qqHmLH5SB79rVwOZr99mNv0IaXWmoKdKIMBVz2JhKbqaYVPyUfLRTNzRHcnaBoBlMXfQVdqs0V+dtIAuccI/cprnoTbyBZwPTcS0HTbMgpKl8zvvVDs4gW6sK4sW3dRktU5G8ntaWApxOq66By0CqesIamW6g3fNNlxEN2MwwIz5t0j1eWnNxI6le7vn/X/HEyRZG6sHG0d0w8nJQvntxSdy5kr22NGofxE5cA3p1ys7t35f4NRoG0ODZVn/EbMGYw2fy0KfuSBCxmZbKG2hpLQl4nOiaJsq3e1x51luu7U6VGc4p1ZeEAT2lDkaYZ/40+MpdJCo1l3iQOwxqROf2y0FsJ5SdIaUQ7peI9o3BBr/FRTsbHms+Qt/MluOxNaKg4geITH/msT4u7T0thqJgtsriKN2CCTOObTkPY3ucwJ2GD0Welndz+Alz2Zthbq/0s6tdNAgpY+YLvgU5axYeauuFzh0JrVU6ccx0oysNcKwW2RwE6CWnRKj7TfI6yU5/7h2j8iFLpw7IHSmhfyZZjFIj6jnii1LYklvQTw9MmF7rUXQBPaRGxJlm5z8zyDW4DGO8BlzZldRhqJ1UUakQk3jb7OowuJP5t5kkrqMg7cPSLv+LEthfIaf+RUcT+MNYPWhUKP3QYiR15NW/APDF8cnavWnhCgoLbjuNbnvWL0eaxMt4x8SNmH3xoFEjIoLnmLMnGhwIRsalImbScWJXfdPVuVX5gFEjIqrb0sJ/ARbAWJeCpfe5CR0uFTpRDRYeGKMv6I0rNKabtP9W2Pn7URxIiWaGxjvd24tAMsmddFQZr8jgJyLfQKj43CCPiOotdJUNdLlFDMWn/PMfK+LclvKTxPbcR8apvOXrGBpsRpYbHBSfxSo26eFexdLt3iuJIcggdlIr3NWu38GhoJ2xOXngrkV+bK7KY3UsGvJVWsbNrJpMioyJ/ew+iFCj4NYQEQi3j+3uoy57GJFFqzfLyfsYKaE8xt9Mj1tDRXI5WbyyllVaxr4/s5XedRhIbS81ZAXNEfBisyffIo3dNvSeULgQqGQUvd0vUdNKeWlMpjLSxTGRJcT/NcLBEJADwDHz7ocOEcF2iRlrFX6z+PdtdIYYWeuTFzT4xCb6xEbUFIY1Vmm1xyJp5JXl8l8Pk18+txXbNHqoq3EXCW4JXlLeJUvpdLQ2amHxfZVo6UQYJl9dldlFqv6dUu8ai7JonXH3eNylus0HotetliciSvm7WYMaUhbeG3ZrcZBx5M0Q2aqYIqgCetrjRGEbSiFEofN/h0wadPP9mzFt/P0mgLRBZXMGHL155iJOwQVMm9rFRIEKzIw1uqPhYEyPUVnGEAtlzriViGSkKjVv4wC74aVYmRomjvR7tTaUQeQcJ07QFsV4aNN6hblEO1T0SXGR0QTCDtbRjHjxuo0q6cACPXmIgmED5CfnmzL+JLJhQolAjJPGuiR+2Lo+B4hmrx6J61+SrswwX7nOaEEn66Scha/ZViErIxOSFt5DnfMtlRJocvqX6qlnAOVZGCSsPa9H/oKxKoy+m3VBx0lszHBqwnAkzVtxBHt/sNiA9wHVXAezQhIxqig9AEnwlVMEELbRGz2iQXBvRRNk1xc1Dgv1nW7UyX5LIo62hhMyXLmPkXrtwvus0IsE7aS4yPj0sme7mmrNEpquFUkakNdmFDkrFozYn/hfmZMZ6nsMCTYXB7EvuJjV9WbOuJmryRhV4wGEGG6bPIXmnVj5pCW/pUyhgp1SNOLIa8tEK4zIXIDlrEQCPlNpPHOaALvgujdFRX3oEkugMuA97gzbkJMsjv3lhRBOlqvpiknIQkSqthabIop+E2EFD4PjmSoHDOm98jKIZzF5zV1iGh2nHkH5sEkesNdmFUkYJ2CoaKiQpNL6jya5OXfwVWKPGkccURWH2JXcTlZosmcbXNVZ/qNFAK6OmJfNDk0gIvbb0UK+ztQeL6Su+Sa57pkzj9gC1lWWMQmp/7W216Gyp8hFlEN6flhoVnSiHSpQDtAwo7cWXiLAsADLK1O/0VGh83+lbBJPmXo/IuPTQWwGt1agvP0FO289HYftfKEEB+KHDBLPX5Y5PmY6M6et6hkSssZi1+k7y+HqewyyJwVhHC6VgF+fLPJed+SKkr280R3mvu+f+XO82YLHA9nC/8zR1zVqREfcg9qpOlEOAwWQlP0cGUSaiVdVTFIm4ujyFHoXDnAr81GGC1fu6seNyMGnu9WH5HiV5G9GlkrLZIMJOqWN6o1/DGzDDS3iswYxZq79LNmUgV3DC1DWEYH/kMCNCpTDWoZ2ZXpm/PWCP/lBd8Izp68l1v99pQkq3eOVJzZ7Sem98EOvbqDHeGc6oE+VQwBmtxA2OCsIr0sZSeGcbZMmzmEoYuUd5y71OE3K8m5Uz2ohwRqjBuzpQVbjHEz6ggA9Nwpje4CkyjW9oXO7cpbf3W4aVu+zrsEYlA/BoJ94bRhc8XLCFmNxLGIXMQBLc9rCM5Z225KuISsgEAFhVCo/Y/etaT2oSfV17DQCZ/90XtIYPZ7TqRDlUJ61L3iwKdL9Ryt6C/UXdYk+3uA1EHcgTC7sLZlt8WL5BVcFOEoPZz4moD3ELoG0UWVc0gB85TWQjJaXP8dNE7A0Ma8ScS+8hJUNLBZbElUcDYhQKf+mwICnEYh8faw7dYPREB3y/GA7zL/sxqQBJVmg80mmGyXv/Gmk1YOmYNYh8wjhNc0G49t4YIkoQomRU9Nul0VuB7HlNy+JSkcPtGosmZ/7NZBpjqKGqKsrzfbNBPjOENhazWGDx2zAKSIQaN7kNZI60wWTDzFV3Bv1voxOyMHmBr2Touy4TkuWRL37FqMCDDhOSFLrP1sDB4AArEfXxzpbKHmNjQwGzLc47gdFTyzpJZvBzh4W0+Z4PEPu3Kf2vx/Gae6dN4ulEOUhYo5LIz6ky0w9RUn1alJNlBj92+M/0njTv+rB99qaqU0Sco5pRcCqENYkmUPiuy4SJEuOXkBqpyJAZfEWTPZ2+4o4B16pmzb4acSnTPN9fBR5wmsCO8EPimy4jpkseS3iZwGJqCJNRMgVs05SZdYlAhxrRidmIHTeZPJ4nMviR0wwawPkA3XKWILycLA1Rdo2k0IlyKK5l9Hjyc1o/9SqWAL8ToKKGVpAue9wGo8bqTMlZDoRxo5Wf3eKzJo2hLQi63m0gtZ9reQ7XhLF7ZahgQeFHmpa48dlLMD57ycADMRSFOZd8n5Su5EgMvuweud97ucDiOs19oQC/+GwosMXoG61QXbTPL1YYKrQ1lqCxmwjHKoHFA3ZzQKEaaxALfapG8CQmaZJOlEMmSs1pk9aPRRkVIAZUxSqIV2n8xm7pkS0tOfFx2D4372onOocCBWwLodsdqVK4we0fo/uW00Asl5GGL7k4YkEYLdGYrun+GLAlbY3FzFXfIY9vcRkwbQSWDKXJNH7oNJNjuKuQPldiMDOEn7eWVnBaM2WyTjOEL1Tw6BP0ZL8VIhtQFT2+n1hslEphvPc5lsjEsHTBjWmLMr2f2EdUgL93UCp+22lGbIC/tdQVEkn7UKOmaD8ZJbCfk/rtUx8IbnEZiHtDMxyx2n5mN/kp8IwETJT9e4ZnrvpOj7nQA0Vy1kJM8CaBaHi6R6wjKKllVin8wu5LeiROmI0pi75E/v4Vd+itSuJ+F4Z2smF7UykaNMLG3RGI9G0q1WeScZrEkANE69LrRDkERMSmkWxnjsiA6YNvAilHzhZZJPdxwhWHyarUlmvsCOG8lSiFwpWCgThzi69+iBTJR6sUHrKbRkxyxwAKP3aYNfqeq0KWOMtd/g1SMpSoULhrhMRpu4rpu8ZZmCPiMfuS7yNj+noYvdqm00WG1JGGAvsMElEeb67JJ4IwIQkfnfElIwei9D6uD6NGG6eNGTfy3e5RQZQMa0BkvIcITKCQ2Yf7HR1k+YUKX7tjY+VJMq0xVHC015EMZDut4gQXOpXsq3mDr7wmYy5ik6dg/uU/9ovbjRTS+JrTJ2ZhtsUjd+nXQ7guPCVDXbWvqwUOq4ULXzJ0vdtAFPJphsO89ffDYLKBYY3Imn01ed6XQxirdEPFEc2URM8Y2KFDElyoKfKobykAHrG5ghaZ7ss40U571C3KECJmXI7vNOqjJCRKCc6S2mAUiZKQqqp+SZeQWJNFPmm3PZwUMi1HowpcqakfnDTvBk+cJyIBc9fdR+Jg63jO73kXAtMkBteTz0Bh1prvgjWYQ/oe3UuG7nIakahcOGt6usjgG9rM/rJvIDohyxc6mnYpOKOFuKwTQljetFdTUVFbfDBk4SNJ9DQkHuUknGNlvKGp3WQNZqId2oMoezFoYlUakyTf4D5bTKpOlCEjSk1WbJbYe8IiMcApxrBGUlICeFTQX7Pw2KhtAdMUhYcC2r7XnSF0u9cKHOloiE2e4rcJE1Jn+MXB7nQaL1iSwwQK9zt9ZVgZ09chPmV6WN4re/Y1iBvvub9WlcJPHOYLsqhjFQoPOn1hhtTJKzFh2iV+z2E5EyZM9f3uihAeZkcMMnjvBW+qOQvBbR/yazZU+GKTm71x0I9NIhmrLAkuZM++BuMyFwTtei8SfPHJpIy5ZFaPTpQhQHxKLrmgs0Sm1xhcSjei5IxWzL/sfj9lk1ctAgSoKGIUFJMZMfaQzSBxdjaio6kcgEdRPZTDqS7TuJZZM68IQBpXY3z2Ys+mBIWfO8yIuwAW1jedRlIMbo0ah6mLvxK296IoCnPW+kqGpkkMbnENb8lQ17WO6ZLqi0vHjBXfCvjcjOmXkXDBGoEjCZ9QuN9HOZ/7XV9+bIivqKLJm+iUoJK+bgkqXjb7ZC+Kjn+EOWu/j+nLv0kSiwAC6lgCwBLR95xABBsIinLhRTMuOFEGcxEMpghEJWQTa2V6gKFTRhV+pGC0RGPpdb9Ce2MZCW6fY2Ts53wW3j6tpl7F8ZB8n3rvrG7Ao54dqlx3pkwjy2shmm1xSMqYF4g2MHP1dxERm+axxBUKD/WiJxguzBZZ4vZTFI3Za+4Cw4Y3ZuopGfo2efxlt4H08Q8HvuU0kgQFZ7Rg3vr7SSdLd5htcUjOXEgs4FDGVbUjmJs0IhWDOvA7GomgbgWjknG5HjdcxjlvobnL3oSSvM+QMX09lt3wKLnXGTLTg1xsKoUZIk2s64TUGf1+Dt7VgQMf/0EnykOfPhGUnl7ihFk+8z0AUY5XfL3gRnMklt3wa9iix/tJUL1q9i/6PqIhzZba0MwfqS/zneQHQtiJs1ZTuJyas4LEI3tYN5wJ8y/7MREamCwx+J5reEQkrCqFH2hc7qzZV/nFl8OJ5KxF3gYCj4U3XF07KwUW1/jFYu/26yYLhLQpq3zudwiJ8gQnk/XdWH16SPOytdNPSwN4RW+atX3mn0OWBETFZyIyboLHuFHRQ21ogciQe5KQNsvPAg38Gaqw9/2H0VJbAFW9sFqhF5woW+vPY8/7D5NZMr0SZfoc8vMykeuxCVI0weO48dNgiUhAXdkRuB2eIWNnWRl53YirjFGIGrO9tZoErgcLWRLIwCee8tfrGwoY1dMJ0bUZU3NW9E1YUUmYs/YeEq64jOdw+TAkd4yg/DqfhlObWJZ4tGt6nfMDKEaFGhNkGvdp5v1MnHMNxgW09LuFklJnwGyL8xwmEoOMECV1WiiFqPgLrg50NJcP+rW6JgMAQG2A6QJHOIn0eQuuDjJkLCo+w88L0mKpn9s9v8/3b6zMw94Nj5LBYxda3PeCEqWqKpAlAbyzDfs+/A3qSnsva4hOyIQl0nNSRykUZnezKlM07Y1d5URlZzaT331s7NnapQAo9boQqqr4zQIfFOnXFZIbms/IIVMxz5UZRJO5MhNhjU4OwgKfjRxNRvh7ThOmhNkdbaEU/FUz1bDk5Cd+OoXhxJk9/4HdO6K4llbw9zCP17V0FZV7D+y4lGmYHORAOoryP+xWhNCqPK4RgGnSCFcPnChbfK/TS/Hyu5pBZyUnP4Oqqoj0yrJ1J8oIhcK8rrIpmkWSxvDpjvIzW3Dosz/6zdK50OK+F5QoZZH3swiOfvFnr8htwOWF8RMX+1zRborLkzQWZVR8Blz2JjRXe4LRbZSKA72MgqijtfOFhyap31TtSwidDKHbPU+T6e/vJPa7JnOvIwFzFsBDDjNiw9y5c4iT8Kn3UFJVFSe2vQDeO8Y0XKgtOYiKgh2edUQBf7K6g673GwwoAPc7TCR5aLLGYu6l9/UaDgmErjAB4BHLCJn7rVnnTdVnBv06ouCbV9Wb0PRBViTjIBzttWiuOYuoeN+EgImaPblG5EisPDF9DliDJeBrFh59H6d2/4t0tfmIcgxblN1VmVVVxdl9r6HoeOAxnCkTl5KfFwusX1ui1lqKjEv3xgo9d2aPQezVDWvU6EO6HS1D+j7NtQXk57wQZru1RDmwzhbP3JkudZZYhcLP7SaEuyP8FYuAMq8LyLvacWLbC0OKl/Vt+TQjb+dL5PEbRh7nQnjtA+FGtwFLvPeEohnMW/cDGM1RA3oNW/R40lmUotA94nmDRT7ji1O2NZQMOv6hNWJ6s8096kU+AqstPuDppPPGHidLvk66dbxv1U3oRYP07L7XUHj43YCRmzFtUUpai1ITciw4+BaKT37S4/kRsWmITpzotZAoMu85WaaJVqUlIgFGS7RfecSuPgQptG1Z2sUx4DCCIpM4K08BxUxoNmu8SpNSC0tkkp9ISDDoSu50neBTJQbfDbNCuAAVT1pdpK6vsTIPJSc+CUvo5sS2v5FpnWdYGe+Yw6sgP1Nk/YZtTVty26ATVlr3c26IBE2clIpq2lf21iXzN1BoiUnowzrfq9lbDRUnQNMsqXs2qxQyFRrTJRYZXuvSaIlGQtrMngR/8A0/b3KTUUSpRpmIZtixS5S0ZvRCPitjk+Z0yt//OkpPfd7j36Rriniv4jmYVQpTNKdxfEouJMGF5uqzADyiGH3VMrq1RDmEuSPtzeXEPShm5JBNMJyjicUmBlhgwcAanYw5a79PkjtX8BzWhzm5U8koeEkzI7vg8NtoaygK6XsUHf+IiJo4aBV/sroQztxovErjQYeJWEnjs5cgc8blg349rXcwRwxd/Pg867sKHqtyEOEFTRihr09WzCho8oavXPZmONpqETd+Kvl7rsjiOs1amzB1TY+RK+ePbfAbu7vJKOJ5i9tPWIMbopDKqCZK1uCzbEwq8LzFTToAAODM3v+iqnC3378ZP3EJUZ+JUClcx3OYqjmN41Jy0VybT+oz8/qpZVQ02fOhlCC0axZkIRM6109bDzgU3b6k9LmYNO9G8vgulwmT5fAmdz43CqRWVVVkHNv8bMiG3bfWF3nlvzx43uIOOJYgZGsVwM/sJuK52GJSMHP1nUN6zdjkyWA5E7H0Q1XMpFUdb2scJFHSGqLsQwlIBfwEqdsaS8g8dgBYLbJYKPiSOBm5/tM2q8/vxblD75DHX3hJUgUQoXbxhJkI44xNouR8vb9mhYIK4FmLG1s1A95P7ngRjZUnfTeNNSJj+mXk8c1uI+aLvtKZ+JRctNUXBR0r1JazDGUaXGerr/unJITzobUdDtFDFDidNO9GUqjOqcBDdl83SbjwrIbAnJ2NfvHEQYdsBBeOb32OBPy3GkXs5sIbw/qOpmqA5UyYv/5+QnKDBUUzZHiXTaX8xiMMiSg1B3VHU9mgXoPR1Dj2tysKNOu9s6US0YnZpOB+ouQrPE/OXuSnPdnWUIyTO16EdkLpc16SZL2uO+AbBzNmiZKiGRL4Nau+E+pZsxuHNe1YR7/4q988kMwZl5GYm1EFUfqOiE2B0RKNNk1NZnE/pGXUnOND6SDREmV5iJIJlIYoDeZIWKMSh/Z6XoVwW7RvouHPHeawFmbbKRV/tLpIMq2m+AAq8rcP6TVP7XmFxN5qGQX/MIe3FGgNz+Eqjfs4c/WdA44V94Zob8cZ4F+5MRRUa9b8YGOUXS2hgKe0py+Ua4jZ2dEImuFILkHryk+cc50v5OVowZFNT5Nw1QlWJpYkAERqqjMMF9jtvuBECQCcV1FGO2dDpoAnrC6SvZRENw599kc42uvITcyZf2OP10pI9cTwuuohVW+srC9oByFxvZQsBEUIrTXkPatDNGkxQaHIdYmMTUMoxlawBrM3ueO57tMkBt8JsyxbPivjv5oky5m9r6KztXpwJHB+L6q9438lqGEvBcqQadyj6WzKnHH5oMZY9IZITTlNWogsyk5KJUlKl725R6lNUOvE6NsL/c1R14Y8eFcbCStokZqzHBGxHqUgWRJwZNPTpBmkmlbwhM3lF9eP1zwwWWJ0ojR4yypM8FdF5ingNzYXOR0FVwcObfQVoWZOv4yUVxBiSZsJVZHh6vR0FTTRar+bKE7zZ5MtdlDfQVVkCN5awVZaJdneoW9Sn4Vh7kXOajCwxaRg9pq7CfFexXNYG2Ytxw9MAo54vQRZ4nFs8zMDnu/i7GjAqd3/Io/fMAuk5zgcsCoUfuHwzVmKHZeDaUtuC+l7dDVRAH2L3Q4U9V7yUlXFr8smWBhNPhns6H6Isk1DlKJ3f2p1JmmGQ86Cm33hsJ3/JEkmB63idxGuHrWa4zQCN9prNGaJ0hLpcyeTui2UDkrFIzYXWr03wtFei+Nb/wZABUUzfqo0NMMhNnkKeFc7Sco0BmHZJSja+cKDIyO3s5XUCbaEcG63VjbOEkKiBDyF69oJlN93GDFJCt9yUAH82er2G696Zu9/BnQYHd/6PCTBBQA4zUp41xS+UiAKnhnkXSpIRnMk5q77QY+M7dDXv+++Jodw7nedn/vdOOB/b47wzdpO6M/S1dbIen+MGZdDrlVG7joyu7uyYCdR/1cA/NHqRlWAPeNPlIkXmqZGFlGOC7BQ6mkFj1ld6ArV15cfQ5G3lGBc5nzEJk/xWIbjp4JhDRDcnX4uSH/wDaWnYLIOzsTnnW3k55YQuoHakzzURAl4Zpp39dAbQOEXDku/s9OHgg5KxR9tbuJiVeRvJ250fyg8+j5a6897whyUiqet7rCWAt3iNmJRV1E5RWPupT+AyRob8vcxmiMJoUSF0KJs1KzDYERneuxLzXpL6GdNUH6c6bkrLGdCZNwEsAYzJs71xCadnY04s+9V8tz/mgUcZQMn4bSixsG07F70RKmd6dvbmId8VsY/LT7BinOH30GrN7PtcYUoUsTqR5T9lItEqxTp7rFEJvQqjdWvRemNtXgsytARpXbjGMyhz/x5kjv3kAH08cOQ3DnLynjN5Eu+nNr9L9j7iVe21Bag6JivWyvcpUCzRRa3aTQtpyz8kp/4c6htV9ZbbWEO4XV3aIQsJNE1KIuyq+62v2w81cN38IYqkqcge9bVMJgivM0BLxCP4BQr4z0T30fYyfeeXTOhxjRRai9CVh+u30ajiO2amrzjW5+DJLgQnZiNlElLkZA2yxv/8rlj/Tlm2ZL2ZkwY9Hfgne0aizJ0do42akiFqY6MM1o8yR1vqct0kcG3wpzcec/ksyQk0Y2jm5/ptdhf5B04vvVvxFLZYhSxxxC+UqB4lcYDThPZGOMy5iF7ztVhvR4M67n25hBalG7NSw2m44xmOFLKE6lSiO/js1EaqtQWqidnLkCmV2C6+MQnaPG2+DpoFX+2unqtb+ZUn8iN0RJNhrKNcaKcQFyP7H5iZC9Y3Kj1xjOcHQ04veffxKrssky1N6q/LzexW3/4YCHLQsAFOlSwGpcnnC1cEbGpmLXme8Q2uIbnsEYI3/t1xSubvVZhZ0sluZfdkbfrJZKM8JQCucP2ubpG/nZZ8taoJMy+5G5g2KZahs5K1iYxByMfWFd6BG6HL6SU3UfpklnVHrxWP4uS5Uxobyrz6+F+wdy3RzBJ9ulWRmnUiMY0UdIMR0gqVu1bHMBFqfiTJsZVVbgb9eXH/IpYtTM4mH7WnfbmD8Wi1PbFSmHaU+HuTEjOWoSJc64hj+91mv0OklCjnfb0g3fdy8qCnag65z+TurJgBxmUJUHFUxZ3SA+i7rjDaSBF5QxrxLz19/eqchNKdBGZK4TfTXudBkqUna3VOLHtb37E3df8Je30U239JeCJWZ7c8Q/SKbfLIJHBfr1hhqadM86bgxjzRAkA8Zr4T3/zjs8xMt7Uxrh2/YvEPTzE64stmfoJQmdrSFngHUMgSl/bZSjFoFwaN15R5LDfh8kLbyWxXoMKPOQwhTTB0B1nWRmv+sUrXyHzjRxttTi9x5cVf90soDCMqkDLBRbXalTkZ6y4Y1hiY6qqQvbGEEN5CMjapOIAWnNF3okjnz/dg1xn9zHUL6oXixLwaEt2zZBqplX8LQiPYHo3EW6dKANcjFlBWDHvmgSUe8sf3I4W5B98g/xNG8/oS/gqSaH9ym/ydryI41ufh8jbB7PafYQWQvdJu6R4Z2vY74Mnu3svqURIVGg86DT1a5kPBR+YBDLrxVNf+VeIvAPHtj5H4panOTmspUCpCo0faBSV0qetRerklcOy9l32JlJa1hrC0jKjMvCOM1VVcXzrcwEFrDM1Cl09LErN77VdNIK7E+c0LvdLZjcc/SThzCqFaV6LkjWY/RTTxzxRxiZPIa2M80UOhn42pgRPD3HX0yrObkVrXaHnRml0AaP7qEtbGECtpfr8Xux460E0VJwY0OfXLsRQpkFatR0PmhKkcIIz2jD/sh+T7zRTZHFHGGfuqAD+YnWj3ksSna3V2Pn2z4hknZ1S8SeLK2xDHUyg8JDdTPqKoxKykLvs68O29rWzacpDqBFg0rbmBqlhcO7Q272ufQrAkl7i1tF+tci++suCQ28RwyOPlYNKwi0QWTJlNTFtdsjrVkc1UbKciUiImVRgvtR/l8g5VsYnGiXtM/tehaqqMJisZJMnaQaO9STKwDedd7bh8Od/QmW3eFmfRKlZiKYQ1iHWazaOe5iIEvDEa2et+S66khjX8VxIpwV2h51S8bjNBdF76bQCys9beCLjFQ7c6zCRmj2DyYb56+/vd+hVKNHllnqIMnShBT+xlyAsyqrC3Sg6/lHP19F4aL2NrAhUHN7eWIpKb0+/BBV/twQXJ12m2ZfJWQsxUjBi5nonZ/vGPCzng0tc/M8soN0bi2lrKEH1+T0AKDIFzyOY0fMrWlQK0/uIuaiKjLwdL6K+PLgRtgxnCgtR1mpcMWd7w7Dej/HZS5A96yofoThNZFxuOFDEKHipW/xqs1HEHkP4RgBcyXNkaJtnPvg9fh0pw4EGzZjkwhBalOYBWJRtDcVeVSfPXjqqGYpnssaRBM0MiQnYFJKqcfM9RKni9J5/k5DCxyaxX80FwDPFs0vNn2GNSEyfrRNldyRlzCMF34tEJqgkgoNS8ZpWHPbgm5BEt18PeKBB7PNFhoxD0HZb5LMy9nlH2KqqgmObnwlqkh2rWYiWEBo/FYxKAvwtdQXDfk+mLP4y4lOnk0Pnlw5zv0oyQ8FGo0jU6GtoBS+GsRQoR2LwHU1IYdK8G0kt7nDB7Wglqljt/QhMDxTaukeTpiqkOwS3HUc3/5UkJI9zMv6gse4dHfVI9c73oQBc6e7ZlJHmTb5QFAVLRAJqig+SLqoWWsUbQcaXL+U5Ygknpc8N+zz4UUmULGfCeK9VaQCF9UG6el8YRZR5XRa3oxUlJz7xq70KNHnwck12M1Yj41/BKPijzY1T3gXrGXj2TL/lFSZrnI/wQ9ivK0HFWW9httvR2m8HS6jR1brX1c6WqFB4UFOMHQ48a3GhjJHxlNUVtlKgCG8HUtewq4S0WX6ixsOFqsLdxOo6ZAjtcN0kWdv+GrhX2jP87W9ERKaBVvCExQUBKmq83owkOL0app7Xu1Rg/dx6m0oRTVOzLR4UzfjVTL5q4oNSd6IAXKXZ8xnT12EkgR5JH0YryHsFbwgq26oAeFkj4VWSt9FPK3BKN4tygkyTEiSa4fxUwxtoBRKAP9hcxO11tNfiVD9is9qB98lyaC+pVnh4qDqOg4HBZMO8y35ErP3ZIotvhnHmjpsCHohw+o0zCCn5A/iJw0Q0TM0R8X4z0IcLssSjVDMjZhsX2hDDOIXp5g73ROmpz0jyRqaAp6y+rHQN7T+vJiFthueQUSms0hCaVhouMj4D1YV7YG/zSA5W0wq2G4P7XvNFluydyLgJRMNBJ8oAiErIREySR/AzQaGwWgzOqjzBSTip0a5sqcknAfkckfEjXK0Aa8qkpVA153iHd6/YKRVP2nxCHNVF+1B+dmsfZBJBCpOTVDqkfRxbjSJxgyrP7RhUl8WQ70t8Bmau8o09uJ7nsDKMyR0+jJz1JbcB87yjQ2iGw7x1P7wgwrBlZzaDd3WQkM9pLnRutwEU4hRKszbNPcNW7fV+IxjeMvLI146Q0CTQBFeHnxFzDc+RNa4dJxIRm+o3nuMtkxCUcAkF4Gsuo8ZgWo+RBnqkfaDs2b7ukK+6jMQ96g9vaGKVFfnbiLtoAoUs70kVoVJYo9ngmdMv9xPRaNecokWMgn9rXvPM3lf7jFdavZp5nBpauaw2SsUur7Uh8k4/t2Y4kTJpGenbpQDc5zD6CReMBswRGXxVsyFzl30d0YnZw/457G21KDzsI5S3Q1wjmiX5DmtbAOUdVVWRt/NFUqd6lpXxVrfple2UVoy3HYkTZhNdyAyZIVUjU0XfGmhvKoOz0yPpVkUr2BmkNblaYMkeNdvikZqzQifKfl2GzPlk8SYqFC4P0nI5w8rETZVEN1FDB4A53nKj690GUi+XOGE2IuPT/YiyrVss5SNNMbQii33GK7Vx0akhzg6/ZxLIKIXSU5+TGsPhxrTFXyUqOiZQ+KXd3K/69UhBvELhAYcvF5yaswLp09YO++dQFRkntv2NkNRhTiKCxqHCVM0BFmiUbvmZzb7plZRHJb675dfup1reAYqikD3bJw7yJZen2jFXM9ivqeq0n+ESjDVpAIXbNUm1yQtuHtbyrFFLlACFqYu/Sh592WVEZJCb8XWNBaidqDhXZBChUrha43bnzL/J61Z0alxvf6JUAfzV6mvgd7TXouDAGwHfWyt9nxtioqxkFNKZoqoKjnzxZ/Cu9uG/MzSDeevuJ9b6OIXGTx1mjHS7kgXwc4eZrKOI2DTMWPmtC/BJVOTteolkujtpFc9ZQz/vZ5qGvLRK44BHE7Lg4Jvk8UtmHg0BOoLaNO2zgjdEkDZ5JdFsnSQzuIY3+HXrdGXOKxkFu4NUeLrVbdDMvEpDijfDrhNlEIgbP5X0HEeqFL4dpOyX1qrUYorM4DaXkcyfScqYR6xWUXD0SpSAR/z3aauvC6jszBY0VZ8OQJS+4PM0MfT1hm9r2jZdnU048vnTQ5pDPuj4l8mGuet/SE79OSKD210GjGR822nE5K4JigaLX+fRcOL07n+jsmAnOYSfM7tDKsvXFRbxeTRUD4syb8c/iVd0mJOwpRf32K6xTUSvDgLNcCT8AgDfdAW+hm+ahKAy+Bkyg5s0a2fakq/6qX/pRBkEpi+/g2Ra1whcn035Wrxh7hnvYVRtEofC5Pk3a07B/pV/TrMSPjMKPqtAs9i6YIlIIO1bKQodskFRZLFSnmx8l0vUWn8eBz7+PQS3fdjvTXRCFmau/DZ5fJPbiOUCNyLX0UqBw9WkHIzC7Evu9qtSGA4osogT215A2ZnNPkvOwpOZ5yHdN5KvBjkiNtVv1Gtt8UFyyHdSfVuzWlENVfGRefq0S0kBeqD8QQOtBtUkQAO412Ek9cypOSuGvY71oiBKa1QSJs27gZyS33ca++0B7yK1vD5iPslZC/wm32mJUu7jHPyPWSDzXpydjTh3+J0ezxmXOd9vg4YaNbSC31hd6LJvW+uLsO/DXw97fSUApE5eSbKTFIAfOk0Bi/svJNJkGvdpSpmy51yNcd655sMF3tmG/R/9DlWFu8nv/mcW8JExPCIf2jZDbQugIovIP/A6efyKme/TmtX6ZdowFsuZkDXryl7/3cdBZrqv5g0kY260RA9rf/1FRZQAkD3rakTEpnluukLjK+7gXLz3enEnKIpGzoJb/KNGio8o+2o6cVIq/q45gctObUJ7t+HyKZOWaogyPPqRhayM30S4yDwge2s1dr/3fyg/u2XY70/u0ttJyMHk7dyxjZDkjkkFHnKYYfKefXEp0zBlwa3D+hmqCndj59sPki4VBcBLFrefTGAowajAUo3nNX6ibz2WnNxIMtLnGblXlzsw/A2IzOmX9dCd7Nojm4OwJhMVGrdr3PaZq77TQ55NJ8qBxFtoBrNW30mKgW/gjaSMoC8c56SASiwpk5b5zejpIk9yWvZjsR7kJKKAoqoKTu16mXRWAEB0YjYpoRiv0JguhYcsT7EyfhrhJEXBssTj1K5/Yf/Hvwuq5TKU92fe+h+SNtBkmfbLLF9I3Oc0kfCHyRqLuZfeN2xKNB3NFTj4yWM4se0FEhqxUyoetTnxoTF8veuLJI643VHxmaQ0yO1oRdHxDwnl/dPC9xtD1GoWdI/nsgZzQKtys1Ek88R7XTPwTPzsOsBScpYjKX0uRjpGfCFcdOJEpOeuIyfmgxpJrL7Ovw+7uTY0zfrNFvYtAp+VagnicvzD4ibWXFtDMSoLdvgtg9TJvhqwG93hi9tVMwoeiHRitybM0Fx9Frvf/SXydv4Tzo7hEdEwmqMw/zKf4s48kcHXLnBy52reQEIfFM1g7rofwGiOCvv7drZU4ujmv2L3uw+hseoU+f1JVsaPIp04zoVXfPlmzXrTrsNzh94iMfXdBsmvsLxXouxHVKO7VakA+DiIQ+BKniMF/0ZLNKaPcJd71BAlAExZ9GUyKTBFoXFPEC10OwyiX11k2pRVAUe+ak9LcxDBlTZKxSsWn+t07vA7fomdjNx15DXni2xYi7I7vR1Ev7e6SLxJVRVU5G/H9jd+jGObn0VbQ9GwHGbTV9xBHt/iNmKpeGGSO5Mlxq9KYtqS2/z6+UMNRRZRVbgb+z78DXa+/TPUFh8kXkYnpeKvFjcejnCijlbC+r1nSQwmebPdBlMEJkxd47Fk22pR5R0JzFPAK0EKjWj3Asv13G+swYzkbF8M9AAnEk3R3pAh+w+um7Hy2wFdeJ0oBwmWM2HuuvuI1bJKYLGe73sjihTwqcl3wmkLy3uzKM1Bfp4tBhEl3lOZd7ah+MTH5G/aRUoB+MowWFcHDBK+H+nEW2aBCEmoqoKa4v3Y8/6vsOOtn6L4+MeDmu8cLCZMWY30aZeS732/wxjyzH9/iFS7xu16Y3TZi5E54/KQv4/IO1FdtA/HNj+DL/5zF05se4FMGOyK1b1p4vHdKAe2GEWoYf7eFIAva9ZZ5ozLyWFddGwDScZ8YhSC1vaM03htxgDqQ6oio6H8BHn8sanvDL5FpfCgw0REedOnXTrsibUhcdBo+aBR8ZmYtuQ2Mq3vey4TClmFKAcFwkajgFvcBhhUoK7sKNyOVlIwG2gRJCoMioLQzVMBvGzm8ftOT393ycmNyMhdR14ra9ZVKD+7FYosYqnIYbYk4gQbXrfLQat4zcTjY4OAm9xGXCawpG7U3lqN/INvIP/gG4iMT0fihNlInDAHMYnZIY3b5S7/OjpaKtBaVwiz6unc+UmEs1/5/1CRxQMOM5EXs8WkYObq7w75dVVVhauzAe2NZWipO4eW2nPoaC73ywR3oYlS8IVRxCcmkYRnhgOrBI7Ew1mDmVQjODvqUV20j1iTHwygVTLBT7U8rsffPVMaPQLLlYyC06zU5735icMXM46MS0fustsxmsCOpg+bMX0dmqrPoK70MAwq8Au7CT+NdPr1pWrRQanYaRCxjuegKjIq8reRjhyyCDTueNIAvKM8VsZhTsICkYUs8Sg++SmmLbmNLKysWVei6JgngH6X04R7Ix2QhuEatdMq/mVx43WzZwNdwRv8hqh1NJWjo6kcRcc+BMMaEJWQhZhxkxCdkIWI2AmwRiYOmjxpmsX89fdj17u/AO9sQ4pC4ydOE35rc4Xdqvqqy4g5XbNWOBPmr78/oMsYCLLEQ3B1wtnZCFdnI5ydjXB2NMDeVgt7a1WfQiQCBRzjJHxhEHGUk6AM856wKhS+pckg58y7kWSQS/I+h+odSve5Ueh1n/RPlD3FjEtPbyI/f95PbPLrLiPpDfd4hz8YkW2KFw1RAhRmrf4uOrzN98kKjV/ZzfiFzdmr4swmo4coAY9M2aS51/sRgVbRepzMYCBzFF83CVjgXQDlZ7Zg4pxrSYHvpLnXo/r8Xrg6m5Ai0/iqy4hXzcPXSeOmPN99k1FEpkxjichhieAfM5UlAS21BX5uI81wiIhJgTkiAWZbHCwRCTDZYmEwRcJgsoEz2mAw2Xpd6EZLNOavvx/7P/odFMVzkHzVZcD/zOEbDjZPYvElTemYwRyJc0c84iGyyJNRqVrXWZFFiLwdgtvuN0UzGDTRKk6yEg4aJBxjpbCqHfWHO9xGogcZGZdOQg2S4ELVOU8XkAIMuG5zAlknVI8C/Y7mCrJmBArY3kdJ0A1uA2723huKojB77T0BhTp0ogwxOKMVC674KfZ9+ChE3okcicFPHWb8weYKeJqfY2SUMgoyZRpuRwvqy49hXOYCX+xEY1GOH6B6dxEr4ygnY57IePQFT32Oyd46TYY1Infp13Fk09MAgJvdBpxipbBnPgOhlFFQyvB43cQjWaExR2SRKzGYLjGI7fadFVlEe1NZjxrRgBYkw/nFeP3DEz7r5UtuI4pYhQiMhBIJCoWfOEx+JUnOjoaQZf1dlIoyRkEpo6CAlXCGVQL2Rl8IrBFYXOY1AiiKwoyV3yJGQOW5ncQSPsJJaBhA+CNKoUj/tSUyoUfCpez0F+TnvZzUa5jhSt6AOzTW7uQFt46quOSoJkrA05o1f/2PcfDTx6EoEhaJLL7vNOF5zWRGLT43CrjbmykvP7PFjygjYtNA0QxURUaOxID2nsDB4i0Tj3mihVisOfNuJIt1XOZ8TJi6BhX5271xGjN+GOlAM61esGtXSyuoNQrY6F2/yQqNbIlGpkwjQ2aQITNIDPLAUGQxKGuMAvBjhwk/iXSiKoQkw6kesYvBjqdwUSp4eKZdNtIKmmgVTbSCJlpBI6WikVHRQCtQR+AeyJBp3OP0pR+zZl3tJ0Jdkb+N/LxxgNZktkZjMjohq5s17kD1+b3k8We9vPY1PIc7nUZygKVMWoaJc6/FaAU7Wj94XMo0zFr9XRzf9gIAFZfxHFgVeCaAZNQOg4Q7nCpMoNBYdRqO9nriTrCcCZFxE9DeWAqLSiFTplE8gCFP+ayMYkZBtkyDd7ahoTIPSelzyN9zl30DrfVF6GypRJRK4RG7BQ9FOPstzB1W4jQo2KP5nQEUEmQKiQqFRIVGvEIhQqURoQIRKg2bAlhAgVEBGpTfnCAVIN9NpjwZYAelwgFgocCiKoTaixRF4Y9WN1nIpj4IU6FUOCnA7SVHF6WO2k0br9L4P7uZjGSIT8nFlEVfIn/vbKlEZ0uVJ0xAKTg2QC9mquQLz0R1I8rKczuJGEsFo/SoyaQA3O4y4hZNKCQxfQ5mr7kLCLoVQR3Ac3Wi7BcpOcvhdraRHta1AgeDSuFpmxvaCSROSsVug4R1AgdARUXBNkxd9BXy99jkKUTjMVdiUcwMbDN/YRRxt7c+rLJghx9RMqwB89b/EHve/xUkwYlMmcYv7WY8GuGZTTISIUBFNaOimgH8u35H3ues01rnNC56RKsUftdpJrOZTNZYzLn0Pr8Os5qi/T7X2CAPeJXN07RBxqfk+hFYxVmfpbq5WxKHU4F7nCas1fSbx6VMw7x1PwwqQSi47ag6txMue/OI6/0ecUur8twu1BTvD1pCLHv21d6L6jmBVogsfhVAUFabmasq2EWygQAQp5FImzUIibSdBpEE9BvKj/dQ9LFFj8eCy39MEiAzJAYP2U1+Q5p06AgmdvjbTjNSvIkWzmjFwit+6jd7GwBqin1EuXuALZMxCoWJGrGKqIQM8reW2nNkHo5MATs1c37iVRqP2y3+JDl+GhZc/kCvcewutNYX4cS2F7Dlv/fg7P7/jah53iOWKKMTMnF8y3P44t934diWZ1FXeqTfOFjmjMsxc9V3SE/4HJHBnzosfmo2hazsKxJ3taO+/JjfDe0isbkiO2BhBwel4pi3jkxRJDRVn+oZKhg/DXMvvZec/PNFFr+1W0aMiISOkY00mcZTnRZkyF26mmYsuurnfkpYANDRXA5He73n0KZVFDID8wjmSyxxej2asL71qZ0bdZyV0Oq15qeLDP7cbkGORrA6OWshFl31s15LtGSJR0X+Nux+9xfY+8GvUFW4G4osImZczogbLDYiiTIiNg3jMhdClnjUFO3HkU1P44v/3I0T2/+OpqrTfiIUWkyYugZz1/2AdCQkKzSe6rDgKs0gpE0a/b9yjQvBGa1InDCLxCKWDkL550i3nutAGJe5ALMvuZu4IVMlBo91mkM6Y0fHxYc5IoM/dlowzrtOWM6EhVf8NOC8n64RDwCwnxv4CNxLtDJtmqSn4LajtuQQebzNKIJRPZ1nv3NYEK058NNzL+21VtLeVoMze1/F5lfvQd7Ol3pUV2hnZo0kjMgYZc78m1BXeoiQoiQ4UXVuF6rO7YLJGouUnGWYMHk1rN3qsZKzFiEiNg1HPn8a9rYamEDhLqcJSwUOf7e4scMg4g6nASZQaKrKg6uzidRRjp+4FHWlRwB4CrW/GKDL4keUmsXaHSmTloEzWHB08zOQJR4ZMoM/d1rwJ4sbhzlJZwUdms1J4cveOsSuSaImawwWXP6A34ym3oiyr26ZQEhSaOSKXf3iNiRM8AnpVhXuIp6dg1JRRit4zG7xmw9FMxymL/sGJky7xO91VVVFc/UZlJ76DPXlJ4Be6NsWPX7EKgmNSFMmIjYV4zIDxyncjhYUH/8Y29/8CfZteBQV+dv8Oids0eOx7IZf+5UAzZQYPNtpxR0uA055M4CqqqLSW5ALAEnpc8lYzxkSQ8Z9BosWWiX1dfa2GvDOtl6fm5g+B4uufojElqwKhYftZnzL6euF1TG2kSLTeLLTjC+5fCQZlZCF5Tf+rleSBFS01J3z/oSgVIK0WCv4vK/xE5eCpn12VNW5XZpQE/DHTn+StEUnY8VNv/MjSZG3o+jYh9j62n048MkfUF9+nJCkBGCXQfRrb82ec+2wz1cf1UTpsSpvJBdNBfCuiUdZt7KdlrpC5O18CVv+ew9O7/kP7G21xJWef9mPMHvNXWTeNqMCl/MG0kkDeEoduqxWhjVg/MQlgDcqcyU/cDGLUs3n6/osvSF2XA5W3PwHMtOEAnADz+GZDkvIpzjqGD0wet3Zv3ZaiRpQV2hp6XUP99Aq0MLZ2UQGgdUwit8kxf5gAIUrNDJtaVNW+4ixvQ4dzRW+g16hYPW62hTNIHvONVhx8x+IyLazsxFn9r6Kra/9AAWH3iI94QDQTKv4n1nAt6Ls2GGQYPUaJGZbHFInLRvB1v0IRVessrbkICh4hETvi3QgW6axluewWuRIobEkuFB2ehPKTn+BhLQZyJp5JRLSZiJ18kokTJiFc4feRmXBjh7xTVdnE5qqTyMhdQYAz5zvirPbAai4QuDwjlmAewBRnlJGwSKx67UbAUzt8/kmayyWXvswzh54HWWnPoeqqkiRaTzRacEXRhGvmfkeI3R1XJygACwXWdzhNJGuGMDTjjlz1Z1BdbQ4NIfz+QEmcdbwLIkzxo2fhqj4DPI3bWyy+2E/Y+W3CUG2NZag5MQnqC051EM0JI+TsNEo4gArQfZ+vS/ZfcZI9uyrh01Y+aIiSgCYvPBW1JUdgarIuJw34EOTiGJGQbGFx7/AY6HA4iregJnk5FXRWJmHxso8RMVnIHv2NUjOWoiZq+5Eeu46nN33Gppr/BMtlQU7CFFGxKYiIXU6GqtOIUKhsJZn8ekAYpWNmq6TLtn9fjcIzSB36e1IzlyAE9v/AWdHPSgAl/EcVggs3jEJ+MQkDoiwdYwuglwqsrjV1VO9Pzl7EaYv/2bQosOOjnrycz2jDugz3KDxoLI0kxYDEWVUQiZy5t/krRem0Fp/HoVH3kdj5Um/50lQsccg4X2T4OdtAcBsifHNzDFHIW3KmhF9n0Y0Udqik5GWswIVBTvAAviay4inrC4S49hnkLDPICFLYnCtwGEVz5Ev1N5UhmNbnoUlMhGT5l6P1JwVWHLt/6G+/DgKDr5BOhfqSo9A5B1EcSVz5hVEnfo63oDPDSI5AfuD1tUZqPZjbPIUrLr1cZw7/C7KTm2CokiwqBS+4TLiet6ADUYBG40inLqFeVHAAAorBBY3uQ09dDu7ZMjixk8b0Gs62zVEOYBW0dUCS2ozbTEpSNQkVJydjWhvLAVFUUicMBuZM69AfMp0AEBrXSEKj76Pxso8f0+NUvGFQcKHJh6Nvbj/X9H0gGfNurLfWkudKPvBpPk3oer8XiiyiJUCi/eNDKmH7EIJK+MvrIxXzQKucnO4nOfIsHtnRwNO7ngRRcc/xKR5NyJl0jIkTpiFyoKdKDzyLtyOVlSf30s0/BInzEJ0YhbaGkqQLNO4VOCwKUirUitjNVBFGsAjpDFtyW1In7YW+fv/h7qyo54TXPEQ5k1uAzYbRXxmEFHLKDrbjEKkyTQu5zlcInA9amjNtnhMnHsdJkxdM6j51toZ9Y1BEiUL4DatTNv8m/wSKq215zBxzjWYMPUSWCITAXik+vIPvtGDIDtpFRuMIj41CH1qkC4RWUzzeoGc0UZGvehEOQSYbXHImL4eJSc/BQXgDrcBD9tcAZ/bQin4r5nHWyYelwgcrucN5KR0tNfjxLYXUHRsA6Ys+gomTF2DlElLUXJyI2pLDhKiBChMXnArDn76OADgqy4DdhqloFxf7boPJOwaLKxR4zD/8p+gpbYAhUffR1OVZxazTaVwg9uA690GHGMlbDWJOMhKEPRE+YhGokJjmchgucD5FWX77ncSsudch9Sc5X6Z5oFCW/0R7DF9Bc+RdsjIuHQkZy3y+3tKznI/L+nc4XdQXbjbL97fRZAfG4V+e+g5FbhDMw5i0tzrgtYN1YmyH0yccy0qC7ZD5J2YLbJYIbJ+Q7W6Q6A8LYtfGEWsElh82WXEeO9isLfV4simpxGXMg25S27HpHk3YMK0tVAUiSzShLSZiE2egpbaAsSqNK53c3gzCDEH7RoZClFq3fHFV/8CrfVFKDq2AQ0Vx6GqKih4NBjn2Vk4KRX7DBL2chLyOHnE9o+PtbhjtsRgrsRikeiZZUMFeFZ8yjTPSISsBYOyILtDFn1tv8GsviiV8nOBpyz6UsDyHFnicf7oBpSe+gyy5NsHdkrFByYBHxvFoEVGrucNpMHCGpWEjBmXjYp7OiqI0mCKwOQFt+D0nv8AAL7tNOFIpKPfm6MA2G6QsIuTsFrk8BWXgZyezdVnsfu9XyBt8ipMWfTlHid57rLbsee9h6GqCm5yG7HNIPWrQ6hd6vaWKjTXnEVs8tQh14bFJE3EgisegLOjAeVntqCiYAdE3tNPblEpXMpzuJTn4PaqbR9jJZzh5JBKmunomxhTFBpTRQazJBazJYaMje0OozkKqTkrMGHaJWRg3lCgyCJqiw+irbHET78gGHzLaSSaCEnpc5A4YXaP59SVHsaZvf+Fy97ks1Yp4FODgLfNwoBGXqTItN9sn6lLvjYkC1onygBIz12HyoKdaG8qQ5xC4asuA162BCecIVPAVoOIXZyIa3gDbnUbYFUpqKqKioIdqCs7imlLv4bUHN+Iz6j4TKTnXoqy01/ApAL3OI14pBeXvwtaIQ7OaMP+j34Hsy0eqTnLkZKzHLbo8UO6BpbIRExd8lVMXngL6sqOovr8XjRWnCQK3ibV037Z1YLZRqk4zUk4yyo4xcooZ2Td3gwBEhQK6TKDTJnGFInBFIkhMfGAB705EsmZC5CcvRhx46eGxHq0t9Wg4uw2VJ7bBZG3IzVnBWhNQqQ/DYEZEoM13nZFmuEwbam/Wo+zsxGndv3LL5OtAtjDSfiPhR9QsqjrMLnXaSQNFeMyF+jDxcJyalM0pq+4A/s2PApVVXGNYMB2o4iSASQ1RAp43yRgq0HEbW4j1gscGNUzofHEthdQfX4vZqz8NlE9n7zgVtSVHobb0Yq5Iou1PIetfSR2ojVWRFLmPLgczXB1NuH8sQ04f2wDohOzkTZ5FVImLSWF8IMBzXAYn70Y47MXQ3DbUVd2BPVlR9FUdcrPNYpWKSwXOCz3/spBqahgFJQzMsoZFRW0glJGRiet06cWjOq5dvEKjXEKhWSFQbJMYbxCI02hSZF0X7QQFZ+OhLSZJIwTCnIEVDRUnERJ3kY0VZ2BthXQFpPiV9gd28dnNKnAfRpV+IlzrtWMe1BRfnYr8ve/7hfzLGNk/N3C48wgh+RdwxvIADTOaMMMzXhjnShDjJikSUibvAoVBTvAqJ6pe/dHOAaczGinVfzN4sZnRgH3OU2kA6KxMg8733oQucu/gQlTVoMzWjB7zd04+OljUFUV33EZcYqTe3XBtURptsZhXOYClOZ9Rn7X1lCMtoZij5RU9iJMmLoGseMmDzEsYcOEKasxYcpqyBKP5uqzaPbOwenujllVClMlpkfnTzulopbxKHw30goaaQUNXrXvdkpFJ6Ve0LkwoYJVpRCpUohQKESAQrRMIV6hEKvSiFMoxKoU4hQa0Qo1oJY1iqJgi0lF7LgcxI6bjPi0GUHXPgblEUk8qgp3ozTvcyJz1sObiUnxI+MEtfdv8G2XicQJI2LTMHHudQA8o5ePb/sbSR4CnlKf/5l5fDKAMrnumCTRfgmc3GW3BxyBqxNlCDF1ydfQWHUKLnsz0mQa33SZ8KLFPajXKmUUPBDhxDU8h685jTCBgizxyNvxIpqrz2DGym8jPnU6MmdeiZKTn8LmnU388wgXAumyaFWATNYYJHcjSr+F7xX5sEWPx4Spa5A2ZTWp5Ry0JcQakZg+B4le4WBZ4tFadx4ttQVors1He1MZJKFn+CBKpRDVT9ukABV2GuigFNhpTzGxkwIUqHBQ/jNyuh4bVArdq+N2GSScCtHo3q+7jIjodhu63tOm0DACHlJUPf+FwqajGQ62mPGIiE5BRGwaIuPTEZOUA85oCflaF3k7Sk9/gbJTn/fQOLVTKkyqRzgDAKK7jR7OlgJ/2/miZs4OzWDWmu+Bplk015zFsS3P+WkUHOdkPGtx9VoLGQxsKoWfaWetT1ziF+LSiTJM4IwWzFpzFw5+8geoqoqreQ6HOXHQQ7sUAB8aRRzgZPzAYSJdPtXn96KtoQTz1v0AUxZ9Cc3VZ9DeVIbJEoNvugx4KcBExRQtUdriYLbFwWiOAu9qBwA8b3FjlsRgseArjLe31eDs/v+h8Mh7mDBtLbJmXgGTNTY0LiRrRHzqdMSnTveLPXW2VHnGBTRXoLO1CvbWmh6TCntYrqAQqwCxYIYkel7EKCEjylUCi8QQStQxrBEGcwRMlmjP1ElzJJlEaY5IIBMpQ+NG9w7e2YaSvI0oP7Olx6jcRlrFh0YBBZyMpzo85GyNSoLREu2VXaMAqH594l2IV2n8SONy58y7EdEJmSg6/hHOHX6HeB9uyjO3fpNxaDUUFID7HSaSQLVGJWPmqjtHpTcyKkdBxKfkEiuva/D9jyIdA5o01x31tIL/i3DiVpcBX3UbQQNwtNdizwe/wvQVd2DO2nuw5/2HIYluXOc2oJJWehSid9VsMqwRZls8KIrCuMz5RPA0QqXwhNWNKDOPNSKH9TxHujIk0Y2Sk5+i7NQmpE5eiUnzbgg4eH6osHg3vHZcBaDC7WiDy94Mt72ZxFbdjhYIbjtE3g6Rd0Bw24NWnh+myDVxfU3WWGJRsZwJFM2AYQxgDWawnAms0QLOYAHLmcnvDKYIGMyRMJojYbREEy3TCwXe1Y6iYx+i/OzWHg0LpYyCD4wCdhslSFD9ZnmnTFzmDcNEwBo1Do72WkSpFLIkX3MGCwoP2k0k6ZSQNhPpuetw+LM/+YlYVzAKHrO5QlIx8S2nEYu8IjQ0w2He+h+MiprJi4YoAWDKwlvRXH0W7U2liFQpPGy34KcRDriHEEtTAbxlFnCGU/CAw4Q4hYIii8jb8SLSpqzC9OXfxInt/wCg4m6XCU20gqNeSzZepUnWOzJuAikJSs5aRIhylcDhHZOAdlrFBqOADUYBUyUG17s5LBE9EleKIqEifxuqCncjI3cdJs69jswKDyfhmKwxHmWapIl9W+CKBFnkIQkuqKoCWRKgyCJUVQno1gNAXdkRvxGnoYbREoO1X3t21MZORd6B4hOfoPTU5z0OojxWxnsmAcc1IryMCqzhOXLvUievJM9PSp+DkjyPOMYi0UeU33QZSGzaZI3F5IW3Yt+GR/1injsNEp6zukOiK3A1b8D1mv7xGSu+hci49FF7j0YtUdIMh/mX/wh73vs/8K4OZMg0fuww4/Fe5nsPBKdZCT+McODnTjOme4VMu0qTxmXOQ13pETAq8AuHBb+1OXGClTFR9LljWnn+uJRpMNvi4LI3I12mkSHTfnJx+ayMfJuMFFnAjbwBl3j71RVZREneRlQUbMfEOdcia+aVARWjh/260yxoIzugeKq9rTosn0Ul0/pGZ9ZeUSSU5n2GouMfQuSdfgf2XoOE94wCigKEKeZLWqWfqaS1EADGZS1ASd5GAMBiicUbELCO53CddyoiRTOYOOdaHP7sKRKPlAC8ZHEPSACmLywSWdzp131zPdKmrMJoxqieQWC2xWPeZT8iRatLRBb3amIwQ0E7reJhmxPbDL7F09FUjoaKk8TlM6jAw3YLloocJiq+mJBWooqiaL8Tfx0fmOyqGQXPWtz4XpQDWw0iIXtJcKHg4FvY+fbP0FBxAjoCEKY6+oiyvvwYdr71U+QfeIOQpArgICfhB5FOPGF1BSRJAFjLa3Uj/QkoJimHZNyzJAarBQ7fd/rc3fjx01Bw8E1Ckh2Uil9EOENGkrMlBg86zIRYUiYtw+SFt4z6NTbqh7XEjpuMGSu/RchrncD5nWZDgQTgL1Y3/mf2BbU9sSPfxjSowM/tJlyuET3t7mKkTVlNEgCXChzMfRQDN9AK/mJ1495IB/Zpptw52utwaOOTOPL5n4KWcLvoCZL8MHo6kBztdTj46eM4/NlTZAgYAJzgJDwQ4cTvbC6U9aElGa9QWCD6Box1n1hIURSSMn2F3D92mIjbSFEUmmrOkgRRrbfqIz9EybV5EouHO80weG9M3PhpmLXme8BFoNp/UUy1SpuyGtOW3kYeX8MbcJczNJalCuBNE4+nrC6IVG8RPk+JjSdeFu1nUQKeBEpXe5hFpfxGevaGSkbBYzY3fhHhRLnGVa8rO4pdb//MG/fUC8UxSq6CqsgoPv4xdr3zcz/VnRpawW9sLjxsc6EwCMK6zm0gJUGpk5YHTEAla8aoUN0s767Mdj4r44EIZ8hUqBaILH5pN5POm5hxOVhw+U9GTYvimCBKAMiaeSVyFtxMHl/Fc3jQYQYXol20yyDhlzYnOvrpbU3NWRFQqdmnTgTc4OaCDg6fYmX8MMKBf1p4OLzvLYlunNr1Mg5++sSAdS91i3L40d5Uhj3v/wr5B98gnVNOSsW/LG7cE+UIeqicTaVwmfeQpSgaWbOuDGx1puTC0G3WtxbHORkPB7GWg8VSkcMv7L69Fps8BYuu+jmZQaUT5QhDzrwbMXmBLx6yXGDxa7ulV4GCgSKflfFApBPVfZzCvQWtE9JmEJc8UaGxfgAzeWQK+Mgo4O5IBw5oRu42VuZh59s/Q1Xh7rFtUY7QGKWqqig+8TH2vP8w2ptKye/3cSLujnLiA6OIgcxJvJr3hW2SsxbCEpkU2MOhGb9Rs1oc5CT81uoMWafVjW4Dfm73ufdx46f1Oc9bJ8oRgknzbsD05d8k5TkzJAZPd1qQLYfmq9bSCn4W4ewx6AzwzBDpXfiC8gtq3+o2DHjiYiut4vdWF/5kdRPVFklw4sS2F3Byx4t+fd5jAtTIJUre2YaDnz6G/ANvEHe3hfKEUx6zudFCDcwKjvRqkXZ98f7mX4/PXtLjd3sMEh63uXsNIQ0ELCj8wGHCHS4jWcUJaTOx8MqfXvB6VJ0og0TG9PWYs/ZeIi+fqNB4stOK1UJoymvavZnC891iSgkBZKq0SEqfi+hET51inELhGvfgPs8Og4h7o5x+LltlwQ7s/eARONrrxqBJObJc78bKPOx85+d+PdO7DBK+H+n0S9ANBLe6DbAQa3JBHyNrPZC61WPu5yQ8ZQncejtQRKgUfm03YZ1mP02YegkWXnFxkuRFS5SAp6d06XWPkO4Wgwr8xGHCt51GMCEwQDopFf9nc+GchiyLj3+EtobiPv/dlEVfIj9/2WXwm7g3ELRQniTAixY3cd86msux+71f9jo17+JzuUeeRVl88hMc2vgkGRvrpoC/WNz4o9XV53iEPg9YhSbjkymaweSFX+rz+W2NJTi+xVeAf5ST8aTNNWhRCy2yZRpPdVgw09txQ1E0pi39Gmau+s6InqKoE2UfiErIxIqb/4C4FN+Qput5A37jMCMuBHFLJ6XiEauLSL1JohuHNj6BztbeC6zjU3IxPnsxAMAECt8ZYinTx0YRP490EuECSXDh6Bd/ReGR96BnxYcPiizixPa/I3//60TdvphRcH+Eo09pvmBwl9NIEiVpU1bBFp3c+5rsbMThz54iJUCnORl/sDoHFAvtLcpxPW/AUx1WMi2A5UyYd9mPkDXzyov+/tIX+xc0mCKw6KqfI33aWvK7mSKLZzusWCoO3RV30CoejnCiwkuWgtuOQ58+7qcN2B3Tlt5OMoJLRQ7zxaGVUJxjPJnxI8QVV1F45D2c3P6PAatejyqLkliWF9b15l3t2Lvh16g6t8svPPJghKPPxF8wWCmwZH1wRgsmz7+51+cKbjsOfvI4KSavZBT83uoa8kylBIXCo3Yzvu00kqSNNSoJS69/dFSJ7+pE2d+XpFnMWPltzFj5bRK3jFApPGQ34QcOE0xDNLw6KBWP2JwkQO+yN+PwZ0/1KiBhssb4ZefvdZr6VMgOKhRAq/iNzYV3NLN9Ks/twsGNT0ASnBe5C37hiNLZ0YB9Gx5Fe2OJx7IE8C8zjz9Z3UMmqAiFwnc1XTVTF321Vx1HVVVwbMszcLR7+rxbaBWP2lywD6EEiAZwLW/A3zpsmKs5zFNzVmDFzY8hMm7CmPEYaIwhpE9bi+U3/s6vc2adwOGvHVbMloYWX2miVfzO5iJlF+1NZTi+9W+9xs8ypq/3ymJ5Ejv3h6D1UgXwqpnHM1Y3Cdo3VZ3G3g2/9pt5ctGAIixxQd6+vakMezc8SjpsXJSKX9tc+MAUmuqDu1xG0sgQmzwFE6at6fW5BQffIskjASp+a3X1O+OpL+RIDP7YacGdTiMxJFiDBXPW3oPZl9x90ZX/6ETZ/ZSOTcXyG3/jjat4FuF4hcZvOy142G7GuCHoG55nFTxtcRGXsK70MAoPvxN4j1M05l56L3HBF4gsruZDk5XfbBDxaISLFKh3tlRi34bfwNFWe5FalMNPlC21Bdj/0W+Jm9tGqXgowoljnBSS17+SN2ClZqbNzJXfRm+tgLUlB1F84hPy+O8Wvtc+8f4Qr9K4x2nEU50Wv9G64zIXYPWX/oiUScswFkGPyS/NcJi29GtYfPVDfiK5C0UWz7db8DW3R+18MNhnkPCa2WdRnD/2IRrKjwd8riUyCTNWfIs8vsNlClm950lWxs8ifEkel70J+z76LTpbKi8igtTa0sNHli1153Bo45NEVq6WVvBgpBPFIWoHzJZpfNupmVa4+CuwxaQEfK6jvQ4nvdJ/ALDJKGLzIJJH0SqFb7mM+EebBZfzvgpfkzUG8y/7EeZf9iOPDN8YBY0xjPjU6VjzlT8hZ/5NRMLMAApfchnwUrsVt2hq1waCt028RnVIxfFtf+tVyCJl0jKiLsSpwP91mhGvhua2lDMKfhbhQI3XBeOdbdj34a/RWn/+IrQqh+d9WusKcejTJ0hWuYzxkGRtiEYDW1UKP9P0TCelz0VmL7OvVUXGiW1/I5/lPCPjH+aBjUWJVSh8x2XES+023KBpgmBYA7LnXIPVX3oK43rp8tGJcgyBYY3ImX8TVn/Zf0FEKRS+7jLiXx1W3OYyIGKA5UTPWdxENFXkHTi+5dleM9DTl38TEV6LIV6l8UineVAEHQiNtIqfa7LyIu/EwU8eQ0ttwegnRz/Fh/AndFrqCnHw08cJMZUzCv7P5kRbiHqmORX4hd1MZi9ZIhIw+5Lv9+pyFx59H631RQA8CcWBdN1kSQzuc5rwz3YrrnMbYFS7QkIUUnNWYPWX/4Spi75yUfVr60QZAlgiEjD/sh9h8TW/QIxG5duqUPiy24hXOmy432nqMcGwN4gU8EeNWnRrfRHOH9sQ8LksZ8LCK39GMpoZMo2H7GaiEjNkK4j2xM+64laees8nLwqy9Dnf4TUpPZakjyQrGAW/jHCiPUSjfikAP3b6ZjbRDIe563/Y69CytoYiFB37kDz+i9Xdb/KGBbBS4PBkpwV/7bRgPc8RC5KiKIzPXoKVtzyO2ZfcHZYxJDpRXkzueMp0LLvhN1h8zS8Rn5JLfm9UPYKpT3Za8HyHFdfyhn6L1qtoBf+0+EqEzh/b0GvnjjkiHguueIC0gM2WGNzrMIZMya/D20lU0J0s6wp137s/kqw/7ymz8pJkZRdJUqF7z7ucJiwnykAU5qz9PqITsnp1ufN2vkzKorYZxF4ViCgAUyUG33ea8GqbDT91+B/2FM0gZdIyrLr1Scxddx8iYtN0EujlkNERkDBzEZ+Si9b68yg+/hHqy4+ThTlBpnGn04jvwIhzrIx9BhEHWDmgtt8XRhFzJAbLBc4bU3oBK27+A6nn1CI6IQtz192HI58/DVVVsFbgoFAeNz4UjqWD8tTW/cZuRo7EeMjy08ex6OqHEJM0aZTzZHhc77aGYo+77U3cVDMKfhlCdxsAbnMZcKWm4iF32TeQnLWo1+eX5H2GjuZy4i28ZOF7WD9TJQYLRBbLBDZgJYfBHIkJU9YgPfdS3XrUiXLoiEmahPmX/wRuRwsqCnagMn8HqUmkAEyRGEyRGHwLnnjgKVZCHifjPCOjmlYgU8BzZh45EoNEhYa9rQbnDr2NaUu/FvD9ktLnInf5N3B69ysAPKMjzCqFP2lqI4dKlr+yuvA7hxkTu8hy4xNYet0jo86aUP2IMvQWpaO9Hoc++6OPJGkFv7A50RpCd/tOpwnXaEhy4pzr/LRLu8PtaPG2p3rwd7NHSSpJoZErMZgrspgrMmTQXfd3jB03CWlTL0HKxCUjYgaTTpQXGUzWWOTMuxGT5t6AxsqTqC7ah4byY35DoRIUCpcIHC7xulAiBVTSChppBa20ikSv0VN66jOMy5yP2OQpAd8rI3cdoKo4vec/AFQsF1gYVRMeD0E7GuBpu/yVzYXfd1qQKdOeBM+nj2Pp9Y/CEpGgu94AeFcHDn76OBG3aKA97nZLiEiSBfAjhxkrBd8WnDB1DaYsurXPf5d/8E3S8dVOq1gmcviuy9RnGMgalYzUnOVImbTMbxCZDp0owwaKopA4YTYSJ8yGokhoqjqNutLDaKg4Abej1e+5nApkyTSyutVGqqqKkzv+gZW3PN6rLFXG9PVgWAPydr4EVVWwQGTxqN2C39pccIXA7eukVPwqwoknOyxIVmi4Ha04+MnjWHbDo8MwHndkW5SyJODwZ0/C2eHpuHFSnvbQ5hCRpAme9lltW2DmzCuQu/Rr6Gu+TGt9EaoL95LHUQrlR7RayzE6MRNJ6fOQmD6nx2gSHTpRDitomiWkCQD2tlo015xFc81ZtDeWwNnR0OsGdrTXI//AG5i+/Ju9vn7alNWgWQNObHsBqiJjhret7PdWV0hmnbRRKh6JcOHJDguiVQqO9loc2fRnLL7mF6Nw1kmoYpQq8na8iLYGT++2TAFPWN1+c4uGggSFwi/t/kLSkxfcgknzbuj3c53Z+yp6K6y3Ro1D7LgcxI6fhsS0mb32hOvQifKCwxadDFt0MlEqkkQ37K1VcHY0gne1g3e2QxQcEHnPf+2NJehsqUJEbGqvr5kycSkYxoBjW56FIotIl2k83WnBH63ukLTL1dIKHolw4vFOC8wqhZbaApzZ8x/MWPntUWBRqiG3KIuOf4zqon3k8T/M7pC1Jc4UWTzoNJHRJBRFIXfZN/qMSXahqnAP2ho8NZOc0YqohExExWciOjEbseNydGLUiXIUX1zOhOjEiUTVfLAYlzkfi69+CEe++AsEVwdsKoVH7Gb81yzgPRM/5BRPCaPgCasLv7JbQAMoP7sVkXHpSM+9dNRc61AQZWNlHs4deos83mAU8FmI5l1fzhvwPadvgiLDGjFrzfeINml/kAQX5q3/IaISskZvHHk0e4/6JRgdiE2eghUa5SMawDdcBjzgMPU5JzxYHOVkvGb2lZmc2fdftHmlw0YuNN97iOVBvKvdE+LwEu5BTsK/LPyQP6FFpfBThxn3OI2EJC0RCVh2/aNBkyTgiVknZy0KiiQVRdI3jG5RXli4Optgb6sB72yD29kK3tkO3tUORRIgSTxURYEkuojVQDMscZc4zgyDORIGUwQMpggYrTGwRibBbIsLSkbfHBGPZTc8ihPbXiDjHlYKHCZLDJ62unF2iIPs3zUJyJYYLBNZKLKIY5ufwYqb/tBrd8jFYlGqqooT214A72oH4Jm1/Sere8iW+mSJwQMOk18dY3zqdMy99AcwmGxBvYaiSHB2NMLRXgdnRz0EV4dn3bk6wDvbIPIOSIITqqpCEt1+bbIMawDNcOAMFtAMC84UAYstHubIBFgiEmGJSIAlMgHmiARQlG4z6UQ5CIi8E50tFehorkBHSwU6myvR2VpFaupCahfRDMy2eFijxiEqPgNRCRmIis8MWMrBsEbMW/9DlOZ9jvwDb0BRJCQpNB7rtOA9k4DXzfygZf9VAM9a3JjUaUGiQsPZ0YC8Xf/EvHU/DNl3XSKwGBei8cExfq8zeForOfkJGivzPPedAp4cYmUBDeBmtwFfdfvmM1EUjUnzbsCkeTf0SkrOzkZ0NJWhvbEU7U1lsLfVwmVvGrRKvSwJkCUBIu/w/qYWrSgMsKYMsMWkIDI2DRFxExARm4b48dMu6hk4OlGGAHk7X0JF/rbhs4YUGc6Oejg76tFYeZL8njPaEJ8yDQlpM5GQOhPmiHjicmbOvAIxyZNxbPOzcHbUgwZwi9uAeSKLp62uQWdpHbSKP1nd+IPdAkYFaosPojpjb8h0COdJLOZJoV92g7Uo2xqKUXDobfL4PyZ+SHJpaTKNe50mTNO0CZqsMZiz9h7EjZ/m99yO5nI01+SjuSYfLXXnSM3mQA+3Lt1RB+VJb7kowKwCrOopRTKpVJ8bXZYEDzk3emaPZ828EgmpM3Qi0Imyb0xZ9CU0Vub1UAUXvAXkFYyCelpGOw200gpaKRUCACetQoFH6VpRAas3JsWpgBFApEIjQvXMaI5UaCSoFMbJNMYpNGIVqkcFncjbUVtyiLjZtpgUJGctxPjsJYiITUV0QhZW3vwHnN7zb1QV7vYscpnGXzos+MQo4g2zAOcgLKOzrIy3jDy+6vbUeJ7e82/EjZ/qp905An3vAf8TSXDhmEbV6TAn4aNBqpNzKnCr24ib3Qa/TTUucz5mrvwODOZIqKqKltoC1JYcRH3ZsX5V5xUAjbSCGkZFLa2gxtu40EIpaKdVtNLqgEY9xKo0EmUKiQqFJIVGokJhiciRLDwApOdeimlLb9NJQCfK/mEwRWDe+h9g34bfkMD4p0YRLw6k55oCOru7g31YKgZQSJMpZMkMJkoMsmQa2TJDpu8BgL21GuePfoDzRz9ARGwqkrMXY3z2Esy+5G4kZy/GqV0vwe1oBQsK1/MGrBRY/NvCY4dh4M2Pb5kFzJJY5EoMRN6BvJ0vYeGVDw7qeiakzca8ddHhvWfmgRfJnz3wPzg7GgAAzbSKvwwyLjlbZHGXy4gUTW0kZ7Rh+vJvIGXSMrQ1FKPo+EeoKT7Q69A5kQKKGBnFjIwSRkExK6OCURDKtEwLpaCFBbo0o67hDbiM95Fk2pTVmLHiDiBkUiw6UV70iE6ciGlLv4bTe/4NALiK59BJKfifWQjL+wlQUcyoKGYUbPaK/hpVIFdiMVtiMEdkkCH73LnOlip0tryLwsPvIjIuHamTV2DJNf+HohMfobJgFwAVsSqNHzvMuIKX8ZpJQN4A6gEVAH+yuvBshxVWlUJDxQlUFe5Gas6KAX83a1QSrFFJI+r+ttQWoOLsduK+Pm1xo2OA1neWTOObLhPmiP6xvOSshciadTUaK09i+xs/hqO9LuD1PcfKOMpKOM3JOM8qEIZRpf0mtwHfdPm6wlJylmPmqjt1ktSJcuDImL4e9rYalJ3+AgDwZbcRkSqNf4RIzac/8BRwjJM8Bc9mIEWmsUJksVLgkKaxXjqay3F2XzkKDryJpIy5mDT3OtSXH0NHcwUAj5LM7+1mnGFlvGHmcTLI7HgjreJlC48fODyDpM7s/S8SUmeM+uJmRRaRt/Ml+MYnDOwQSVVofNllxErBXzHUHBGPhNQZcNmbsW/DIz3ipiqAM6yEHQYJ+w3SgIk5VPiq24ivuHzqVak5KzBrzfdAUTpJ6kQ5SExf/k1wRivOH/0AAHAlzyFOofCUzSfKO1yoZhS8yQh40yQgQ2awQmCwQuCIIraiSCSeabREgzPaIPJ28u9zJQa/67Qgn5XxkVHAAYPUr2u3xSBihcBhjshA5O04tfsVzL/sR6P6np4/tgH2thqPZUmr+HcQXgIFYJbE4Hq3EXNFpofdRdEMRN6JivztPf5tJaNgu0HEToM0pMmIodjsdztNWK9RK5owdQ1mrPyOTpI6UQ4dkxfcAoPRhrP7X4OqqlgksvhDhxm/s7lCpiYzUJQxMsrMMv5rFpAjMbhU4LBSYGH1Fp93TQcMhKkSg6mSGe1OFZuNAr4wSL32jntKhlx4rsMKi0qhrvQwaosPIjl70ai8l50tVSg+/jF5/HeLm2SNAyFeobBC4HCpwGFCH4PfVEX2m59up1RsM4jYahRRwigX/HtHqRR+YTf7ZeMzctdh+opv6u62TpShQ+bMK2CyxeLEthcgSwImyQz+2mHFH20u5A2x0HuoKGRlFLIyXjYDy0UOl/FcUCMrolQKN7uNuNltRDGj4IBBwgFOQhkj93DBXzELuMfZlQV/BXEpuUEXTY8UqKqKvJ3/JAm6fQYJ+wO43OMVGrNFBisFDtMkZkA0UsjK+MwgYpdBDIkkXiiQKzH4icOMBJLdppCz4CbkzLtBJ0mdKEOP5KxFMNvicPizp8C7OhCtUvhtpwVvmHm8bRJwoe0GngK2GkRsNYhIk2ms5zmsFbmgBqNlyzSyXQbc5jKgkVaRz8ooYGUUMBIqGQWbjAKWiQxmiyx4VwfOHXobM1Z+a1Tdv/qyI2QCpYNW8Q8LD9Uj09EAABruSURBVLNKIU2mkSnTyJUZzBTZfkd8dIdAAdsNIj4zCiEbWRuqzX2by4Ab3UbSq8xyJsy+5G59sqJOlOFFdOJELL/xdzi6+Rm0NRSBBnCby4hFIovnLO4Rs1EqGQUvW3i8pvK4ROBwHW/wK1/RgmGNRAwW8EiBJQisV+vQY0W2UApcmn9ekb8N6blrSe/5aIB2uJukAn/sMCNR6bt1j+VMkGUxYHdMO61io1HEpwYhZEPGQoUMmcGPnEZkaTwLW0wK5q37YZ9qVTp0ogwZzBHxWHr9r5C//3WUnvocADBRYvB0hxUfG0W8buYHVegdLivzM6OIz40i5ossrnMbMKubW07RNMZlLoAlIgHNNWfR0VzeI2Mbq9KArHVjFZzZ+18sufb/RsU9a6w8STpPusIO6EVMxBo1DvEp0wGoaKo+DUd7vd/faxkFHxgFbB1B7rX2e93mMmK9wJH2SYBCxvT1mLr4KwFnNenQiTJsoGkWucu+jvjUGTi9+xW47E2gAVzHc7hEYPGhUcDHJnHEEKYKT+fJYU7CRInB11wG0kooCS7UlR6GNWoccpd9HdGJE9FSm4+2hhK0N5Wis6XKq97u/12aa86ituRgn4OwRow1eXRDj99RFA1LZBIi4yYgIi4NkbFpiErIgtvRgvwDb/QY51vLKHjTJGCHQYQywr6fARSudRtwi5vzmwlvssZi1prv6S2JOlFeWCSlz0Hc+Kk4d/gdlJ3aBFVVEKFS+JrbiOt4AzaYBGwyiCPKNStiZTwa4cJ0kcE33EZM8VqYjvY6HNr4JJIy5iF36e1+cSxFFuF2tgGqCkUWIUuekprRoSykIHfZ1zWf10MkRku0n4XldrQi/8DrqD6/z+9QqKMVvGkWsIMTIY8wC9IACpfwLG5xG5Goia1SNIOM3HXImX8TOKNV36g6UY6Ai8iZkLv0dqTmrMC5Q2+joeIEACBCpXC7y4ivuIzYz0n43CTgFCtjpFDmaU7GTzknVogsvuU0Id670erLjqKxMg8TZ1+D7DnXErmu0SoYS1E0ohIy+yTSslObcO7wO2R2N+ARmXjbJOBjowBxhBFktEphPW/A1TzXTUXJM8lz6pLbYItO1jenTpQjD1HxGVh45YNoayjCucPvEukuFsAKkcUKkUUNrWC7UcJ+TgzZHJahYjcn4XCUA7e4DLjezcEACoosovDo+6gs3NXDurxYoKoqOprKcHrPK2itL/JZz/DMY3/NzKOdGjmeAKMCsyQW6wQOiwW2x+aNjE/HtCW3eeOrOnSiHOGITpyIRVf9HG0NxSg/sxk1xQeIqzpeoXGbtwynhlaw31vLV3iBLU03VPzXzGOzUcR3nJ4sPuARKj6y6c+Iis+E0RoNmmb8rC6PxcbAbIvzCMFGJSE6MfuCWZ8i70BnaxVcHY1w2psguu2QRDdEwQFJcEMW3ZAkNyTBBd7Z7pftB4CTrIyXLHyPWtILBU4FcmUGSwUOS0XWT+mnC7HjJiN7zrVISp8NvS5SJ8pRSJjZiE7MxrSlX0dV4S5U5G9DZ0sV+ft4hcZNbgNuchvQSqvIY2XksRJOcTJqL1CrWx2t4Hc2F+aKLL6rUcRpbyoFmoJ/HYM5EjFJkxCfkov4lOlhK0lxdTahseoUmqpPo62+CM7OxkG9jp1S8ZKZx9YQzcgZitWYodCYJrGYLTKYKTIwBSA/hjVi/MTFSJ92KaITs/XNphPl6AdntCBzxuXInHE52htLPW2ApYdhb60mz4lRKKwSWKzyzmlupFXkcRLyWBn5jIw6RhlWi/MYJ+FeTsI1PIebXUZEDnAuj+DqQH3ZUdSXHQXgmROTkrMcqTkrh6wkJLg6UHV+D2qK9pGxsoOFBGCPQcQrFgEt1PAeTl3F7ukKjTSZRrZMI0diYerlRlMUhdjkKRg/cQnGZy8dFYk0nSh1DApRCZmISsjE5IW3wt5Wg7oSD2l2NJX61S4mKBTW8hzWegUMnJSKEqJVqKCEUVBJy2HNwqoqcJJRIJoFzBcYTFSYgK4f4KnXzGc9ijipMoN0hdbU8XnGHHi0NDcgdtwkpE5ehZRJS8GwxqA/T0dTOUpPb0L1+b1QZLHXz1HGyGijVGTKjF8muDsUAMc5Ce20ilUCg2aKQTUjo5pW4A7hdY1XaaTIFFJkGhNkBikKhVSZIcmzPi1M1oi4lGlInDAb4zLmw2SN0TeRTpRjC7bo8Zg49zpMnHsdRN6O5pp8NFWfQXP1GXRqrE3AM81vusRiugTAG1YToKKeUdFIK2iiPf9vpFQ0Mgo6KRUuCnBTKkSgh/CDUQU4UDCoQLRCI0YFolQa8YpnQ6coNNIlOqDbFwhG1SNg20ir2GEQ8RwnIlalMVdkMUdikEy6glS01BWipa4QBQffRHrupciYfhmM5sje6Br15cdRcvJTNNfkB3xGGaPgGCfhNCvDrALLBQ7zJdZP9DgQaAALRBYIwLlNtIpqWkE1I6OGUdBGqWimgTZa8bueJhXgVArRKoUYhUKcSiFW8V3HVIUe0JRMz4jjbMSMy0HsuMmIGz8VNMPpm0UnSh0e99yGcZkLSHaZd7ahqeYsWmoK0N5Ugo7myh5WVJcqepoc3AQ9FUMP9bOcCbLE9zqjJkGhcIvbgFvcBpxjZHxhFPEvsxsTZBqXCh7VdZuXOAR3J84f/QDFJz5B6uQVmDj7Glgik3wEWXYMhUff9+uo6UIDrWCHQcQOgwQLKKzjOfzEaYJVCRzPs0WPB2eyel33Tjja63okcvysQIVCvML06GIKFSiKhjkiARGxqYiISUVEXJrn/7Gp+kREnSh1BAujJRopE5ciZeJSD20oMjpbqtDe5JnQ195Yis6Wyh4Z6D43Z7CxM1scohKyEJM4ERFxaeCMNhiMVphssWBYI1RVheDugODqgODqhNvVBkdrDRqrTnnLbDwkOllmMNnJ4A6XEZuNIjaYBLxs4bFYYHANbyCF7oosouLsNlQW7ETKxKWIT52O0rzP0N5U1i2eqOKAQcanBgHFrIKVAoufOMzIDnBQcEYbUiYuQUrOCsQkZQf49ircjlbwrnbwjja47M1w2hvhaKtDZ0sVnJ0Ng55+2P1gsUYnwxY9HraYFNi8P1ujxumWok6UOkJugdAMIuPTERmfjjTN7wV3J5ydjXB1NsLV2QRnZ6Nn3rPg9JTDSDxk0Q1RcJIODYpiwBpMntnilmiYLDEwR8QjIiYFtpjUfuXTKIqC0RwFoznK7/c5C26Gs7MRVYW7UXVuF5lHY1Mp3OA24Hq3AUc5CZ8YBTwY4cQUicH1bg5LRA6U9zCoKtxNBqV1oZ1SsckoYqNRgFWlcAXP4f8cHNHeJK40zSJxwiykTl6JxAmz+yEiCiZrrGdgWnyA+KUiwdnRAHtrDZydDXDZm8E72yC4O3vxCKwwWWI8r2mJhskaC0tUIsy2eH3x6kSp40LDYIqAwRSB6ISsEfF5LBEJyJl3IybNvQHN1WdQnr8VdaVHoCoyKADzRRbzRRa1jIKNRhHPWnnsFSU84DD3sPmaaBXvmQRsM4iYLzJ4wGHC9ACjbk3WWEyYugbpuev6iHUODDTNeqzA6PH6ItOhE6WOMFnAFIX41OmIT50Ot6MFFfnbUXZmM5ldnSzT+LbTiNtdRrCqv2NcRyt4x+QZVbGW5/B8uwXxKt3j9eNScpE+dS3GZS3Q43o6dKLUMbphssYiZ/5NmDjnWtQUH0DZ6c1oa/C0DBq043gpFe+ZPOrga3kW/2i3ksRPF4yWaGTkrkPalNV6qYwOnSh1XHygGQ5J6fPQVHWaECUAyBTwiVHAAU7GpYKHIHtbmJLggsEcqZOkDp0odVycaKo+jRPb/g63o4X8roxR8JFJwBKBxR/chh5xSpkCPjGIWOstK5IlHqd2vQx7azWmLb1dnx6oQydKHRcPyk5/gTN7/0PqL1UAew0SaFXFfY7ey9oZFbhEYLHTICFFpjHbW1JUeupziIITs1Z/V49P6tCJUsfoR23JQZze8x901Veq8Mz0WSiyfjFK1mBB1qwrERmbhqLjH5I+7giVwlU8BwelwkGppCyo6twuqIqMOWvv0S+yDp0odYxeODsacHLHi9AqhlOA34xsljMhY8ZlyJ51Nan1HJe5AA0VJ1B07EO01J0DgB51kwBQfX4vYpImIWP6ev1i69CJUsfoxLlDb0MSXL38lUJKzjJMW/xVGC3RPf6aOGE2EifMRkttAYqOf4SGipNAAA2ls/v/h8QJs2GJTNQvuA6dKHWMMmuysxE1xfsD/s0aNQ6zVn8XsclT+n2d2OQpWJg8BU1Vp3Fiu38yCPC0QJ4/9gFmrf6eftF1hAV6FFxH2FBfeqSHeAZFUciccTlW3vJYUCSpRXzqdKy69QnS/+7vgu8bUN+7Dh06UeoYEehoLvd7bIlMwpJrH0busq8PSIdSC85oxZxL78XcS+/zmy6oyCKaqk7pF12H7nrrGF0QSWySQsb09Zi6+MuDJsjuGD9xCWKTJ+PE9r+jqeo0AKCztfqiHIKmQydKHRcxjOZIWCITMWv19xA3fmrIX99kjcXiqx9C6alNKDj4Zh9JIx06dKLUMUKROeNyTF1yG1jOFMZ38cQ841NnwNlep190HTpR6hhdsMWkDNt7RcSkIGIY30/H2IKezNGhQ4cOnSh16NChQydKHTp06NCJUocOHTp0otShQ4cOnSh16NChQydKHTp06NCJUocOHTp0otShQ4cOHTpR6tChQ4dOlDp06NARBui93jpCCqdLxNnzzcgvbkZdowNtHfyI+nxmE4vYKBNio83IyYrBrCkJYJjw2wuKoqKsqh0tbW7YnQLsThGddmFE38tr1mbDZjXoi1onysGjus6O3YerUFTWivNlrWjtcKOjUwAvSHDz8oj4jFGRRkRHGJGcaMO8GUlYPHs8pk+OD8t77T9eg7c+LsCmXaXgBXnU3McIqwFL543HN26ajsVzxof0tStqOvDuxkIcOlmLM+eb4HCKo2qNL5ufohOlTpQDh6yo+GDTebz5cT6On6mHqo7sz9veyaMCQF5BIzbtKgUAzJiSgO99ZRauXJMVkvdoaHbiwcd2YNehqlF5TzsdAjbtKsOmXWVYMnc8Hr1/GSZlxAzpNc+XteL3z+3HniPVUBRV3zgXAfQY5QCsg5vu2oAHH9uBY6dHPkn2hlMFjbj3kS2451dbhuwWl1a247o73x+1JNnDKj5Wg5vu/hA7DlQM+jVe++AsrrvzA+w6VKWTpE6UYwtF5W24+e4PkVfQeNF8p892lOD2H30Ku2NwcbJOh4Bv/GQj6pucF9W9tjsE3PnzTdh7pHrA//Z/H57Fr/68B25e0jeNTpRjC06XiDt//jmaWi++MQNnzjfh3ke2DOrfPv7CQVTVdV6U91xWVNz/220DOgSOna7Ho3/Zp28YnSjHJp579TjKqzsu2u+361AVNu0qG9C/qarrxDsbz13U97251YW/vnIk6Oc//fIRyLKibxidKMceOh0C/vvBmYv+ez798uEBPf+jzUWQpIufFN7//HxQVuXpwibsO1qtbxidKMcmNu0sHXUlHYPB+dJWlFS0Bf38bfsrxsT9F0QZm3f3b23vOVylbxadKMcudhysHDvf9UBw31VRVBQUNY+Z67I3CEvx0El9+qNOlGMYefmNY+a7lla1B/W8hmYnnO6xk9UtLm/t9znVF2lSS4dOlP1CVlTUNNjHzPdtagkuqz/S2+5CjeY2d7/PaW136xtGJ8qxiU67MKYKhts6gtvsTrc4ptaB09X/93W4RH3D6EQ5NhEscVwsCLbTSNErYAZ97XSMXui93r2gY4y5mMOJ+BgzYqJMMBqZsN/D2gY7RHHksvvNV+TgpismIy05AlYLN6I+W4QuiKETZX+Q9OLhsOAvv7oE16ydCIoanvfrdAj4w/MH8NYnBSPuWiyanYwnH1qtLwqdKHV0YeaUBHz71hnIzYkHyw4t4sELMqrrOrFlTzne+qQA8iiJpVrMHK69dOKwW0Xfv33OiCTKudOT9I2hE6WOLtx61RT8/qcrwNChM6MmZcRg9eIJWLU4DXf98otRESeLijBekPdNSbKBoakRd6BYTJy+OUYJ9GROmDE5Kxa/f2B5SElSi3XLM3DJ0vTRsdjoC/W+FIbN19ehE6WOgeO266aFfdTA6kVp+oXWoUMnytGLSZkxYX+PpASrfqF16NCJcvTCwDEXxXvo0KETpY7RfRP1u6hDR1ihZ70vAkRYDUOerpiZFnXRXh+nS4SitxTp0IlybGPW1ER89M8b9QvRCw6drNPbDHXoRKlDR0BL0i1h18FKPPLnvfrF0KETpY7RgbpGJ1Z/+c1heS+7U0BL28gWNnn57bwRPXvojWeuRnKiTV+4OlHqGE7IsoKKmg79QnjR1sEPebZ6OCFKely3C3q+VIeOPhCujiodOlHq0HHRwGrRpcZ06ESpQ0efGJeodz3p0IlSh44+kZMRo18EHTpR6tDRF5YvSNUvgg6dKHXo6A2RNgPWrcjQL4QOvTzoYkBrhxtnC5uH/Dpp4yMwYXykfkG9uOu22bCY9C2iQyfKiwJ5+Y2446efDfl1fnjHPPzwjnn6BQUwb8Y4fPvWmfqF0KG73jp0BMKMKQl48bH14Dh9e+jQLUodOvxg4Bh87fppeOC7C2Ay6ltDh06UOnQQjEuw4rKVmbjzyzMxPknvbdahE+Wwo9MhhP09OuzCqLgWHEdjclbsBbUYzSYWkTYjUpJsyEyLwowpCcidFH9BZo8lxVuQEGcZ0Ra2Dp0ohwUHjtdg5cLUsL/HaEBinEXXzdTga9fn4p6vz9EvxCiAHq0OM17bcBZVdZ1he/3zZa1477NC/ULr0KET5eiF3SHg6z/eiILilpC/dl6BpyxIEGX9QuvQobveoxtlVe245tvvYcXCNMyamgCjYWixHzcv4fiZBuw9Wg1FCd2MA4rSJcV06NCJ8gJCVlTsOFCBHQcqRuxnNOh1gzp06K73gE4QZuxdGoNBz3Lq0KET5QBgHoM9vjYLp994HTp0ogweFtPYIw19kJQOHTpRDgix0SbQY2xeit6VokOHTpQDdr3HjyELy2LmkJEapd94HTp0ohwYJmWOnTEAs6Yk6BMHdejQiXLgCHfr4UjC2mXp+g3XoUMnyoHjitVZYyJOyXE0rlyTpd9wHTp0ohw4EuMsuGJV5kX/Pa9fPwnjEvSxrDp06EQ5SPzy3iWwmC/eUqHoSCN+eudC/Ubr0KET5eAxLsGKX/9oGS7GNmiWpfHMo2sRH2vWb7QOHTpRDg03XZ6DJ3626qISMrVZDXjxD5dh+Xx9brUOHQMmSppmpWD+oSwJY+pC3XzlZHzyr5uwevGEUW1dMgyN69ZNxBev3oLVi9P0HaBjzEAW3UE9j6JZsYf31WMjsYagGFAUHGPuQk9Mj8a/nrwcJRVt+GxHKQ6cqEFBcQta2lxQ1ZH5mQ0cg/FJNkybFIdVC9OwclEakuIt+q7RMeYgCs7gjAnWwPdPlIzBCSCuvxdztteP2QueNSEa93x9DpHxV1WgrdONtnYeDqd4wT+f1cKBYSiYjCwSQzyTZeaUeBz/9BuDc18u0lKrAx98DeogTkp90uPwwtFeF6TXZXD2S5Ss0VYFoF+frKO5XL/yXaY6BcREmhATabrovyvD0IiKMOo3XYNIm0G/CKMAnc3BacEajJYe5EYHeNKZYF6srbEUkuDSr74OHTpGPCTRjdaG4uCMAZP1VL9EyRgt24J5MVWR8f/t3V9MW1UcB/DfvW0ppZT+4U9LC8ONfykVFmVuMOZcp2w8b0mnMf4JmfHBOPXNB83mXozGReODS1x0URddNuOcMQsbU8IYG3+GWMB1sLEOKFAKrbSl9H/rk28bPW2BleT7eWzPPfe0v+Sbc9t7z5mbHEQFACDjOSYHKR5j21sqSyT5I2FQzgdLzovEUqYfXGyj11ABAMh4ttEutpDMzovpG8d/SxiURqMxIlOVzrJ0Oj81RO55K6oAABnL67LR/JSZqa0sv8TGccdiCYOSiEiq0PzOOojR/vOoBABkLEvvT8x3JUjl6gsPe/2hQZmrLPxQKBIz9eyY/Jtm7/eiGgCQcezWfnJMsP2XIsySxIUixXHmoKzYesCh1FTfZR3MUOc35PcuoCoAkDH8S04a6jzF3F6lqbIYdppczEFJRJRXsOk9jvFZvXBwifrbTlCE8c53AIC1FAn56VbbCQoFlpjac7yAZKrN7zzq/UcGZU3Dy5fyi/VTrAPzOCeo79KnFA4iLAHg8YZkf9tn5F54wD6b1Orv1zQeupp0UBIRyYu2tPIC9rUYXfYxunHxI1r2OFAtAFh3y955unHxODlnLMzHCIRiUqorW1eccSbq5NaVLzpmx3v3JDNYYVYO1e56nXRVTSynAABI2/Tdbhq5fjrpq1pteeOV+n1H9qcVlNbBCwqrpWvW555N+kHmfK2eqrebSKWpRhUBYE38ax+jO33nyDlzO+ljZUqdv7B2e5HBYFpKKyiJiIa7z+yzWa62RcLBlKaHSnUllVQ/S5ontpE4R4HKAkBagn43zVkHyDZ2jVz2sZT6EGZJ4mWGlv01Dab2RG2Zg8/ceerzKUvHu/E0F16UKXWUl19GUkUxicRSEgiw8goArCwaDVE46COf204e5wR5XdNElHoWcRxHm/R7P6l77vD7TO2T6fyvP786Oz3adQhlA4CNTFe165enn3/rIHOwJnuCgfYv22fu3XwBXzUAbDwcaSsaL9c3v92SzFFJby5W33ykubR6z7ccL8B3DgAbJyI5nkqrdp9JNiRTmlH+b7jr9NGZe91HQwEf7v8BgIwmypbFdOUNH9Tubv04tXloGkb7zj5jnzC3exYeyFEKAMhE8sIti/naJ/cadr6U8krjac8G4/FjvLmz+KTdOnA4HPBin3AAyIxZpFgaV5c99esiX2MyGo2RdPpatcvm2z0/Vy65J7532kZ2REIBXI4DwGMhzMqOF+jqehQFxa9UbntxfDX6XPVAu9N7brPPM3dy0TFuXPbM4SZJAFgXOXnqkKKovEOSo32zpungqm4Tu6Yzv5Hr370W8Lne8Hnm6rwum4x1cx8AgIThxQtIpirxSuUas1iq+rq26dUf1uxc6/Whhnt+VHORcEs0EtoRCfoM0VhEHouGJbFoOAclB4CV8ALRMi8Q+QW80C0US//hReKbktzcyxVbD2CpMgAAAADYAP4D1M5f4O+vo2EAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjItMDEtMzFUMTY6NDE6MjgrMDA6MDAb54oyAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIyLTAxLTMxVDE2OjQxOjI4KzAwOjAwaroyjgAAAABJRU5ErkJggg==';
@@ -628,6 +757,8 @@
       const [confirmDeleteId, setConfirmDeleteId] = useState(null);
       const [confirmMpDelete, setConfirmMpDelete] = useState(null); // { id, fgName, buName }
       const [toasts, setToasts] = useState([]);
+      const [showCommand, setShowCommand] = useState(false);
+      const [showMobileFilters, setShowMobileFilters] = useState(false);
 
       const isCloudActive = Boolean(user && db && window.__FB__ && cloudStatus !== 'local');
 
@@ -1576,6 +1707,29 @@
           .sort((a, b) => b._slaRatio - a._slaRatio || b._aging - a._aging)
           .slice(0, 5);
       }, [enrichedReqs, selectedBUs, selectedHRBP, hrbpMap, selectedFG]);
+
+      const openNewReq = () => {
+        setEditingReq({
+          id: '',
+          reqId: '',
+          buName: selectedBUs.length === 1 ? selectedBUs[0] : (buOptions[0]?.name || ''),
+          fgName: selectedFG !== 'ALL' ? selectedFG : '',
+          jobTitle: '',
+          jobLevel: 'Mid-Level',
+          dateCreated: formatDateShort(new Date()),
+          openings: 1,
+          reason: REASONS[0],
+          reqStatus: 'Approved',
+          stage: 'Sourcing',
+          applicants: 0,
+          interviewed: 0,
+          offered: 0,
+          owner: 'Recruiter',
+          blocker: '',
+          remark: '',
+          customSla: null,
+        });
+      };
 
       const handleSort = (key) => {
         setSortConfig((prev) => ({
@@ -3134,9 +3288,21 @@
       // ปิดหน้าต่าง (Modal) บนสุดด้วยปุ่ม Esc — ไม่ทำงานขณะกำลังพิมพ์ในช่องกรอกข้อมูล
       useEffect(() => {
         const onKey = (e) => {
-          if (e.key !== 'Escape') return;
           const tag = (e.target && e.target.tagName) || '';
-          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+          const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+          if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+            e.preventDefault();
+            setShowCommand((v) => !v);
+            return;
+          }
+          if (e.key === '/' && !typing && !showCommand) {
+            e.preventDefault();
+            setShowCommand(true);
+            return;
+          }
+          if (e.key !== 'Escape') return;
+          if (showCommand) return setShowCommand(false);
+          if (typing) return;
           if (confirmMpDelete) return setConfirmMpDelete(null);
           if (confirmDeleteId) return setConfirmDeleteId(null);
           if (editingReq) return setEditingReq(null);
@@ -3152,7 +3318,7 @@
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-      }, [confirmMpDelete, confirmDeleteId, editingReq, showClearModal, showPptxModal, isExportingPptx, showReqUploadModal, showManpowerModal, showSlaModal, showHrbpModal, showStructureModal, showActivityModal, showDeployModal]);
+      }, [showCommand, confirmMpDelete, confirmDeleteId, editingReq, showClearModal, showPptxModal, isExportingPptx, showReqUploadModal, showManpowerModal, showSlaModal, showHrbpModal, showStructureModal, showActivityModal, showDeployModal]);
 
       // =====================================================================
       // AUTH GATE: LOADING OR LOGIN SCREEN (BEFORE RENDERING ANY DATA)
@@ -3160,7 +3326,7 @@
       if (authChecking) {
         return (
           <div className={`min-h-screen flex items-center justify-center p-4 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
-            <div className="ios-glass rounded-3xl px-8 py-6 text-center space-y-3 animate-spring">
+            <div className="ios-glass rounded-[26px] px-8 py-6 text-center space-y-3 animate-spring">
               <div className="w-10 h-10 mx-auto rounded-full border-4 border-amber-500/30 border-t-emerald-600 animate-spin" />
               <div className="text-sm font-bold">กำลังตรวจสอบสิทธิ์การเข้าถึง...</div>
             </div>
@@ -3186,6 +3352,16 @@
       const hasActiveFilters = selectedBUs.length > 0 || selectedHRBP !== 'ALL' || selectedFG !== 'ALL' || reqStatusFilter !== 'ACTIVE' || meetingMode;
       const mappedHrbpCount = Object.keys(hrbpMap || {}).length;
 
+      const activeFilterCount = selectedBUs.length + (selectedHRBP !== 'ALL' ? 1 : 0) + (selectedFG !== 'ALL' ? 1 : 0) + (reqStatusFilter !== 'ACTIVE' ? 1 : 0);
+
+      const navTabs = [
+        { id: 'executive', label: 'ภาพรวมผู้บริหาร', short: 'ภาพรวม', icon: '✨' },
+        { id: 'audit', label: 'ตรวจเทียบแผน', short: 'ตรวจแผน', icon: '🛡️', badge: kpis.overBudgetGroups + kpis.unmappedGroups },
+        { id: 'manpower', label: 'Manpower Snapshot', short: 'Manpower', icon: '📊' },
+        { id: 'tracker', label: 'Action Tracker', short: 'ติดตาม', icon: '🎯', badge: kpis.overdueCount },
+        { id: 'all_reqs', label: 'ตรวจ BU ของ Req', short: 'ตรวจ BU', icon: '📑', badge: buAuditStats.issueTotal, badgeTone: 'amber' },
+      ];
+
       return (
         <div className={`min-h-screen relative overflow-x-hidden transition-colors duration-300 ${darkMode ? 'ambient-midnight text-slate-100' : 'ambient-daylight text-slate-900'}`}>
           {/* Floating Ambient Orbs (Emerald & Gold) */}
@@ -3196,346 +3372,255 @@
           </div>
 
           <div className="relative z-10 flex flex-col min-h-screen">
-            {/* ==================== TOP GLASS HEADER ==================== */}
-            <header className="sticky top-0 z-30 ios-glass-strong border-b border-amber-500/20 dark:border-amber-400/15">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  {/* Brand + Cloud Sync Status */}
-                  <div className="flex items-center gap-3">
+            {/* ==================== FLOATING LIQUID GLASS HEADER ==================== */}
+            <header className="sticky top-0 z-30 px-2 sm:px-4 pt-2 sm:pt-3">
+              <div className="max-w-7xl mx-auto ios-glass-strong rounded-[26px] px-3 sm:px-5 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  {/* Brand + Sync Status */}
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <CpfBrandLogo size="md" />
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight bg-gradient-to-r from-emerald-950 via-emerald-800 to-amber-700 dark:from-amber-200 dark:via-emerald-100 dark:to-amber-300 bg-clip-text text-transparent">
-                          Manpower & Recruitment Command Center
+                    <div className="min-w-0 hidden sm:block">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <h1 className="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate bg-gradient-to-r from-emerald-950 via-emerald-800 to-amber-700 dark:from-amber-200 dark:via-emerald-100 dark:to-amber-300 bg-clip-text text-transparent">
+                          Manpower & Recruitment
+                          <span className="hidden lg:inline"> Command Center</span>
                         </h1>
-                        <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 text-[10px] font-extrabold tracking-wide">
-                          {APP_VERSION}
-                        </span>
                         <CloudStatusPill status={cloudStatus} />
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex flex-wrap items-center gap-1.5">
-                        <span className="font-bold text-emerald-800 dark:text-amber-300">Developed by {DEVELOPER_CREDIT}</span>
-                        <span className="opacity-40">•</span>
-                        <span>{lastUpdated}</span>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
+                        {lastUpdated}
+                        <span className="hidden sm:inline opacity-70"> • {APP_VERSION}</span>
                       </p>
                     </div>
                   </div>
 
-                  {/* Action Buttons (Grouped: Primary Data + Secondary Tools) */}
-                  <div className="flex flex-wrap items-center gap-2">
+                  {/* Actions (จัดกลุ่มเป็นเมนู: นำเข้า / ส่งออก / ตั้งค่า / ผู้ใช้) */}
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
-                      onClick={() => setShowReqUploadModal(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-800 to-emerald-950 dark:from-amber-400 dark:to-amber-500 text-amber-50 dark:text-emerald-950 hover:opacity-95 shadow-md shadow-emerald-900/20 transition-all cursor-pointer"
+                      type="button"
+                      onClick={() => setShowCommand(true)}
+                      className="lg-pill lg-press hidden md:inline-flex items-center gap-2 pl-3 pr-2 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-300 w-52 lg:w-60 cursor-pointer"
+                      title="ค้นหาตำแหน่งงาน หรือสั่งงานด่วน"
                     >
-                      <span>📂</span>
-                      <span>Upload Job Requisition</span>
+                      <span>🔍</span>
+                      <span className="flex-1 text-left truncate">ค้นหา / คำสั่งด่วน</span>
+                      <kbd className="lg-kbd">⌘K</kbd>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowCommand(true)}
+                      className="md:hidden lg-pill lg-press lg-icon-btn text-sm cursor-pointer"
+                      title="ค้นหา / คำสั่งด่วน"
+                      aria-label="ค้นหา"
+                    >
+                      🔍
                     </button>
 
-                    <button
-                      onClick={() => setShowManpowerModal(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 text-white hover:opacity-95 shadow-md shadow-amber-600/25 transition-all cursor-pointer"
-                    >
-                      <span>🏢</span>
-                      <span>Upload / Setup Manpower</span>
-                      {unmappedAllCount > 0 && (
-                        <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-white/25 text-[10px] font-extrabold">
-                          +{unmappedAllCount}
-                        </span>
-                      )}
-                    </button>
+                    <GlassMenu
+                      variant="primary"
+                      label={<><span>＋</span><span className="hidden sm:inline">นำเข้าข้อมูล</span></>}
+                      badge={unmappedAllCount > 0 ? `+${unmappedAllCount}` : null}
+                      items={[
+                        { icon: '📂', label: 'Upload Job Requisition', hint: 'ไฟล์ .xlsx / .csv จากระบบ', onClick: () => setShowReqUploadModal(true) },
+                        { icon: '🏢', label: 'Upload / Setup Manpower', hint: unmappedAllCount > 0 ? `มี ${unmappedAllCount} หน่วยงานยังไม่อยู่ในแผน` : 'แผนกำลังคน Budget / Actual', onClick: () => setShowManpowerModal(true) },
+                        { icon: '✍️', label: 'เพิ่มตำแหน่งงานด้วยตนเอง', onClick: openNewReq },
+                        { divider: true },
+                        { icon: '📥', label: 'ดาวน์โหลดเทมเพลต Job Req + Manpower', onClick: handleDownloadFullTemplate },
+                        { icon: '📥', label: 'ดาวน์โหลดเทมเพลต Manpower', onClick: handleDownloadManpowerTemplate },
+                      ]}
+                    />
 
-                    <div className="inline-flex items-center gap-1 p-1 rounded-full ios-glass-subtle">
-                      <button
-                        onClick={() => setShowStructureModal(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/15 transition-all cursor-pointer"
-                        title="ตั้งค่าและแก้ไขโครงสร้างองค์กร (BU & Function Group)"
-                      >
-                        <span>🏛️</span>
-                        <span className="hidden sm:inline">โครงสร้าง</span>
-                        {manpower.length > 0 && (
-                          <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 text-[10px] font-extrabold">
-                            {manpower.length}
-                          </span>
-                        )}
-                      </button>
+                    <GlassMenu
+                      label={<><span>📤</span><span className="hidden lg:inline">ส่งออก</span></>}
+                      disabled={isCompletelyEmpty}
+                      items={[
+                        { icon: '📊', label: 'รายงาน Excel (3 ชีต)', hint: 'Job Req • Manpower • Audit', onClick: handleExportFullReport },
+                        { icon: '📽️', label: 'รายงาน PowerPoint (.pptx)', hint: `ตามขอบเขต: ${getCurrentScopeLabel()}`, onClick: () => setShowPptxModal(true) },
+                      ]}
+                    />
 
-                      <button
-                        onClick={() => setShowHrbpModal(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-800 dark:text-amber-300 hover:bg-amber-500/15 transition-all cursor-pointer"
-                        title="ตั้งค่าจับคู่ Business Unit กับ HRBP"
-                      >
-                        <span>👥</span>
-                        <span className="hidden sm:inline">ตั้งค่า HRBP</span>
-                        {mappedHrbpCount > 0 && (
-                          <span className="px-1.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[10px] font-extrabold">
-                            {mappedHrbpCount}
-                          </span>
-                        )}
-                      </button>
-
-                      <button
-                        onClick={() => setShowSlaModal(true)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-white/75 dark:hover:bg-white/10 transition-all cursor-pointer"
-                        title="ตั้งค่า SLA"
-                      >
-                        <span>⚙️</span>
-                        <span className="hidden md:inline">SLA</span>
-                        {customSlaCount > 0 && (
-                          <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
-                            {customSlaCount}
-                          </span>
-                        )}
-                      </button>
-
-                      <button
-                        onClick={() => { setActivityModalTab('batches'); setShowActivityModal(true); }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-white/75 dark:hover:bg-white/10 transition-all cursor-pointer"
-                        title="ประวัติการนำเข้าไฟล์ — เลือกลบข้อมูลรายไฟล์ได้"
-                      >
-                        <span>📦</span>
-                        <span className="hidden lg:inline">ชุดนำเข้า</span>
-                      </button>
-
-                      <button
-                        onClick={() => { setActivityModalTab('logs'); setShowActivityModal(true); }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-white/75 dark:hover:bg-white/10 transition-all cursor-pointer"
-                        title="ประวัติการอัปโหลดและแก้ไขของทีม"
-                      >
-                        <span>🕒</span>
-                        {activityLogs.length > 0 && (
-                          <span className="px-1.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
-                            {activityLogs.length}
-                          </span>
-                        )}
-                      </button>
-
-                      <button
-                        onClick={() => setShowDeployModal(true)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-white/75 dark:hover:bg-white/10 transition-all cursor-pointer"
-                        title="คู่มือ Google Sites & ความปลอดภัย"
-                      >
-                        <span>🔐</span>
-                      </button>
-
-                      <button
-                        onClick={handleExportFullReport}
-                        disabled={isCompletelyEmpty}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-white/75 dark:hover:bg-white/10 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
-                        title="ส่งออกรายงาน Excel 3 ชีต"
-                      >
-                        <span>📤</span>
-                        <span className="hidden lg:inline">Excel</span>
-                      </button>
-
-                      <button
-                        onClick={() => setShowPptxModal(true)}
-                        disabled={isCompletelyEmpty}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/15 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
-                        title="ส่งออกรายงาน PowerPoint (.pptx) ตามหน่วยงานที่เลือก"
-                      >
-                        <span>📽️</span>
-                        <span className="hidden lg:inline">PPTX</span>
-                      </button>
-
-                      {(!isCompletelyEmpty || activityLogs.length > 0) && (
-                        <button
-                          onClick={() => setShowClearModal(true)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 transition-all cursor-pointer"
-                          title="ล้างข้อมูล (เลือกได้ว่าจะลบส่วนไหน)"
-                        >
-                          <span>🗑️</span>
-                        </button>
-                      )}
-                    </div>
+                    <GlassMenu
+                      label={<><span>⚙️</span><span className="hidden lg:inline">ตั้งค่า</span></>}
+                      items={[
+                        { icon: '🏛️', label: 'โครงสร้างองค์กร (BU & Function Group)', badge: manpower.length || null, onClick: () => setShowStructureModal(true) },
+                        { icon: '👥', label: 'จับคู่ BU ↔ HRBP', badge: mappedHrbpCount || null, onClick: () => setShowHrbpModal(true) },
+                        { icon: '⏱️', label: 'ตั้งค่า SLA', badge: customSlaCount ? `${customSlaCount} Custom` : null, onClick: () => setShowSlaModal(true) },
+                        { divider: true },
+                        { icon: '📦', label: 'ชุดนำเข้า (ลบข้อมูลรายไฟล์)', badge: importBatches.length + legacyImportGroups.length || null, onClick: () => { setActivityModalTab('batches'); setShowActivityModal(true); } },
+                        { icon: '🕒', label: 'Activity Log ของทีม', badge: activityLogs.length || null, onClick: () => { setActivityModalTab('logs'); setShowActivityModal(true); } },
+                        { icon: '🔐', label: 'ความปลอดภัย & Google Sites', onClick: () => setShowDeployModal(true) },
+                        { divider: true },
+                        { icon: '🗑️', label: 'ล้างข้อมูล…', danger: true, disabled: isCompletelyEmpty && activityLogs.length === 0, onClick: () => setShowClearModal(true) },
+                      ]}
+                    />
 
                     <button
+                      type="button"
                       onClick={() => setDarkMode((d) => !d)}
-                      className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-sm hover:scale-105 transition-transform cursor-pointer"
+                      className="lg-pill lg-press lg-icon-btn text-sm cursor-pointer"
                       title={darkMode ? 'สลับเป็น Daylight Glass' : 'สลับเป็น Midnight Glass'}
+                      aria-label="สลับธีม"
                     >
                       {darkMode ? '☀️' : '🌙'}
                     </button>
+
+                    <UserMenu
+                      displayName={displayName}
+                      onChangeName={setDisplayName}
+                      userEmail={userEmail}
+                      userId={userId}
+                      onCopyId={() => { if (copyTextFallback(userId)) addToast('คัดลอก User ID แล้ว', 'info'); }}
+                      onSignOut={userEmail ? handleSignOut : null}
+                    />
                   </div>
                 </div>
 
-                {/* Collaborator Identity Bar + Sign Out */}
-                <div className="mt-2.5 pt-2.5 border-t border-slate-500/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-slate-600 dark:text-slate-300">👤 ชื่อผู้บันทึกของคุณ:</span>
-                    <input
-                      type="text"
-                      value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
-                      placeholder={userEmail || 'พิมพ์ชื่อเล่น/แผนก (เช่น คุณเอ HR)'}
-                      className="px-2.5 py-1 rounded-full ios-glass-subtle text-[11px] w-48 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                    />
+                {/* Mobile Title Row */}
+                <div className="sm:hidden mt-2 flex items-center justify-between gap-2 min-w-0">
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-extrabold truncate text-emerald-950 dark:text-amber-100">Manpower & Recruitment</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{lastUpdated}</div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {userEmail ? (
-                      <>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-                          <span>🔐</span>
-                          <span>{userEmail}</span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleSignOut}
-                          className="px-2.5 py-0.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
-                        >
-                          ออกจากระบบ
-                        </button>
-                      </>
-                    ) : userId ? (
-                      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                        <span className="font-semibold">User ID:</span>
-                        <code className="px-2 py-0.5 rounded-lg ios-glass-subtle font-mono text-[10px] select-all">
-                          {userId}
-                        </code>
-                        <button
-                          type="button"
-                          onClick={() => { if (copyTextFallback(userId)) addToast('คัดลอก User ID แล้ว', 'info'); }}
-                          className="px-2 py-0.5 rounded-full ios-glass-subtle hover:bg-blue-500/15 text-[10px] font-bold cursor-pointer"
-                        >
-                          คัดลอก
-                        </button>
-                      </div>
-                    ) : null}
-                  </div>
+                  <CloudStatusPill status={cloudStatus} />
                 </div>
 
                 {cloudError && (
-                  <div className="mt-2 p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 font-semibold">
+                  <div className="mt-2 p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-300 font-semibold">
                     ⚠️ {cloudError}
                   </div>
                 )}
 
-                {/* Global Filter Bar & Navigation Tabs */}
+                {/* Tabs + Filters */}
                 {!isCompletelyEmpty && (
-                  <div className="mt-3 pt-3 border-t border-slate-500/10 space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {/* HRBP Quick Filter */}
-                        <HRBPDropdown
-                          options={hrbpOptions}
-                          selected={selectedHRBP}
-                          unassignedCount={unmappedHrbpBuCount}
-                          onSelect={(val) => {
-                            setSelectedHRBP(val);
-                            setSelectedBUs([]);
-                            setSelectedFG('ALL');
-                          }}
-                          onOpenSettings={() => setShowHrbpModal(true)}
-                        />
-
-                        {/* Multi-Select BU Dropdown */}
-                        <MultiBUDropdown
-                          options={buOptions}
-                          selectedBUs={selectedBUs}
-                          selectedHRBP={selectedHRBP}
-                          hrbpOptions={hrbpOptions}
-                          totalOpenings={totalActiveOpeningsAll}
-                          isMasterAnchored={manpowerLookup.hasMasterStructure}
-                          onToggleBU={toggleBUSelection}
-                          onSetBUs={(next) => {
-                            setSelectedBUs(next);
-                            setSelectedFG('ALL');
-                          }}
-                        />
-
-                        {manpowerLookup.hasMasterStructure && (
-                          <span
-                            className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold"
-                            title="รายชื่อ BU ยึดจากโครงสร้าง Manpower ที่นำเข้าเป็นหลัก"
-                          >
-                            <span>🏛️</span>
-                            <span>ยึด BU ตามโครงสร้าง</span>
-                          </span>
-                        )}
-
-                        <select
-                          value={selectedFG}
-                          onChange={(e) => setSelectedFG(e.target.value)}
-                          className="px-3 py-1.5 rounded-full ios-glass-subtle text-xs font-semibold max-w-[210px] truncate focus:outline-none cursor-pointer"
-                        >
-                          <option value="ALL">ทุก Function Group ({fgOptions.length})</option>
-                          {fgOptions.map((fg) => (
-                            <option key={fg} value={fg}>{fg}</option>
-                          ))}
-                        </select>
-
-                        <div className="inline-flex p-0.5 rounded-full ios-glass-subtle text-[11px] font-bold">
-                          {[
-                            { id: 'ACTIVE', label: 'เปิดรับ (Active)' },
-                            { id: 'ALL', label: 'ทั้งหมด' },
-                            { id: 'CLOSED', label: 'ปิดแล้ว' },
-                          ].map((st) => (
-                            <button
-                              key={st.id}
-                              onClick={() => setReqStatusFilter(st.id)}
-                              className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
-                                reqStatusFilter === st.id
-                                  ? 'bg-white dark:bg-emerald-950 shadow-sm text-emerald-700 dark:text-amber-300'
-                                  : 'text-slate-600 dark:text-slate-300'
-                              }`}
-                            >
-                              {st.label}
-                            </button>
-                          ))}
-                        </div>
-
-                        {hasActiveFilters && (
+                  <div className="mt-2.5 pt-2.5 border-t border-white/50 dark:border-white/10 space-y-2">
+                    {/* Desktop Segmented Tabs */}
+                    <div className="hidden md:flex items-center justify-between gap-2">
+                      <nav className="inline-flex items-center gap-0.5 p-1 lg-segment overflow-x-auto no-scrollbar max-w-full" aria-label="เมนูหลัก">
+                        {navTabs.map((t) => (
                           <button
-                            onClick={() => {
-                              setSelectedBUs([]);
-                              setSelectedHRBP('ALL');
-                              setSelectedFG('ALL');
-                              setReqStatusFilter('ACTIVE');
-                              setMeetingMode(false);
-                            }}
-                            className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
-                          >
-                            ✕ รีเซ็ตตัวกรอง
-                          </button>
-                        )}
-                      </div>
-
-                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                          🔴 โหมดประชุม (เฉพาะจุดเสี่ยง)
-                        </span>
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={meetingMode}
-                          onClick={() => setMeetingMode((m) => !m)}
-                          className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${
-                            meetingMode ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-700'
-                          }`}
-                        >
-                          <span
-                            className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                              meetingMode ? 'translate-x-5' : 'translate-x-0'
+                            key={t.id}
+                            type="button"
+                            onClick={() => setActiveTab(t.id)}
+                            aria-current={activeTab === t.id ? 'page' : undefined}
+                            className={`lg-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${
+                              activeTab === t.id ? 'lg-seg-active' : 'text-slate-600 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-amber-200'
                             }`}
-                          />
-                        </button>
-                      </label>
+                          >
+                            <span>{t.icon}</span>
+                            <span>{t.label}</span>
+                            {t.badge > 0 && (
+                              <span className={`min-w-[18px] px-1.5 rounded-full text-[10px] font-extrabold ${t.badgeTone === 'amber' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white'}`}>
+                                {t.badge}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </nav>
+                      <MeetingToggle on={meetingMode} onToggle={() => setMeetingMode((m) => !m)} />
                     </div>
 
-                    {/* Selected Multi-BU Chips Strip */}
+                    {/* Mobile: ปุ่มเปิด/ปิดตัวกรอง เพื่อประหยัดพื้นที่หน้าจอ */}
+                    <div className="md:hidden flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowMobileFilters((v) => !v)}
+                        aria-expanded={showMobileFilters}
+                        className={`lg-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${activeFilterCount > 0 ? 'lg-primary' : 'lg-pill'}`}
+                      >
+                        <span>🎛️ ตัวกรอง</span>
+                        {activeFilterCount > 0 && <span className="px-1.5 rounded-full bg-white/30 text-[10px]">{activeFilterCount}</span>}
+                        <span className={`text-[9px] opacity-70 transition-transform ${showMobileFilters ? 'rotate-180' : ''}`}>▼</span>
+                      </button>
+                      <MeetingToggle on={meetingMode} onToggle={() => setMeetingMode((m) => !m)} compact />
+                    </div>
+
+                    {/* Filter Bar */}
+                    <div className={`${showMobileFilters ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1.5 sm:gap-2`}>
+                      <HRBPDropdown
+                        options={hrbpOptions}
+                        selected={selectedHRBP}
+                        unassignedCount={unmappedHrbpBuCount}
+                        onSelect={(val) => {
+                          setSelectedHRBP(val);
+                          setSelectedBUs([]);
+                          setSelectedFG('ALL');
+                        }}
+                        onOpenSettings={() => setShowHrbpModal(true)}
+                      />
+                      <MultiBUDropdown
+                        options={buOptions}
+                        selectedBUs={selectedBUs}
+                        selectedHRBP={selectedHRBP}
+                        hrbpOptions={hrbpOptions}
+                        totalOpenings={totalActiveOpeningsAll}
+                        isMasterAnchored={manpowerLookup.hasMasterStructure}
+                        onToggleBU={toggleBUSelection}
+                        onSetBUs={(next) => {
+                          setSelectedBUs(next);
+                          setSelectedFG('ALL');
+                        }}
+                      />
+                      <select
+                        value={selectedFG}
+                        onChange={(e) => setSelectedFG(e.target.value)}
+                        className="lg-pill px-3 py-1.5 text-xs font-semibold max-w-[200px] truncate focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer"
+                        aria-label="กรอง Function Group"
+                      >
+                        <option value="ALL">ทุก Function Group ({fgOptions.length})</option>
+                        {fgOptions.map((fg) => (
+                          <option key={fg} value={fg}>{fg}</option>
+                        ))}
+                      </select>
+                      <div className="inline-flex p-0.5 lg-segment text-[11px] font-bold">
+                        {[
+                          { id: 'ACTIVE', label: 'เปิดรับ' },
+                          { id: 'ALL', label: 'ทั้งหมด' },
+                          { id: 'CLOSED', label: 'ปิดแล้ว' },
+                        ].map((st) => (
+                          <button
+                            key={st.id}
+                            type="button"
+                            onClick={() => setReqStatusFilter(st.id)}
+                            className={`lg-press px-3 py-1 rounded-full cursor-pointer ${
+                              reqStatusFilter === st.id ? 'lg-seg-active' : 'text-slate-600 dark:text-slate-300'
+                            }`}
+                          >
+                            {st.label}
+                          </button>
+                        ))}
+                      </div>
+                      {hasActiveFilters && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedBUs([]);
+                            setSelectedHRBP('ALL');
+                            setSelectedFG('ALL');
+                            setReqStatusFilter('ACTIVE');
+                            setMeetingMode(false);
+                          }}
+                          className="lg-press px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                        >
+                          ✕ รีเซ็ตตัวกรอง
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Selected BU Chips */}
                     {selectedBUs.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                         <span className="font-bold text-slate-500 dark:text-slate-400">BU ที่เลือก ({selectedBUs.length}):</span>
                         {selectedBUs.map((bu) => (
                           <span
                             key={bu}
-                            className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 dark:text-amber-200 font-bold border border-emerald-600/25"
+                            className="lg-pill inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 text-emerald-800 dark:text-amber-200 font-bold"
                           >
                             <span className="max-w-[180px] truncate">{bu}</span>
                             <button
                               type="button"
                               onClick={() => toggleBUSelection(bu)}
-                              className="w-4 h-4 rounded-full hover:bg-emerald-600/25 flex items-center justify-center text-[10px] cursor-pointer"
-                              title="เอาออก"
+                              className="w-4 h-4 rounded-full hover:bg-emerald-600/20 flex items-center justify-center text-[10px] cursor-pointer"
+                              aria-label={`เอา ${bu} ออก`}
                             >
                               ✕
                             </button>
@@ -3550,61 +3635,13 @@
                         </button>
                       </div>
                     )}
-
-                    {/* iOS Floating Segmented Navigation (5 Executive Tabs) */}
-                    <div className="inline-flex items-center gap-1 p-1 rounded-2xl ios-glass-subtle overflow-x-auto max-w-full">
-                      {[
-                        { id: 'executive', label: '1. Executive Dashboard', icon: '✨' },
-                        {
-                          id: 'audit',
-                          label: '2. ตรวจสอบเทียบแผน',
-                          icon: '🛡️',
-                          badge: kpis.overBudgetGroups + kpis.unmappedGroups,
-                        },
-                        { id: 'manpower', label: '3. Manpower Snapshot', icon: '📊' },
-                        { id: 'tracker', label: '4. Action Tracker', icon: '🎯', badge: kpis.overdueCount },
-                        {
-                          id: 'all_reqs',
-                          label: '5. Job Requisition ทั้งหมด (ตรวจ BU)',
-                          icon: '📑',
-                          badge: buAuditStats.issueTotal,
-                          badgeTone: 'amber',
-                        },
-                      ].map((t) => (
-                        <button
-                          key={t.id}
-                          onClick={() => setActiveTab(t.id)}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                            activeTab === t.id
-                              ? 'bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 text-white shadow-md shadow-emerald-700/25'
-                              : 'hover:bg-white/75 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
-                          }`}
-                        >
-                          <span>{t.icon}</span>
-                          <span>{t.label}</span>
-                          {t.badge > 0 && (
-                            <span
-                              className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                                activeTab === t.id
-                                  ? 'bg-white/25 text-white'
-                                  : t.badgeTone === 'amber'
-                                  ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                                  : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                              }`}
-                            >
-                              {t.badge}
-                            </span>
-                          )}
-                        </button>
-                      ))}
-                    </div>
                   </div>
                 )}
               </div>
             </header>
 
             {/* ==================== MAIN CONTENT ==================== */}
-            <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <main className={`flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-8`}>
               {isCompletelyEmpty ? (
                 <EmptyOnboardingView
                   onUploadReq={(file) => handleUploadJobRequisition(file, 'merge')}
@@ -3617,27 +3654,29 @@
                   {/* TAB 1: EXECUTIVE DASHBOARD */}
                   {activeTab === 'executive' && (
                     <>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                        <KpiCard label="Budgeted HC" value={kpis.budget} sub="แผนกำลังคนอนุมัติ" icon="📋" tone="slate" />
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
+                        <KpiCard label="Budgeted HC" value={kpis.budget} sub="แผนกำลังคนอนุมัติ" icon="📋" tone="slate" onClick={() => setActiveTab('manpower')} />
                         <KpiCard
                           label="Actual HC"
                           value={kpis.actual}
                           sub={kpis.totalOverHeadcount > 0 ? `⚠️ เกินแผน ${kpis.totalOverHeadcount} คน (${kpis.overHeadcountGroups} หน่วยงาน)` : 'ปฏิบัติงานจริง'}
                           icon="👥"
                           tone={kpis.totalOverHeadcount > 0 ? 'rose' : 'blue'}
+                          onClick={() => setActiveTab(kpis.totalOverHeadcount > 0 ? 'audit' : 'manpower')}
                         />
-                        <KpiCard label="รอเริ่มงาน (Pending Join)" value={kpis.pendingJoin} sub="พนักงานที่กำลังมาเริ่มงาน" icon="🤝" tone="emerald" />
-                        <KpiCard label="Active Open Req" value={kpis.activeOpenings} sub={`เกิน SLA ${kpis.overdueCount} รายการ`} icon="🔥" tone="amber" />
+                        <KpiCard label="รอเริ่มงาน (Pending Join)" value={kpis.pendingJoin} sub="พนักงานที่กำลังมาเริ่มงาน" icon="🤝" tone="emerald" onClick={() => setActiveTab('manpower')} />
+                        <KpiCard label="Active Open Req" value={kpis.activeOpenings} sub={`เกิน SLA ${kpis.overdueCount} รายการ`} icon="🔥" tone="amber" onClick={() => setActiveTab('tracker')} />
                         <KpiCard
                           label="Vacancy Rate"
                           value={`${kpis.vacancyRate}%`}
                           sub={kpis.postJoinNetGap < 0 ? `หลังเริ่มงาน เกินแผน +${Math.abs(kpis.postJoinNetGap)} คน` : `หลังเริ่มงาน ~${kpis.postJoinVacancy}%`}
                           icon="📉"
                           tone={kpis.vacancyRate > 15 || kpis.postJoinNetGap < 0 ? 'rose' : 'violet'}
+                          onClick={() => setActiveTab('audit')}
                         />
                       </div>
 
-                      <div className="ios-glass rounded-3xl p-5 space-y-3">
+                      <div className="ios-glass rounded-[26px] p-5 space-y-3">
                         <div className="flex items-center justify-between">
                           <h2 className="text-sm font-extrabold flex items-center gap-2">
                             <span>🧠</span>
@@ -3670,7 +3709,7 @@
                       </div>
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <div className="lg:col-span-7 ios-glass rounded-3xl p-5 space-y-3">
+                        <div className="lg:col-span-7 ios-glass rounded-[26px] p-5 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <h3 className="text-sm font-extrabold">🏢 เปรียบเทียบตำแหน่งเปิดรับราย Business Unit</h3>
@@ -3736,7 +3775,7 @@
                           </div>
                         </div>
 
-                        <div className="lg:col-span-5 ios-glass rounded-3xl p-5 space-y-4">
+                        <div className="lg:col-span-5 ios-glass rounded-[26px] p-5 space-y-4">
                           <h3 className="text-sm font-extrabold">🌪️ Recruitment Funnel & Bottleneck Split</h3>
                           <div className="space-y-3">
                             <FunnelBar label="ใบสมัครทั้งหมด (Applicants)" value={kpis.totalApplicants} max={Math.max(1, kpis.totalApplicants)} color="from-emerald-600 to-teal-500" />
@@ -3759,7 +3798,7 @@
                         </div>
                       </div>
 
-                      <div className="ios-glass rounded-3xl p-5 space-y-3">
+                      <div className="ios-glass rounded-[26px] p-5 space-y-3">
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm font-extrabold">🚨 Top 5 ตำแหน่งเร่งด่วนที่สุด (Urgent Escalations)</h3>
                           <button
@@ -3859,7 +3898,7 @@
                         </div>
                       )}
 
-                      <div className="ios-glass rounded-3xl overflow-hidden">
+                      <div className="ios-glass rounded-[26px] overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <h2 className="text-sm font-extrabold">🛡️ ตารางตรวจสอบ Job Requisition เทียบแผน Manpower</h2>
@@ -4025,7 +4064,7 @@
                   {activeTab === 'manpower' && (
                     <div className="space-y-4">
                       {/* Manpower Summary KPI Strip */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
                         <KpiCard
                           label="Budget HC รวม"
                           value={mpSummary.budget}
@@ -4067,7 +4106,7 @@
                         />
                       </div>
 
-                      <div className="ios-glass rounded-3xl overflow-hidden">
+                      <div className="ios-glass rounded-[26px] overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <h2 className="text-sm font-extrabold">📊 Manpower Snapshot รายหน่วยงาน (พิมพ์แก้ไขตัวเลขและหมายเหตุได้ทันที)</h2>
@@ -4278,10 +4317,10 @@
                         <KpiCard label="ใบสมัครทั้งหมด" value={kpis.totalApplicants} sub="Applicants ในตารางนี้" icon="📄" tone="blue" />
                         <KpiCard label="สัมภาษณ์แล้ว" value={kpis.totalInterviewed} sub={`Conversion ${kpis.interviewConv}%`} icon="🎙️" tone="violet" />
                         <KpiCard label="Offer แล้ว" value={kpis.totalOffered} sub={`Conversion ${kpis.offerConv}%`} icon="🎉" tone="emerald" />
-                        <KpiCard label="คอขวด (🔴+🟡)" value={kpis.overdueCount + kpis.atRiskCount} sub={`HM ${kpis.hmBottlenecks} • Recruiter ${kpis.recBottlenecks}`} icon="🚧" tone="rose" />
+                        <KpiCard label="คอขวด (🔴+🟡)" value={kpis.overdueCount + kpis.atRiskCount} sub={meetingMode ? 'กำลังกรองเฉพาะจุดเสี่ยง • แตะเพื่อปิด' : 'แตะเพื่อดูเฉพาะจุดเสี่ยง'} icon="🚧" tone="rose" onClick={() => setMeetingMode((m) => !m)} active={meetingMode} />
                       </div>
 
-                      <div className="ios-glass rounded-3xl overflow-hidden">
+                      <div className="ios-glass rounded-[26px] overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2.5">
                           <div className="flex flex-wrap items-center gap-2 flex-1">
                             <input
@@ -4301,29 +4340,8 @@
                             </select>
                           </div>
                           <button
-                            onClick={() =>
-                              setEditingReq({
-                                id: '',
-                                reqId: '',
-                                buName: selectedBUs.length === 1 ? selectedBUs[0] : (buOptions[0]?.name || ''),
-                                fgName: selectedFG !== 'ALL' ? selectedFG : '',
-                                jobTitle: '',
-                                jobLevel: 'Mid-Level',
-                                dateCreated: formatDateShort(new Date()),
-                                openings: 1,
-                                reason: REASONS[0],
-                                reqStatus: 'Approved',
-                                stage: 'Sourcing',
-                                applicants: 0,
-                                interviewed: 0,
-                                offered: 0,
-                                owner: 'Recruiter',
-                                blocker: '',
-                                remark: '',
-                                customSla: null,
-                              })
-                            }
-                            className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 to-amber-600 text-white hover:opacity-95 shadow-sm cursor-pointer"
+                            onClick={openNewReq}
+                            className="lg-primary lg-press px-3.5 py-1.5 text-xs font-bold cursor-pointer"
                           >
                             + เพิ่มตำแหน่งงาน
                           </button>
@@ -4458,7 +4476,7 @@
                   {activeTab === 'all_reqs' && (
                     <div className="space-y-5">
                       {/* Explanation Banner */}
-                      <div className="ios-glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-600">
+                      <div className="ios-glass rounded-[26px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-600">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <h2 className="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-amber-100">
@@ -4568,7 +4586,7 @@
                       </div>
 
                       {/* All Job Requisitions Table */}
-                      <div className="ios-glass rounded-3xl overflow-hidden">
+                      <div className="ios-glass rounded-[26px] overflow-hidden">
                         <div className="p-4 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2.5">
                           <div className="flex flex-wrap items-center gap-2 flex-1">
                             <input
@@ -4696,7 +4714,7 @@
             </main>
 
             {/* ==================== FOOTER (BRAND & DEVELOPER CREDIT) ==================== */}
-            <footer className="mt-auto border-t border-amber-500/20 dark:border-amber-400/15 ios-glass-subtle">
+            <footer className={`mt-auto border-t border-white/50 dark:border-white/10 bg-white/25 dark:bg-black/10 backdrop-blur-md ${isCompletelyEmpty ? '' : 'pb-24 md:pb-0'}`}>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
                   <CpfBrandLogo size="sm" />
@@ -4709,6 +4727,63 @@
               </div>
             </footer>
           </div>
+
+          {/* ==================== MOBILE FLOATING TAB BAR (iOS Liquid Glass) ==================== */}
+          {!isCompletelyEmpty && (
+            <nav
+              className="md:hidden fixed bottom-3 inset-x-3 z-40 ios-glass-strong rounded-[26px] p-1.5 flex items-stretch justify-between gap-1"
+              style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
+              aria-label="เมนูหลัก (มือถือ)"
+            >
+              {navTabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => { setActiveTab(t.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  aria-current={activeTab === t.id ? 'page' : undefined}
+                  className={`lg-press relative flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1.5 rounded-[20px] text-[10px] font-bold cursor-pointer ${
+                    activeTab === t.id ? 'lg-seg-active' : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  <span className="text-lg leading-none">{t.icon}</span>
+                  <span className="truncate max-w-full px-0.5">{t.short}</span>
+                  {t.badge > 0 && (
+                    <span className={`absolute top-0.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] leading-4 text-white ${t.badgeTone === 'amber' ? 'bg-amber-500' : 'bg-rose-500'}`}>
+                      {t.badge > 99 ? '99+' : t.badge}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </nav>
+          )}
+
+          {showCommand && (
+            <CommandPalette
+              onClose={() => setShowCommand(false)}
+              reqs={enrichedReqs}
+              buNames={buOptions.map((b) => b.name)}
+              onOpenReq={(r) => { setShowCommand(false); setEditingReq(r); }}
+              onSelectBU={(bu) => { setShowCommand(false); setSelectedHRBP('ALL'); setSelectedBUs([bu]); setSelectedFG('ALL'); }}
+              actions={[
+                ...navTabs.map((t) => ({ group: 'ไปที่หน้า', icon: t.icon, label: t.label, run: () => setActiveTab(t.id) })),
+                { group: 'ข้อมูล', icon: '📂', label: 'Upload Job Requisition', run: () => setShowReqUploadModal(true) },
+                { group: 'ข้อมูล', icon: '🏢', label: 'Upload / Setup Manpower', run: () => setShowManpowerModal(true) },
+                { group: 'ข้อมูล', icon: '✍️', label: 'เพิ่มตำแหน่งงานใหม่', run: openNewReq },
+                { group: 'ข้อมูล', icon: '📦', label: 'ชุดนำเข้า — ลบข้อมูลรายไฟล์', run: () => { setActivityModalTab('batches'); setShowActivityModal(true); } },
+                ...(isCompletelyEmpty ? [] : [
+                  { group: 'ส่งออก', icon: '📊', label: 'ส่งออกรายงาน Excel', run: handleExportFullReport },
+                  { group: 'ส่งออก', icon: '📽️', label: 'ส่งออก PowerPoint', run: () => setShowPptxModal(true) },
+                ]),
+                { group: 'ตั้งค่า', icon: '🏛️', label: 'โครงสร้างองค์กร', run: () => setShowStructureModal(true) },
+                { group: 'ตั้งค่า', icon: '👥', label: 'จับคู่ BU ↔ HRBP', run: () => setShowHrbpModal(true) },
+                { group: 'ตั้งค่า', icon: '⏱️', label: 'ตั้งค่า SLA', run: () => setShowSlaModal(true) },
+                { group: 'ตั้งค่า', icon: '🕒', label: 'Activity Log ของทีม', run: () => { setActivityModalTab('logs'); setShowActivityModal(true); } },
+                { group: 'มุมมอง', icon: '🔴', label: meetingMode ? 'ปิดโหมดประชุม' : 'เปิดโหมดประชุม (เฉพาะจุดเสี่ยง)', run: () => setMeetingMode((m) => !m) },
+                { group: 'มุมมอง', icon: darkMode ? '☀️' : '🌙', label: darkMode ? 'สลับเป็น Daylight Glass' : 'สลับเป็น Midnight Glass', run: () => setDarkMode((d) => !d) },
+                { group: 'มุมมอง', icon: '✕', label: 'รีเซ็ตตัวกรองทั้งหมด', run: () => { setSelectedBUs([]); setSelectedHRBP('ALL'); setSelectedFG('ALL'); setReqStatusFilter('ACTIVE'); setMeetingMode(false); } },
+              ]}
+            />
+          )}
 
           {/* ==================== MODALS ==================== */}
           {showClearModal && (
@@ -4727,8 +4802,8 @@
           )}
 
           {confirmDeleteId && (
-            <div className="fixed inset-0 z-[60] bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-              <div className="ios-modal-sheet rounded-3xl max-w-sm w-full p-6 animate-spring space-y-4">
+            <div className="glass-overlay z-[60]">
+              <div className="ios-modal-sheet rounded-[28px] max-w-sm w-full p-6 animate-spring space-y-4">
                 <h3 className="text-base font-bold">ยืนยันการลบตำแหน่งงาน?</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">รายการนี้จะถูกลบออกทันที</p>
                 <div className="flex justify-end gap-2">
@@ -4744,8 +4819,8 @@
           )}
 
           {confirmMpDelete && (
-            <div className="fixed inset-0 z-[60] bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-              <div className="ios-modal-sheet rounded-3xl max-w-sm w-full p-6 animate-spring space-y-4">
+            <div className="glass-overlay z-[60]">
+              <div className="ios-modal-sheet rounded-[28px] max-w-sm w-full p-6 animate-spring space-y-4">
                 <h3 className="text-base font-bold">ยืนยันการลบหน่วยงานออกจากแผน?</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   <strong>{confirmMpDelete.fgName}</strong>{confirmMpDelete.buName ? ` (${confirmMpDelete.buName})` : ''} จะถูกลบออกจากโครงสร้าง Manpower
@@ -4861,19 +4936,20 @@
           )}
 
           {/* ==================== TOAST NOTIFICATIONS ==================== */}
-          <div className="fixed bottom-4 right-4 z-[70] space-y-2 max-w-sm" role="status" aria-live="polite">
+          <div className="fixed bottom-24 md:bottom-4 inset-x-3 md:inset-x-auto md:right-4 z-[70] space-y-2 md:max-w-sm flex flex-col items-end" role="status" aria-live="polite">
             {toasts.map((t) => (
               <div
                 key={t.id}
-                className={`px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold animate-spring backdrop-blur-xl border ${
+                className={`px-4 py-2.5 rounded-2xl text-xs font-bold animate-spring backdrop-blur-2xl border flex items-start gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-12px_rgba(0,0,0,0.45)] ${
                   t.type === 'error'
-                    ? 'bg-rose-600/95 text-white border-rose-400/40'
+                    ? 'bg-rose-600/85 text-white border-white/25'
                     : t.type === 'info'
-                    ? 'bg-slate-900/90 text-white border-white/15'
-                    : 'bg-emerald-600/95 text-white border-emerald-400/40'
+                    ? 'bg-slate-900/75 text-white border-white/15'
+                    : 'bg-emerald-700/85 text-white border-white/25'
                 }`}
               >
-                {t.message}
+                <span>{t.type === 'error' ? '⚠️' : t.type === 'info' ? 'ℹ️' : '✅'}</span>
+                <span>{t.message}</span>
               </div>
             ))}
           </div>
@@ -4920,7 +4996,7 @@
             {darkMode ? '☀️' : '🌙'}
           </button>
 
-          <div className="relative z-10 w-full max-w-md ios-modal-sheet rounded-3xl p-7 sm:p-8 animate-spring space-y-6">
+          <div className="relative z-10 w-full max-w-md ios-modal-sheet rounded-[28px] p-7 sm:p-8 animate-spring space-y-6">
             <div className="text-center space-y-2">
               <div className="flex justify-center">
                 <CpfBrandLogo size="lg" />
@@ -5083,10 +5159,10 @@
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`lg-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
               selected !== 'ALL'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm shadow-amber-500/25'
-                : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/15'
+                : 'lg-pill'
             }`}
           >
             <span>👤</span>
@@ -5095,7 +5171,7 @@
           </button>
 
           {open && (
-            <div className="absolute left-0 mt-2 w-72 ios-modal-sheet rounded-2xl p-2 z-40 animate-spring space-y-1">
+            <div className="absolute left-0 mt-2 w-[min(18rem,calc(100vw-1.5rem))] ios-modal-sheet lg-menu rounded-[22px] p-2 z-40 animate-spring space-y-1">
               <div className="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-slate-500">
                 <span>กรองตาม HRBP ผู้ดูแล</span>
                 <button
@@ -5203,10 +5279,10 @@
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`lg-press inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
               selectedBUs.length > 0
                 ? 'bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm shadow-emerald-600/25'
-                : 'ios-glass-subtle hover:bg-white/80 dark:hover:bg-white/15'
+                : 'lg-pill'
             }`}
           >
             <span>🏢</span>
@@ -5223,7 +5299,7 @@
           </button>
 
           {open && (
-            <div className="absolute left-0 mt-2 w-80 ios-modal-sheet rounded-2xl p-2.5 z-40 animate-spring space-y-2">
+            <div className="absolute left-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] ios-modal-sheet lg-menu rounded-[22px] p-2.5 z-40 animate-spring space-y-2">
               <input
                 type="text"
                 value={q}
@@ -5358,27 +5434,283 @@
       );
     }
 
-    function KpiCard({ label, value, sub, icon, tone = 'blue' }) {
+    function KpiCard({ label, value, sub, icon, tone = 'blue', onClick, active = false }) {
       const toneMap = {
-        slate: { text: 'text-emerald-950 dark:text-amber-50', bar: 'from-emerald-800 to-emerald-600' },
-        blue: { text: 'text-emerald-700 dark:text-emerald-300', bar: 'from-emerald-600 to-teal-500' },
-        emerald: { text: 'text-emerald-600 dark:text-emerald-400', bar: 'from-emerald-500 to-amber-400' },
-        amber: { text: 'text-amber-600 dark:text-amber-300', bar: 'from-amber-400 to-yellow-600' },
-        rose: { text: 'text-rose-600 dark:text-rose-400', bar: 'from-rose-500 to-amber-500' },
-        violet: { text: 'text-amber-700 dark:text-amber-300', bar: 'from-amber-500 to-emerald-600' },
+        slate: { text: 'text-emerald-950 dark:text-amber-50', glow: 'from-emerald-500/25', chip: 'bg-emerald-600/12' },
+        blue: { text: 'text-emerald-700 dark:text-emerald-300', glow: 'from-teal-400/25', chip: 'bg-teal-500/12' },
+        emerald: { text: 'text-emerald-600 dark:text-emerald-400', glow: 'from-emerald-400/25', chip: 'bg-emerald-500/12' },
+        amber: { text: 'text-amber-600 dark:text-amber-300', glow: 'from-amber-400/30', chip: 'bg-amber-500/15' },
+        rose: { text: 'text-rose-600 dark:text-rose-400', glow: 'from-rose-400/25', chip: 'bg-rose-500/12' },
+        violet: { text: 'text-amber-700 dark:text-amber-300', glow: 'from-amber-300/25', chip: 'bg-amber-500/12' },
       };
       const t = toneMap[tone] || toneMap.blue;
+      const Tag = onClick ? 'button' : 'div';
       return (
-        <div className="ios-glass ios-card-hover rounded-3xl p-4 flex flex-col justify-between relative overflow-hidden">
-          <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${t.bar} opacity-80`} />
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">
+        <Tag
+          type={onClick ? 'button' : undefined}
+          onClick={onClick}
+          className={`ios-glass ios-card-hover ${onClick ? 'lg-press cursor-pointer' : ''} ${active ? 'ring-2 ring-rose-500/50' : ''} text-left rounded-[26px] p-4 flex flex-col justify-between relative overflow-hidden w-full`}
+        >
+          <div className={`pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${t.glow} to-transparent blur-2xl`} />
+          <div className="relative flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
             <span className="truncate">{label}</span>
-            <span className="text-base">{icon}</span>
+            <span className={`w-8 h-8 shrink-0 rounded-full ${t.chip} flex items-center justify-center text-base`}>{icon}</span>
           </div>
-          <div className={`text-2xl sm:text-3xl font-extrabold tabular-nums mt-2 ${t.text}`}>
+          <div className={`relative text-2xl sm:text-[30px] leading-tight font-extrabold tabular-nums mt-1.5 tracking-tight ${t.text}`}>
             {value}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">{sub}</div>
+          <div className="relative text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate flex items-center gap-1">
+            <span className="truncate">{sub}</span>
+            {onClick && <span className="ml-auto opacity-40">›</span>}
+          </div>
+        </Tag>
+      );
+    }
+
+    // เมนู Dropdown แบบ Liquid Glass (ใช้กับ นำเข้า / ส่งออก / ตั้งค่า)
+    function GlassMenu({ label, items, variant = 'glass', disabled = false, badge = null, align = 'right' }) {
+      const [open, setOpen] = useState(false);
+      const boxRef = useRef(null);
+      useEffect(() => {
+        if (!open) return;
+        const onDoc = (e) => { if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false); };
+        const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+        document.addEventListener('mousedown', onDoc);
+        document.addEventListener('keydown', onKey);
+        return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+      }, [open]);
+
+      return (
+        <div className="relative" ref={boxRef}>
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => setOpen((o) => !o)}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            className={`lg-press inline-flex items-center gap-1.5 h-9 px-3 text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
+              variant === 'primary' ? 'lg-primary' : 'lg-pill text-slate-700 dark:text-slate-200'
+            }`}
+          >
+            {label}
+            {badge && <span className="px-1.5 rounded-full bg-white/30 text-[10px] font-extrabold">{badge}</span>}
+            <span className={`text-[9px] opacity-70 transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
+          </button>
+          {open && (
+            <div
+              role="menu"
+              className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2 w-[min(19rem,calc(100vw-1.5rem))] ios-modal-sheet lg-menu rounded-[22px] p-1.5 z-50 animate-spring`}
+            >
+              {items.map((it, i) =>
+                it.divider ? (
+                  <div key={`d${i}`} className="my-1 h-px bg-slate-500/15" />
+                ) : (
+                  <button
+                    key={`${it.label}-${i}`}
+                    type="button"
+                    role="menuitem"
+                    disabled={it.disabled}
+                    onClick={() => { setOpen(false); it.onClick && it.onClick(); }}
+                    className={`w-full flex items-start gap-2.5 px-3 py-2 rounded-2xl text-left text-xs transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed ${
+                      it.danger ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-500/10' : 'hover:bg-emerald-500/10 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="w-5 text-center text-sm leading-5 shrink-0">{it.icon}</span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block font-bold leading-5">{it.label}</span>
+                      {it.hint && <span className="block text-[10px] text-slate-500 dark:text-slate-400 truncate">{it.hint}</span>}
+                    </span>
+                    {it.badge ? (
+                      <span className="mt-0.5 px-1.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-[10px] font-extrabold shrink-0">{it.badge}</span>
+                    ) : null}
+                  </button>
+                )
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // เมนูผู้ใช้: ชื่อผู้บันทึก, อีเมล, User ID และออกจากระบบ
+    function UserMenu({ displayName, onChangeName, userEmail, userId, onCopyId, onSignOut }) {
+      const [open, setOpen] = useState(false);
+      const boxRef = useRef(null);
+      useEffect(() => {
+        if (!open) return;
+        const onDoc = (e) => { if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false); };
+        document.addEventListener('mousedown', onDoc);
+        return () => document.removeEventListener('mousedown', onDoc);
+      }, [open]);
+      const who = (displayName || userEmail || 'ผู้ใช้').trim();
+      const initial = who.charAt(0).toUpperCase();
+
+      return (
+        <div className="relative" ref={boxRef}>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="lg-press w-9 h-9 rounded-full lg-primary flex items-center justify-center text-sm font-extrabold cursor-pointer"
+            title={who}
+            aria-label="เมนูผู้ใช้"
+          >
+            {initial}
+          </button>
+          {open && (
+            <div className="absolute right-0 mt-2 w-[min(18rem,calc(100vw-1.5rem))] ios-modal-sheet lg-menu rounded-[22px] p-3.5 z-50 animate-spring space-y-3 text-xs">
+              <div>
+                <label className="font-bold block mb-1 text-slate-600 dark:text-slate-300">👤 ชื่อผู้บันทึก (แสดงใน Activity Log)</label>
+                <input
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => onChangeName(e.target.value)}
+                  placeholder={userEmail || 'เช่น คุณเอ HRBP'}
+                  className="w-full px-3 py-2 rounded-xl ios-glass-subtle focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                />
+              </div>
+              {userEmail ? (
+                <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-bold break-all">🔐 {userEmail}</div>
+              ) : userId ? (
+                <div className="flex items-center gap-1.5">
+                  <code className="flex-1 px-2 py-1 rounded-lg ios-glass-subtle font-mono text-[10px] truncate">{userId}</code>
+                  <button type="button" onClick={onCopyId} className="px-2 py-1 rounded-full lg-pill text-[10px] font-bold cursor-pointer">คัดลอก</button>
+                </div>
+              ) : (
+                <div className="text-slate-500">โหมดทดสอบในเครื่อง (Local)</div>
+              )}
+              {onSignOut && (
+                <button
+                  type="button"
+                  onClick={() => { setOpen(false); onSignOut(); }}
+                  className="lg-press w-full py-2 rounded-full bg-rose-500/12 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
+                >
+                  ออกจากระบบ
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function MeetingToggle({ on, onToggle, compact = false }) {
+      return (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on}
+          onClick={onToggle}
+          className={`lg-press inline-flex items-center gap-2 pl-3 pr-1 py-1 rounded-full text-xs font-bold cursor-pointer ${
+            on ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 ring-1 ring-rose-500/30' : 'lg-pill text-slate-700 dark:text-slate-200'
+          }`}
+          title="แสดงเฉพาะตำแหน่งที่เกิน SLA หรือเฝ้าระวัง"
+        >
+          <span>{compact ? '🔴 จุดเสี่ยง' : '🔴 โหมดประชุม (เฉพาะจุดเสี่ยง)'}</span>
+          <span className={`relative w-9 h-5 rounded-full transition-colors ${on ? 'bg-rose-500' : 'bg-slate-300/80 dark:bg-slate-600'}`}>
+            <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-4' : ''}`} />
+          </span>
+        </button>
+      );
+    }
+
+    // Command Palette (⌘K / Ctrl+K / "/") — ค้นหาตำแหน่งงาน, BU และสั่งงานด่วนจากที่เดียว
+    function CommandPalette({ onClose, actions, reqs, buNames, onOpenReq, onSelectBU }) {
+      const [q, setQ] = useState('');
+      const [cursor, setCursor] = useState(0);
+      const listRef = useRef(null);
+
+      const results = useMemo(() => {
+        const query = q.trim().toLowerCase();
+        const acts = actions
+          .filter((a) => !query || `${a.label} ${a.group}`.toLowerCase().includes(query))
+          .map((a) => ({ type: 'action', key: `a-${a.group}-${a.label}`, ...a }));
+        if (!query) return acts;
+        const buHits = buNames
+          .filter((b) => b.toLowerCase().includes(query))
+          .slice(0, 5)
+          .map((b) => ({ type: 'bu', key: `b-${b}`, group: 'กรองตาม Business Unit', icon: '🏢', label: b }));
+        const reqHits = reqs
+          .filter((r) => `${r.reqId} ${r.jobTitle} ${r.fgName} ${r._effectiveBuName} ${r.positionNumber || ''}`.toLowerCase().includes(query))
+          .slice(0, 8)
+          .map((r) => ({
+            type: 'req', key: `r-${r.id}`, group: 'ตำแหน่งงาน', icon: r._isActive ? '🎯' : '⚪',
+            label: `${r.jobTitle}`, hint: `${r.reqId} • ${r.fgName} • ${r._aging}/${r._effectiveSla} วัน`, req: r,
+          }));
+        return [...reqHits, ...buHits, ...acts];
+      }, [q, actions, reqs, buNames]);
+
+      useEffect(() => { setCursor(0); }, [q]);
+      useEffect(() => {
+        const el = listRef.current?.querySelector(`[data-idx="${cursor}"]`);
+        if (el) el.scrollIntoView({ block: 'nearest' });
+      }, [cursor]);
+
+      const run = (item) => {
+        if (!item) return;
+        if (item.type === 'req') return onOpenReq(item.req);
+        if (item.type === 'bu') return onSelectBU(item.label);
+        onClose();
+        item.run();
+      };
+
+      let lastGroup = null;
+      return (
+        <div className="glass-overlay z-[65]" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+          <div className="ios-modal-sheet lg-menu rounded-[26px] w-full max-w-xl overflow-hidden animate-spring self-start sm:mt-[12vh]" role="dialog" aria-label="ค้นหาและคำสั่งด่วน">
+            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-slate-500/15">
+              <span className="text-base">🔍</span>
+              <input
+                autoFocus
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') { e.preventDefault(); setCursor((c) => Math.min(results.length - 1, c + 1)); }
+                  else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)); }
+                  else if (e.key === 'Enter') { e.preventDefault(); run(results[cursor]); }
+                  else if (e.key === 'Escape') { e.preventDefault(); onClose(); }
+                }}
+                placeholder="พิมพ์ Req ID, ชื่อตำแหน่ง, BU หรือคำสั่ง เช่น 'Upload', 'SLA'..."
+                className="flex-1 bg-transparent text-sm font-semibold focus:outline-none placeholder:text-slate-400"
+              />
+              <kbd className="lg-kbd">Esc</kbd>
+            </div>
+            <div ref={listRef} className="max-h-[52vh] overflow-y-auto p-1.5">
+              {results.length === 0 ? (
+                <div className="py-10 text-center text-xs text-slate-500">ไม่พบผลลัพธ์ที่ตรงกับ “{q}”</div>
+              ) : (
+                results.map((item, idx) => {
+                  const header = item.group !== lastGroup ? item.group : null;
+                  lastGroup = item.group;
+                  return (
+                    <React.Fragment key={item.key}>
+                      {header && <div className="px-3 pt-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wide text-slate-400">{header}</div>}
+                      <button
+                        type="button"
+                        data-idx={idx}
+                        onMouseEnter={() => setCursor(idx)}
+                        onClick={() => run(item)}
+                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-2xl text-left text-xs cursor-pointer ${
+                          idx === cursor ? 'lg-seg-active' : 'hover:bg-white/40 dark:hover:bg-white/5'
+                        }`}
+                      >
+                        <span className="w-5 text-center text-sm shrink-0">{item.icon}</span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block font-bold truncate">{item.label}</span>
+                          {item.hint && <span className="block text-[10px] text-slate-500 dark:text-slate-400 truncate">{item.hint}</span>}
+                        </span>
+                        {idx === cursor && <span className="text-[10px] opacity-60 shrink-0">↵</span>}
+                      </button>
+                    </React.Fragment>
+                  );
+                })
+              )}
+            </div>
+            <div className="hidden sm:flex items-center gap-3 px-4 py-2 border-t border-slate-500/15 text-[10px] text-slate-500">
+              <span><kbd className="lg-kbd">↑</kbd> <kbd className="lg-kbd">↓</kbd> เลือก</span>
+              <span><kbd className="lg-kbd">↵</kbd> เปิด</span>
+              <span className="ml-auto">กด <kbd className="lg-kbd">/</kbd> หรือ <kbd className="lg-kbd">⌘K</kbd> ได้ทุกหน้า</span>
+            </div>
+          </div>
         </div>
       );
     }
@@ -5462,8 +5794,8 @@
       const [uploadMode, setUploadMode] = useState('merge');
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-lg w-full p-6 animate-spring space-y-4">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-lg w-full p-6 animate-spring space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">📂 Upload Job Requisition</h3>
@@ -5577,8 +5909,8 @@
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">🏢 Upload / Setup แผนกำลังคน (Manpower Plan)</h3>
@@ -5759,8 +6091,8 @@
       );
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">⚙️ ตั้งค่า SLA แยกตามระดับและรายตำแหน่ง</h3>
@@ -6018,8 +6350,8 @@
       const unmappedCount = allBuNames.length - mappedCount;
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-3xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">👥 ตั้งค่าและแก้ไขการจับคู่ Business Unit ↔ HRBP</h3>
@@ -6437,8 +6769,8 @@
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-4xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
             {/* Header */}
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between gap-3">
               <div>
@@ -6916,8 +7248,8 @@
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-2xl w-full max-h-[86vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">🕒 ประวัติการอัปเดต & ชุดข้อมูลที่นำเข้า</h3>
@@ -7025,8 +7357,8 @@
 
           {/* Confirm Delete Batch */}
           {pending && pendingCounts && (
-            <div className="fixed inset-0 z-[60] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="ios-modal-sheet rounded-3xl max-w-md w-full p-6 animate-spring space-y-4 text-xs">
+            <div className="glass-overlay z-[60]">
+              <div className="ios-modal-sheet rounded-[28px] max-w-md w-full p-6 animate-spring space-y-4 text-xs">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-lg shrink-0">🗑️</div>
                   <div className="min-w-0">
@@ -7088,8 +7420,8 @@
     function DeployGoogleSitesModal({ appVersion, onClose, addToast }) {
       const secureRule = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /artifacts/{appId}/public/data/{document=**} {\n      allow read, write: if request.auth != null\n        && request.auth.token.firebase.sign_in_provider == 'password';\n    }\n  }\n}`;
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-2xl w-full max-h-[88vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">🔐 ความปลอดภัย (Confidential Login) & Google Sites</h3>
@@ -7151,8 +7483,8 @@
       const nothingSelected = !includeExec && !includeManpower && !includeTracker;
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-lg w-full p-6 animate-spring space-y-4">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-lg w-full p-6 animate-spring space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-extrabold">📽️ ส่งออกรายงาน PowerPoint (.pptx)</h3>
@@ -7281,8 +7613,8 @@
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <form onSubmit={handleSubmit} className="ios-modal-sheet rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
+        <div className="glass-overlay z-50">
+          <form onSubmit={handleSubmit} className="ios-modal-sheet rounded-[28px] max-w-2xl w-full max-h-[90vh] flex flex-col animate-spring overflow-hidden">
             <div className="p-5 border-b border-slate-500/15 flex items-center justify-between">
               <h3 className="text-base font-extrabold">{req.id ? `แก้ไขตำแหน่งงาน (${req.reqId})` : '+ เพิ่มตำแหน่งงานใหม่'}</h3>
               <button type="button" onClick={onClose} className="w-8 h-8 rounded-full ios-glass-subtle flex items-center justify-center text-xs cursor-pointer">✕</button>
@@ -7412,7 +7744,7 @@
 
       return (
         <div className="max-w-4xl mx-auto py-8 sm:py-12 space-y-6 animate-spring">
-          <div className="ios-glass rounded-3xl p-6 sm:p-10 text-center">
+          <div className="ios-glass rounded-[26px] p-6 sm:p-10 text-center">
             <div className="flex justify-center mb-4">
               <CpfBrandLogo size="lg" />
             </div>
@@ -7507,8 +7839,8 @@
       );
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="ios-modal-sheet rounded-3xl max-w-md w-full p-6 animate-spring space-y-4 text-xs">
+        <div className="glass-overlay z-50">
+          <div className="ios-modal-sheet rounded-[28px] max-w-md w-full p-6 animate-spring space-y-4 text-xs">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg shrink-0">
                 🗑️
